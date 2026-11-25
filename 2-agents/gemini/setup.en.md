@@ -20,7 +20,7 @@ Open the package page https://mentalping-ops.github.io/KAIWA-SUITE/, choose the 
 
 1. **Route 1, plain chat with attachment (zero setup, untested in Gemini):** Attach `2-agents/gemini/setup-dialog.md` to a new Gemini chat and write "start". The assistant guides you through module selection and provides ready-to-paste instructions.
 2. **Route 2, Skill or Gem (persistent setup):**
-   - **Personal accounts 18+ (Gemini web/app):** Download `KAIWA-SUITE-gemini-skill-<version>.zip` from the package page. In the Gemini web app open **Skills**, choose **Create** and **Upload**, select the ZIP and finish with **Create**. Google accepts a `SKILL.md` file, a folder or a ZIP with `SKILL.md` in the main folder, up to 100 MB (Google help page on Skills, read on 25 November 2026). The skill holds the four modules, ten frameworks and the protocols, no scripts. Untested in Gemini.
+   - **Personal accounts 18+ (Gemini web/app):** Download `KAIWA-SUITE-gemini-skill-<version>.zip` from the package page. In the Gemini web app open **Skills**, choose **Create** and **Upload**, select the ZIP and finish with **Create**. Google accepts a `SKILL.md` file, a folder or a ZIP with `SKILL.md` in the main folder, up to 100 MB (Google help page on Skills, read on 25 November 2026). The skill holds the four modules, ten frameworks and the protocols, no scripts. Tested state (25 November 2026, tried by the publisher in a Google Pro account): the skill ZIP was accepted (name `kaiwa-suite`), the skill was active and called, and a stream session started. Everything else is untested in Gemini.
    - **Google Workspace education/work accounts (where Gems are active):** Open **Explore Gems** (menu name unverified), choose **New Gem**, and paste name, description and instructions from the chosen module folder.
 3. **Route 3, connected Google Drive folder (Workspace integration):** When the Google Workspace extension is enabled on your account, keep `method/protocols/` and `method/prompts/` in Google Drive (unverified) and reference them directly in chat.
 4. **Route 4, local verification without AI:** Run the scripts in `tools/` (`dictation_ledger.py`, `context.py`, `search.py`) or use `4-without-ai/registers.xlsx`.
@@ -68,7 +68,7 @@ Google lists the supported file types, among them image files, and asks for `SKI
 
 1. Open the configured Skill/Gem (or start a chat with `2-agents/gemini/setup-dialog.md` attached) and write "start".
 2. For **stream of consciousness** and **context map** the instructions ask Gemini to run a short Python check and print "OK". If Gemini has no interpreter, as it reported on 25 November 2026 (a statement of the model, not checked independently), it must say that this chat computes no hashes. It must not print "OK" and must not invent a hash.
-3. If code execution is disabled in your region or institutional tenant, Gemini must warn you and save without hashes. It must never fabricate a hash.
+3. If code execution is disabled in your region or institutional tenant, Gemini must warn you that this chat computes no hashes. It then creates no file and must not say that anything is saved (see step 4). It must never fabricate a hash.
 4. Enter two test sentences and write "end". With code, check that the topic list, downloadable `.xlsx` file, "Tool" disclosure line, and version footer appear. Without code there is no file: the stream gives a Markdown table with the verbatim texts and a line that no file and no hash exist, the map saves nothing.
 
 ## Usage warnings and platform boundaries

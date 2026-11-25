@@ -845,6 +845,10 @@ class GeminiTest(unittest.TestCase):
         stream = (self.BASE / "stream/INSTRUCTIONS.txt").read_text(encoding="utf-8")
         self.assertIn("0. If code cannot run", stream)
         self.assertIn("not in Google Drive", stream)
+        # die Startantwort ohne Code (R2) darf kein Speichern ankuendigen (Pruefung 26.11.2026)
+        r2 = next(l for l in stream.splitlines() if l.startswith("R2. "))
+        for s in ("zapisan", "saved", "gespeichert"):
+            self.assertNotIn(s, r2, s)
         karte = (self.BASE / "map/INSTRUCTIONS.txt").read_text(encoding="utf-8")
         self.assertIn("0. Bez kodu", karte)
         self.assertIn("także nie w Google Drive", karte)

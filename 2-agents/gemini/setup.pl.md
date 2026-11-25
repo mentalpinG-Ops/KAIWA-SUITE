@@ -49,6 +49,30 @@ Czy Gemini wykonuje kod: w teście na koncie Google Pro 25.11.2026 sam Gemini po
 5. W wiedzy (Knowledge) nie musisz nic dodawać na stałe: pliki z `method/prompts/`, dyktaty i mapę dołączasz bezpośrednio do konkretnej rozmowy.
 6. Zapisz konfigurację.
 
+## Format przyjętego pakietu skilla
+
+**Zaobserwowano na jednym pliku na jednym koncie. Dla innych kont nie sprawdzono.** 26.11.2026 wydawca przekazał plik ZIP jako wersję skilla, którą udało się wgrać. Następnie plik odczytano na komputerze. Nie zapisano, gdzie i w jaki sposób go wgrano, jakiego rodzaju było to konto ani jakim programem plik zbudowano. Samego wgrywania nie obserwowano podczas tego sprawdzenia. Przyjęcie pliku nic nie mówi o tym, jak skill zachowuje się w rozmowie.
+
+Co zawiera plik:
+
+| Cecha | Wartość |
+|---|---|
+| Rozmiar i SHA-256 | 577 078 bajtów, `c43e97a228431043c304724a4de383d57f4d69ce84305822a0bda17338e06d43` |
+| Wpisy | 42: 31 plików i 11 wpisów folderów |
+| Po rozpakowaniu | 571 266 bajtów, największy plik `method/prompts/framework-catalog.md` (54 948 bajtów) |
+| Układ | bez folderu nadrzędnego. W głównym folderze: `SKILL.md`, `DISCLOSURE.md`, `LICENSE-COMMERCIAL.md`, `LICENSE.txt`, `kaiwa-icon-192.png` oraz foldery `analysis/`, `map/`, `method/`, `sources/`, `stream/` |
+| `SKILL.md` | jeden, w głównym folderze. Nagłówek YAML ma dokładnie dwa pola: `name` (`kaiwa-suite`) i `description` (368 znaków) |
+| Typy plików | 25 `.md`, 5 `.txt`, 1 `.png` (192 × 192 piksele, 10 693 bajty, te same bajty co `design/logo/kaiwa-icon-192.png`) |
+| Pliki tekstowe | UTF-8 bez znacznika BOM, końce wierszy LF, podział wiersza na końcu pliku |
+| Nazwy | tylko litery łacińskie bez znaków diakrytycznych, cyfry, `.`, `-`, `_` i `/`. Najdłuższa ścieżka ma 57 znaków, nad plikiem są najwyżej trzy poziomy folderów |
+| Wpisy ZIP | zapisane bez kompresji, system tworzący 0, wersja tworząca 2.0, wersja wymagana 1.0, wszystkie bity flag 0 (flaga UTF-8 nieustawiona), atrybuty zewnętrzne 0 dla plików i `0x10` dla folderów, bez pól dodatkowych, bez komentarzy, bez ZIP64, jeden znacznik czasu dla wszystkich wpisów (25.11.2026, 22:50:12, bez strefy czasowej) |
+
+**Porównanie z pakietem budowanym przez skrypt.** 30 plików `.md` i `.txt` ma te same bajty co pliki w ZIP ze skillem, który `tools/release.py` buduje z commitu `569570c`. Zbudowany ZIP różni się tym, że nie ma ikony ani wpisów folderów (30 wpisów), kompresuje pliki (Deflate), zapisuje system tworzący 3, wersję wymaganą 2.0 i uniksowe atrybuty zewnętrzne, a znacznik czasu bierze z commitu.
+
+**Czego to nie pokazuje.** Jeden przyjęty plik nie mówi, które z tych cech są potrzebne do wgrania, ani nie pokazuje, że plik o innych cechach zostanie odrzucony.
+
+Google wymienia obsługiwane typy plików, wśród nich pliki graficzne, oraz wymaga pliku `SKILL.md` w głównym folderze i łącznie najwyżej 100 MB: [pomoc Google o Skills](https://support.google.com/gemini/answer/17094296?hl=en) (po angielsku, odczytana 26.11.2026).
+
 ## Pierwszy test
 
 1. Otwórz skonfigurowany Skill/Gem (albo nowy czat z dołączonym `2-agents/gemini/setup-dialog.md`) i napisz „start”.

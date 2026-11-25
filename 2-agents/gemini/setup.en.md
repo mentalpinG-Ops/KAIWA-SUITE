@@ -40,6 +40,30 @@ Whether Gemini runs code: in a test on a Google Pro account on 25 November 2026 
 
 The stream of consciousness instructions (`stream/INSTRUCTIONS.txt`) are in English and stay so, because they are text for the model (a prompt), not for the reader. They were derived from the Copilot instructions and are untested on this platform. They tell the agent to reply in the user's language, but their fixed short replies are in English.
 
+## Format of an accepted skill package
+
+**Observed with one file in one account. Not verified for other accounts.** On 26 November 2026 the publisher handed over a ZIP file as the version of the skill that they had managed to upload. The file was then read on a computer. The record does not say where and how it was uploaded, which account type was used or which program built the file. The upload itself was not watched during this check. Acceptance of the file says nothing about how the skill behaves in a chat.
+
+What the file holds:
+
+| Property | Value |
+|---|---|
+| Size and SHA-256 | 577,078 bytes, `c43e97a228431043c304724a4de383d57f4d69ce84305822a0bda17338e06d43` |
+| Entries | 42: 31 files and 11 folder entries |
+| Unpacked | 571,266 bytes, largest file `method/prompts/framework-catalog.md` (54,948 bytes) |
+| Layout | no wrapping folder. In the main folder: `SKILL.md`, `DISCLOSURE.md`, `LICENSE-COMMERCIAL.md`, `LICENSE.txt`, `kaiwa-icon-192.png` and the folders `analysis/`, `map/`, `method/`, `sources/`, `stream/` |
+| `SKILL.md` | one, in the main folder. Its YAML header has exactly two fields, `name` (`kaiwa-suite`) and `description` (368 characters) |
+| File types | 25 `.md`, 5 `.txt`, 1 `.png` (192 × 192 pixels, 10,693 bytes, same bytes as `design/logo/kaiwa-icon-192.png`) |
+| Text files | UTF-8 without a byte order mark, LF line ends, final line break |
+| Names | only unaccented Latin letters, digits, `.`, `-`, `_` and `/`. Longest path 57 characters, at most three folder levels above a file |
+| ZIP entries | stored without compression, creator system 0, version made by 2.0, version needed 1.0, all flag bits 0 (the UTF-8 flag is not set), external attributes 0 for files and `0x10` for folders, no extra fields, no comments, no ZIP64, one time stamp for all entries (25 November 2026, 22:50:12, no time zone) |
+
+**Comparison with the package build.** The 30 `.md` and `.txt` files have the same bytes as the files in the skill ZIP that `tools/release.py` builds from commit `569570c`. The build differs in these points: it holds no icon and no folder entries (30 entries), it compresses the files (Deflate), it writes creator system 3, version needed 2.0 and Unix external attributes, and its time stamp comes from the commit.
+
+**What this does not show.** One accepted file does not tell which of these properties are needed for an upload, and it does not show that a file with other properties is rejected.
+
+Google lists the supported file types, among them image files, and asks for `SKILL.md` in the main folder and at most 100 MB in total: [Create and manage skills for Gemini Apps](https://support.google.com/gemini/answer/17094296?hl=en) (read on 26 November 2026).
+
 ## First test
 
 1. Open the configured Skill/Gem (or start a chat with `2-agents/gemini/setup-dialog.md` attached) and write "start".

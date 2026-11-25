@@ -1102,6 +1102,37 @@ class ReleaseBuildTest(unittest.TestCase):
         for r in rahmen:
             self.assertIn(r, skill)
 
+    def test_gemini_skill_zip_holds_every_prompt_and_resolves_its_references(self):
+        """X1 26.11.2026: im gemini-skill-Paket darf kein Prompt und kein Skill fehlen. Pflichtstuecke sind SKILL.md, die
+        Modulanweisungen und jede .md unter method/. Jeder Datei- und Ordnerverweis in SKILL.md und in den
+        Modulanweisungen zeigt auf eine Datei im ZIP. Ausgenommen ist nur, was SKILL.md als nicht enthalten nennt."""
+        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-gemini-skill-%s.zip" % self.ver))
+        namen = set(z.namelist())
+        module = ["%s/INSTRUCTIONS.txt" % p.parent.name for p in sorted((ROOT / "2-agents/gemini").glob("*/INSTRUCTIONS.txt"))]
+        methode = [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "method").rglob("*.md"))]
+        self.assertEqual(len(module), 4)
+        self.assertFalse(sorted(set(["SKILL.md"] + module + methode) - namen))
+        skill = z.read("SKILL.md").decode("utf-8")
+        ausserhalb = {"tools/search.py", "4-without-ai/registers.xlsx"}
+        punkt4 = skill[skill.index("4. Not part of this skill"):skill.index("5. One KAIWA module")]
+        for pfad in ausserhalb:
+            self.assertIn(pfad, punkt4)
+        blaetter = {n.rsplit("/", 1)[-1] for n in namen}
+        verweis = re.compile(r"(?<![\w/.…-])((?:[\w.-]+/)+(?:[\w.-]+\.(?:md|txt|py|xlsx))?|[\w.-]+\.md)(?![\w/-])")
+        for quelle in ["SKILL.md"] + module:
+            text = re.sub(r"https?://\S+", "", z.read(quelle).decode("utf-8"))
+            for ziel in sorted(set(verweis.findall(text)) - ausserhalb):
+                if ziel.endswith("/"):
+                    ok = any(n.startswith(ziel) or n.startswith("method/prompts/" + ziel) for n in namen)
+                elif "/" in ziel:
+                    ok = ziel in namen or "method/prompts/" + ziel in namen
+                else:
+                    ok = ziel in blaetter
+                self.assertTrue(ok, "%s verweist auf %s, nicht im ZIP" % (quelle, ziel))
+        liste = re.search(r"files of ten frameworks: ([a-z, -]+)\.", skill).group(1).split(", ")
+        for rahmen in liste:
+            self.assertEqual(sum(n.startswith("method/prompts/") and n.endswith("/%s.md" % rahmen) for n in namen), 1, rahmen)
+
     def test_plugin_skills_carry_the_module_text(self):
         z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-copilot-plugin-%s.zip" % self.ver))
         for m in ("stream", "map", "analysis", "sources"):

@@ -1137,6 +1137,33 @@ class ReleaseBuildTest(unittest.TestCase):
         for rahmen in liste:
             self.assertEqual(sum(n.startswith("method/prompts/") and n.endswith("/%s.md" % rahmen) for n in namen), 1, rahmen)
 
+    def test_gemini_skill_promises_no_save_and_no_excel_without_code(self):
+        """X1 26.11.2026: ohne Code verspricht das gemini-skill-Paket weder ein Speichern noch eine Excel-Datei. Geprueft
+        werden die festen Antworten ohne Code und jeder Satz, der eine Excel-Datei oder das Register zusagt. Das
+        Einfuegefeld stream/SKILL.md steht nicht im ZIP und wird mitgeprueft."""
+        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-gemini-skill-%s.zip" % self.ver))
+        antworten = {l[:2]: l for l in z.read("stream/INSTRUCTIONS.txt").decode("utf-8").splitlines() if re.match(r"R\d\. ", l)}
+        self.assertEqual(sorted(antworten), ["R1", "R2", "R3", "R4"])
+        mit, trenner, ohne = antworten["R3"].partition("After R2 (no code):")
+        self.assertTrue(trenner, "R3 braucht eine Fassung ohne Code")
+        self.assertIn('"Zapisano, wpis N."', mit)
+        for s in ('"Wpis N."', '"Entry N."', '"Eintrag N."'):
+            self.assertIn(s, ohne)
+        for text in (antworten["R2"], ohne):
+            self.assertNotRegex(text.lower(), r"zapisa|zapisz|zapisuj|recorded|saved|stored|gespeichert|erfasst")
+        zusage = re.compile(r"plik(u|iem)? Excel|Excel file|Excel-Datei|SHA-256 register|rejestr\w* skrótów", re.I)
+        bedingung = re.compile(r"gdy kod|gdy czat wykonuje kod|bez kodu|with code|without code|only with code", re.I)
+        laufzeit = [n for n in z.namelist() if n == "SKILL.md" or n.endswith("/INSTRUCTIONS.txt")]
+        texte = [(n, z.read(n).decode("utf-8")) for n in laufzeit]
+        texte.append(("stream/SKILL.md", (ROOT / "2-agents/gemini/stream/SKILL.md").read_text(encoding="utf-8")))
+        gefunden = 0
+        for name, text in texte:
+            for satz in re.split(r"(?<=[.!?])\s+|\n", re.sub(r"```.*?```", "", text, flags=re.S)):
+                if zusage.search(satz):
+                    gefunden += 1
+                    self.assertRegex(satz, bedingung, "%s: Zusage ohne Code-Bedingung: %s" % (name, satz))
+        self.assertGreaterEqual(gefunden, 4)
+
     def test_plugin_skills_carry_the_module_text(self):
         z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-copilot-plugin-%s.zip" % self.ver))
         for m in ("stream", "map", "analysis", "sources"):

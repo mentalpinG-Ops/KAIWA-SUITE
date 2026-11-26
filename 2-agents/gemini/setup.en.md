@@ -8,7 +8,7 @@ Product 26.01, version 0.2.2 (draft), 22 November 2026. Not released. Publisher:
 
 ## Get the package
 
-Open the package page https://mentalping-ops.github.io/KAIWA-SUITE/, choose the vendor "Google Gemini" and press the download button. Unpack the ZIP file into a folder of your choice. All paths in this guide start in that folder.
+For the Gemini skill, open the package page https://mentalping-ops.github.io/KAIWA-SUITE/, press the download button on the card "Gemini" and upload the ZIP as it is (Route 2). The package page offers only this skill ZIP for Gemini. The other routes need the files of the package: download `KAIWA-SUITE-gemini-<version>.zip` from the releases at https://github.com/mentalpinG-Ops/KAIWA-SUITE/releases and unpack it into a folder of your choice. All paths in this guide start in that folder.
 
 ## What you need
 
@@ -20,7 +20,7 @@ Open the package page https://mentalping-ops.github.io/KAIWA-SUITE/, choose the 
 
 1. **Route 1, plain chat with attachment (zero setup, untested in Gemini):** Attach `2-agents/gemini/setup-dialog.md` to a new Gemini chat and write "start". The assistant guides you through module selection and provides ready-to-paste instructions.
 2. **Route 2, Skill or Gem (persistent setup):**
-   - **Personal accounts 18+ (Gemini web/app):** Download `KAIWA-SUITE-gemini-skill-<version>.zip` from the package page. In the Gemini web app open **Skills**, choose **Create** and **Upload**, select the ZIP and finish with **Create**. Google accepts a `SKILL.md` file, a folder or a ZIP with `SKILL.md` in the main folder, up to 100 MB (Google help page on Skills, read on 25 November 2026). The skill holds the four modules, ten frameworks and the protocols, no scripts. Tested state (25 November 2026, tried by the publisher in a Google Pro account): the skill ZIP was accepted (name `kaiwa-suite`), the skill was active and called, and a stream session started. Everything else is untested in Gemini.
+   - **Personal accounts 18+ (Gemini web/app):** Download `KAIWA-SUITE-gemini-skill-<version>.zip` from the package page. In the Gemini web app open **Skills**, choose **Create** and **Upload**, select the ZIP and finish with **Create**. Google accepts a `SKILL.md` file, a folder or a ZIP with `SKILL.md` in the main folder, up to 100 MB (Google help page on Skills, read on 25 November 2026). The skill holds the four modules, ten frameworks and the protocols, no scripts. Tested state: on a file of the same structure as this ZIP the publisher checked upload, activation and the analysis module (reported on 26 November 2026). The ZIP with the later corrections has not been tested yet. In an earlier test (25 November 2026, Google Pro account) a skill ZIP was accepted (name `kaiwa-suite`), the skill was active and called, and a stream session started. The end of a stream session, the context map and the sources module are not checked.
    - **Google Workspace education/work accounts (where Gems are active):** Open **Explore Gems** (menu name unverified), choose **New Gem**, and paste name, description and instructions from the chosen module folder.
 3. **Route 3, connected Google Drive folder (Workspace integration):** When the Google Workspace extension is enabled on your account, keep `method/protocols/` and `method/prompts/` in Google Drive (unverified) and reference them directly in chat.
 4. **Route 4, local verification without AI:** Run the scripts in `tools/` (`dictation_ledger.py`, `context.py`, `search.py`) or use `4-without-ai/registers.xlsx`.
@@ -35,7 +35,7 @@ Whether Gemini runs code: in a test on a Google Pro account on 25 November 2026 
 |---|---|---|---|
 | KAIWA: stream of consciousness (`strumień świadomości`) | `2-agents/gemini/stream/` | yes for SHA-256 hashes and `.xlsx`, but Gemini reported no interpreter (model statement, not checked) | skill uploaded and called, a session started, end of session without code fixed in `stream/INSTRUCTIONS.txt` and not retested, otherwise draft |
 | KAIWA: context map (`mapa kontekstu`) | `2-agents/gemini/map/` | yes for `kontekst-1` validation and `.xlsx`, but Gemini reported no interpreter (model statement, not checked) | draft, untested in Gemini, case without code added to `map/INSTRUCTIONS.txt` |
-| KAIWA: analysis (`analiza`) | `2-agents/gemini/analysis/` | no | draft, untested in Gemini |
+| KAIWA: analysis (`analiza`) | `2-agents/gemini/analysis/` | no | checked by the publisher in the skill, on a file of the same structure as the skill ZIP (reported on 26 November 2026), the ZIP with the later corrections not tested, otherwise draft |
 | KAIWA: sources (`źródła`) | `2-agents/gemini/sources/` | optional (for `.xlsx` export) | draft, untested in Gemini |
 
 The stream of consciousness instructions (`stream/INSTRUCTIONS.txt`) are in English and stay so, because they are text for the model (a prompt), not for the reader. They were derived from the Copilot instructions and are untested on this platform. They tell the agent to reply in the user's language, but their fixed short replies are in English.
@@ -58,7 +58,7 @@ What the file holds:
 | Names | only unaccented Latin letters, digits, `.`, `-`, `_` and `/`. Longest path 57 characters, at most three folder levels above a file |
 | ZIP entries | stored without compression, creator system 0, version made by 2.0, version needed 1.0, all flag bits 0 (the UTF-8 flag is not set), external attributes 0 for files and `0x10` for folders, no extra fields, no comments, no ZIP64, one time stamp for all entries (25 November 2026, 22:50:12, no time zone) |
 
-**Comparison with the package build.** The 30 `.md` and `.txt` files have the same bytes as the files in the skill ZIP that `tools/release.py` builds from commit `569570c`. The build differs in these points: it holds no icon and no folder entries (30 entries), it compresses the files (Deflate), it writes creator system 3, version needed 2.0 and Unix external attributes, and its time stamp comes from the commit.
+**The package build follows this form.** `tools/release.py` builds the skill ZIP with the same 42 entries, the same paths in the same order and the same ZIP header values, including the icon from `design/logo/kaiwa-icon-192.png`. The target form is recorded in `release/gemini-skill-struktur.json`, without any file contents, and a test compares the build with it. The build differs from the observed file in three texts that were corrected afterwards (`SKILL.md`, `sources/INSTRUCTIONS.txt`, `stream/INSTRUCTIONS.txt`), therefore also in size and checksum, and in the time stamp, which comes from the commit. The ZIP with the corrected texts has not been uploaded to Gemini yet. The other packages of KAIWA are built as before.
 
 **What this does not show.** One accepted file does not tell which of these properties are needed for an upload, and it does not show that a file with other properties is rejected.
 

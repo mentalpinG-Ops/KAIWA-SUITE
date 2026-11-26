@@ -16,7 +16,7 @@ python -I tools/release.py pruefen --ausgabe dist/release
 - `KAIWA-SUITE-copilot-skill-<version>.zip` (one `SKILL.md` in the root) and `KAIWA-SUITE-copilot-plugin-<version>.zip` (`manifest.json`, two icons, four skills), sources in `2-agents/copilot/skill/` and `2-agents/copilot/plugin/`, references taken from `method/` at build time.
 - `KAIWA-SUITE-chatgpt-plugin-<version>.zip` (`plugin.json`, `.codex-plugin/plugin.json`, four skills with their references), sources in `2-agents/chatgpt/plugin/`, references taken from `2-agents/chatgpt/` and `method/` at build time. `tools/chatgpt_plugin.py` builds the same files.
 - `KAIWA-SUITE-chatgpt-project-kit-<version>.zip` (flat: `INSTRUCTIONS.txt`, `PROJECT.md`, `registers.xlsx`, `kaiwa-template.docx`, `README.pl.md`, licences), sources in `2-agents/chatgpt/project-kit/` and `4-without-ai/`. `tools/chatgpt_plugin.py --kit` builds the same files.
-- `KAIWA-SUITE-gemini-skill-<version>.zip` (flat, `SKILL.md` in the root, the four module instructions, `method/` prompts and protocols, licences), source `2-agents/gemini/skill/SKILL.md`.
+- `KAIWA-SUITE-gemini-skill-<version>.zip` (flat, `SKILL.md` in the root, the four module instructions, `method/` prompts and protocols, licences, `kaiwa-icon-192.png`), source `2-agents/gemini/skill/SKILL.md`. Only this ZIP has its own form: stored without compression, with folder entries, creator system 0, in the order of `sets.json`. The target form is `gemini-skill-struktur.json`. The package page offers for Gemini only this ZIP, the bundle `KAIWA-SUITE-gemini-<version>.zip` stays in the release.
 - The same files without the version in the name, `SHA256SUMS.txt` and `release-manifest.json`.
 
 ## Publish / Publikacja

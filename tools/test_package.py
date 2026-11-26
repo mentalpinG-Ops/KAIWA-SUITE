@@ -1078,10 +1078,11 @@ class ReleaseBuildTest(unittest.TestCase):
     def test_gemini_skill_zip_follows_the_upload_rules(self):
         """Google-Hilfe "Skills fuer Gemini-Apps erstellen und verwalten" und der Dialog "Skill hochladen" (X1 25.11.2026):
         SKILL.md im Hauptordner, Name in Kleinbuchstaben mit Bindestrich, nur unterstuetzte Dateitypen (der Dialog nennt
-        CSV, PY, TXT, MD, das Paket nimmt nur .md und .txt), hoechstens 100 MB, keine Skripte, keine versteckten Dateien,
-        jede Datei, auf die SKILL.md und die Modulanweisungen verweisen, liegt im Skill."""
+        CSV, PY, TXT, MD, das Paket nimmt fuer Texte nur .md und .txt), hoechstens 100 MB, keine Skripte, keine versteckten Dateien,
+        jede Datei, auf die SKILL.md und die Modulanweisungen verweisen, liegt im Skill. Seit 26.11.2026 liegt wie in
+        der hochgeladenen Datei das Icon als einzige weitere Datei dabei."""
         z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-gemini-skill-%s.zip" % self.ver))
-        namen = z.namelist()
+        namen = [n for n in z.namelist() if not n.endswith("/")]
         self.assertEqual([n for n in namen if n.lower().endswith("skill.md")], ["SKILL.md"])
         kopf = re.match(r"---\n(.*?)\n---\n", z.read("SKILL.md").decode("utf-8"), re.S)
         self.assertIsNotNone(kopf)
@@ -1090,7 +1091,8 @@ class ReleaseBuildTest(unittest.TestCase):
         self.assertEqual(felder["name"], "kaiwa-suite")
         self.assertRegex(felder["name"], r"^[a-z0-9]+(-[a-z0-9]+)*$")
         self.assertTrue(0 < len(felder["description"]) <= 1024)
-        self.assertEqual({os.path.splitext(n)[1] for n in namen}, {".md", ".txt"})
+        self.assertEqual({os.path.splitext(n)[1] for n in namen}, {".md", ".txt", ".png"})
+        self.assertEqual([n for n in namen if n.endswith(".png")], ["kaiwa-icon-192.png"])
         self.assertLess(sum(i.file_size for i in z.infolist()), 100 * 1024 * 1024)
         self.assertFalse([n for n in namen if n.startswith(".") or "/." in n or "__pycache__" in n])
         skill = z.read("SKILL.md").decode("utf-8")
@@ -1105,6 +1107,31 @@ class ReleaseBuildTest(unittest.TestCase):
         self.assertEqual(len(rahmen), 10)
         for r in rahmen:
             self.assertIn(r, skill)
+
+    def test_gemini_skill_zip_has_the_recorded_structure(self):
+        """X1 26.11.2026: das Paket baut Struktur und ZIP-Form der Datei nach, die sich hochladen liess. Die Soll-Liste
+        release/gemini-skill-struktur.json haelt Pfade, Reihenfolge und Kopfwerte, keine Inhalte."""
+        import struct
+        soll = json.loads((ROOT / "release/gemini-skill-struktur.json").read_text(encoding="utf-8"))
+        pfad = self.out / ("KAIWA-SUITE-gemini-skill-%s.zip" % self.ver)
+        roh = pfad.read_bytes()
+        z = zipfile.ZipFile(pfad)
+        eintraege = z.infolist()
+        self.assertEqual([i.filename for i in eintraege], soll["eintraege"])
+        zentral, lokal = soll["zentral"], soll["lokal"]
+        for i in eintraege:
+            for feld in ("create_system", "create_version", "extract_version", "flag_bits", "compress_type", "internal_attr"):
+                self.assertEqual(getattr(i, feld), zentral[feld], i.filename + ": " + feld)
+            self.assertEqual(i.external_attr, zentral["external_attr_ordner" if i.is_dir() else "external_attr_datei"], i.filename)
+            self.assertEqual((len(i.extra), len(i.comment)), (zentral["extra_bytes"], zentral["comment_bytes"]), i.filename)
+            sig, version, flags, methode, _, _, _, _, _, _, extra = struct.unpack("<4s5H3L2H", roh[i.header_offset:i.header_offset + 30])
+            self.assertEqual((sig, version, flags, methode, extra),
+                             (b"PK", lokal["extract_version"], lokal["flag_bits"], lokal["compress_type"], lokal["extra_bytes"]), i.filename)
+        self.assertEqual(len({i.date_time for i in eintraege}), 1)
+        self.assertEqual(z.comment, b"")
+        self.assertEqual(len(roh) - roh.rfind(b"PK"), 22)
+        self.assertEqual(roh.find(b"PK"), 0)
+        self.assertEqual(z.read("kaiwa-icon-192.png"), (ROOT / "design/logo/kaiwa-icon-192.png").read_bytes())
 
     def test_gemini_skill_zip_holds_every_prompt_and_resolves_its_references(self):
         """X1 26.11.2026: im gemini-skill-Paket darf kein Prompt und kein Skill fehlen. Pflichtstuecke sind SKILL.md, die
@@ -1279,10 +1306,11 @@ class PagesTest(unittest.TestCase):
         for rel in self.PAGES:
             for pkg in self.parse(rel).pkgs:
                 self.assertIn(pkg, gueltig, rel)
-        for rel, v in zip(self.VENDOR_PAGES, ("copilot", "gemini", "chatgpt", "claude")):
+        for rel, v in zip(self.VENDOR_PAGES, ("copilot", "gemini-skill", "chatgpt", "claude")):
             self.assertIn(v, self.parse(rel).pkgs, rel)
+        # X1 26.11.2026: fuer Gemini bietet die Seite nur das Skill-ZIP an, das Buendel "gemini" bleibt nur im Release
         self.assertEqual({p for p in self.parse("index.html").pkgs},
-                         set(REL.ANBIETER) | {"chatgpt-plugin", "chatgpt-project-kit", "gemini-skill"})
+                         (set(REL.ANBIETER) - {"gemini"}) | {"chatgpt-plugin", "chatgpt-project-kit", "gemini-skill"})
 
     def test_chatgpt_page_offers_the_plugin_zip(self):
         t = (ROOT / "get/chatgpt.html").read_text(encoding="utf-8")
@@ -1298,7 +1326,7 @@ class PagesTest(unittest.TestCase):
     def test_gemini_page_offers_the_skill_zip(self):
         t = (ROOT / "get/gemini.html").read_text(encoding="utf-8")
         self.assertIn('data-pkg="gemini-skill" data-label="Skill ZIP (for Skills &gt; Upload)"', t)
-        self.assertIn('data-pkg="gemini" data-label="Bundle to unpack (not for skill upload)"', t)
+        self.assertEqual(self.parse("get/gemini.html").pkgs, ["gemini-skill"])
         self.assertIn('href="#skl"', t)
 
     def test_chatgpt_page_states_the_tested_state_and_the_three_ways(self):
@@ -1317,7 +1345,8 @@ class PagesTest(unittest.TestCase):
         t = (ROOT / "get/gemini.html").read_text(encoding="utf-8")
         for s in ('id="tst"', 'href="#tst"', "Google Pro account", "<code>kaiwa-suite</code>", "stream session started",
                   "no Python interpreter", "a statement of the model, not checked independently", "pseudocode",
-                  "not tested again", "never tried"):
+                  "not tested again", "never tried", "file of the same structure", "upload, activation and the analysis module",
+                  "has not been tested yet"):
             self.assertIn(s.lower(), t.lower(), s)
         self.assertNotIn("All four modules are drafts", t)
         # der Schritt "First test" darf den Python-Check nicht mehr als sicher voraussetzen
@@ -1335,11 +1364,13 @@ class PagesTest(unittest.TestCase):
         for pkg, label in (("chatgpt", "Bundle for four projects (not for plugin upload)"),
                            ("chatgpt-plugin", "Plugin ZIP (every chat)"),
                            ("chatgpt-project-kit", "Project kit ZIP (for topic projects)"),
-                           ("gemini", "Bundle to unpack (not for skill upload)"),
                            ("gemini-skill", "Skill ZIP (for Skills &gt; Upload)")):
             self.assertRegex(t, r'data-pkg="%s" data-label="%s"' % (re.escape(pkg), re.escape(label)))
-        for s in ("Never uploaded", "Gemini reported no Python interpreter", "Tried only in part"):
+        for s in ("Never uploaded", "Gemini reported no Python interpreter", "Tried only in part",
+                  "file of the same structure", "has not been tested yet"):
             self.assertIn(s, t, s)
+        self.assertNotIn('data-pkg="gemini"', t)
+        self.assertEqual(t.count('href="get/gemini.html"'), 1)
 
     def test_script_says_when_a_file_is_not_in_the_release_yet(self):
         # gemini-skill steht erst mit dem naechsten Tag im Manifest: die Karte zeigt dann Text statt eines toten Knopfs

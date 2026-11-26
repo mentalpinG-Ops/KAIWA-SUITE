@@ -792,7 +792,16 @@
   "gemini-skill": {
    "zip": "KAIWA-SUITE-gemini-skill",
    "wurzelordner": false,
+   "form": "mit-ordnern",
    "dateien": [
+    [
+     "SKILL.md",
+     "2-agents/gemini/skill/SKILL.md"
+    ],
+    [
+     "analysis/INSTRUCTIONS.txt",
+     "2-agents/gemini/analysis/INSTRUCTIONS.txt"
+    ],
     [
      "DISCLOSURE.md",
      "DISCLOSURE.md"
@@ -806,20 +815,8 @@
      "LICENSE"
     ],
     [
-     "SKILL.md",
-     "2-agents/gemini/skill/SKILL.md"
-    ],
-    [
-     "analysis/INSTRUCTIONS.txt",
-     "2-agents/gemini/analysis/INSTRUCTIONS.txt"
-    ],
-    [
      "map/INSTRUCTIONS.txt",
      "2-agents/gemini/map/INSTRUCTIONS.txt"
-    ],
-    [
-     "method/prompts/LICENSE.md",
-     "method/prompts/LICENSE.md"
     ],
     [
      "method/prompts/core/artifact-triage.md",
@@ -854,6 +851,10 @@
      "method/prompts/framework-catalog.md"
     ],
     [
+     "method/prompts/LICENSE.md",
+     "method/prompts/LICENSE.md"
+    ],
+    [
      "method/prompts/philosophical/hermeneutics.md",
      "method/prompts/philosophical/hermeneutics.md"
     ],
@@ -870,10 +871,6 @@
      "method/prompts/social-science/systems-theory.md"
     ],
     [
-     "method/protocols/LICENSE.md",
-     "method/protocols/LICENSE.md"
-    ],
-    [
      "method/protocols/actant-self-check.md",
      "method/protocols/actant-self-check.md"
     ],
@@ -884,6 +881,10 @@
     [
      "method/protocols/interpretive-frame-protocol.md",
      "method/protocols/interpretive-frame-protocol.md"
+    ],
+    [
+     "method/protocols/LICENSE.md",
+     "method/protocols/LICENSE.md"
     ],
     [
      "method/protocols/provenance-protocol.md",
@@ -912,6 +913,10 @@
     [
      "stream/INSTRUCTIONS.txt",
      "2-agents/gemini/stream/INSTRUCTIONS.txt"
+    ],
+    [
+     "kaiwa-icon-192.png",
+     "design/logo/kaiwa-icon-192.png"
     ]
    ]
   }

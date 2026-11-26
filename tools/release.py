@@ -126,6 +126,35 @@ def zip_bytes(eintraege, zeit):
     return buf.getvalue()
 
 
+def zip_bytes_mit_ordnern(eintraege, zeit):
+    """Nur fuer gemini-skill (X1 26.11.2026): Form einer Datei, die sich hochladen liess, Soll-Liste in
+    release/gemini-skill-struktur.json. Unkomprimiert, Erzeugersystem 0, benoetigte Version 1.0, vor der ersten Datei
+    eines Ordners ein Ordnereintrag, Reihenfolge wie uebergeben, ein Zeitstempel. Welche dieser Eigenschaften fuer den
+    Upload noetig ist, ist nicht belegt."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
+        ordner = set()
+
+        def schreibe(name, data):
+            zi = zipfile.ZipInfo(name, zeitstempel(zeit))
+            zi.compress_type = zipfile.ZIP_STORED
+            zi.create_system = 0
+            zi.create_version = 20
+            zi.extract_version = 10
+            z.writestr(zi, data)
+            zi.external_attr = 0x10 if name.endswith("/") else 0  # erst jetzt: zipfile setzt beim Schreiben Unix-Rechte
+
+        for name, data in eintraege:
+            teile = name.split("/")[:-1]
+            for n in range(1, len(teile) + 1):
+                pfad = "/".join(teile[:n]) + "/"
+                if pfad not in ordner:
+                    ordner.add(pfad)
+                    schreibe(pfad, b"")
+            schreibe(name, data)
+    return buf.getvalue()
+
+
 def anbieter_zip(q, s, anbieter, ver):
     files = dateisatz(q, s, anbieter)
     wurzel = "KAIWA-SUITE-%s/" % anbieter
@@ -152,6 +181,8 @@ def paket_zip(q, paket):
         else:
             data = q.lies(quelle)
         eintr.append((ziel, data))
+    if paket.get("form") == "mit-ordnern":
+        return zip_bytes_mit_ordnern(eintr, q.zeit), len(eintr)
     eintr.sort(key=lambda e: e[0])
     return zip_bytes(eintr, q.zeit), len(eintr)
 
@@ -193,8 +224,9 @@ def pruefe(q, ausgabe):
     for e in m1["dateien"]:
         z = zipfile.ZipFile(ausgabe / e["name"])
         namen = z.namelist()
-        if len(namen) != e["dateien"]:
-            befunde.append("%s: %d Eintraege, Manifest nennt %d" % (e["name"], len(namen), e["dateien"]))
+        dateinamen = [n for n in namen if not n.endswith("/")]  # Ordnereintraege zaehlen nicht (nur gemini-skill)
+        if len(dateinamen) != e["dateien"]:
+            befunde.append("%s: %d Dateien, Manifest nennt %d" % (e["name"], len(dateinamen), e["dateien"]))
         if len(set(namen)) != len(namen):
             befunde.append(e["name"] + ": doppelter Eintrag")
         if z.testzip() is not None:

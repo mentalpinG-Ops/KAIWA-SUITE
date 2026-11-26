@@ -8,7 +8,7 @@ Produkt 26.01, wersja 0.2.2 (robocza), 22.11.2026. Nie wydana. Wydawca: Denis Po
 
 ## Pobranie pakietu
 
-Otwórz stronę pakietu https://mentalping-ops.github.io/KAIWA-SUITE/, wybierz dostawcę „Google Gemini” i naciśnij przycisk pobierania. Rozpakuj plik ZIP do wybranego folderu. Wszystkie ścieżki w tej instrukcji zaczynają się w tym folderze.
+Dla skilla Gemini otwórz stronę pakietu https://mentalping-ops.github.io/KAIWA-SUITE/, naciśnij przycisk pobierania na karcie „Gemini” i wgraj ZIP taki, jaki jest (droga 2). Strona pakietu udostępnia dla Gemini tylko ten ZIP ze skillem. Pozostałe drogi wymagają plików pakietu: pobierz `KAIWA-SUITE-gemini-<wersja>.zip` z wydań pod adresem https://github.com/mentalpinG-Ops/KAIWA-SUITE/releases i rozpakuj do wybranego folderu. Wszystkie ścieżki w tej instrukcji zaczynają się w tym folderze.
 
 ## Czego potrzebujesz
 
@@ -22,7 +22,7 @@ Google Gemini obsługuje cztery drogi użycia, dopasowane do ustawień włączon
 
 1. **Droga 1, czat z załącznikiem (bez konfiguracji, niesprawdzone w Gemini):** Dołączasz do nowej rozmowy plik `2-agents/gemini/setup-dialog.md` i piszesz „start”. Asystent prowadzi cię przez wybór modułu i daje gotowy tekst do wklejenia.
 2. **Droga 2, Skill lub Gem (stała konfiguracja bez powtarzania instrukcji):**
-   - **Konta prywatne od 18 lat (Gemini web/app):** Pobierz `KAIWA-SUITE-gemini-skill-<wersja>.zip` ze strony pakietu. W aplikacji Gemini w przeglądarce otwórz **Skills**, wybierz **Erstellen** (Utwórz) i **Hochladen** (Wgraj), wskaż ZIP i zakończ przyciskiem **Erstellen**. Google przyjmuje plik `SKILL.md`, folder albo ZIP z `SKILL.md` w głównym folderze, do 100 MB (strona pomocy Google o Skills, odczytana 25.11.2026). Skill zawiera cztery moduły, dziesięć ram i protokoły, bez skryptów. Stan testów (25.11.2026, wypróbowane przez wydawcę na koncie Google Pro): ZIP ze skillem został przyjęty (nazwa `kaiwa-suite`), skill był aktywny i wywołany, sesja strumienia ruszyła. Wszystko inne jest w Gemini nieprzetestowane.
+   - **Konta prywatne od 18 lat (Gemini web/app):** Pobierz `KAIWA-SUITE-gemini-skill-<wersja>.zip` ze strony pakietu. W aplikacji Gemini w przeglądarce otwórz **Skills**, wybierz **Erstellen** (Utwórz) i **Hochladen** (Wgraj), wskaż ZIP i zakończ przyciskiem **Erstellen**. Google przyjmuje plik `SKILL.md`, folder albo ZIP z `SKILL.md` w głównym folderze, do 100 MB (strona pomocy Google o Skills, odczytana 25.11.2026). Skill zawiera cztery moduły, dziesięć ram i protokoły, bez skryptów. Stan testów: na pliku o tej samej strukturze co ten ZIP wydawca sprawdził wgranie, aktywację i moduł analizy (zgłoszone 26.11.2026). ZIP z późniejszymi poprawkami nie był jeszcze testowany. We wcześniejszym teście (25.11.2026, konto Google Pro) ZIP ze skillem został przyjęty (nazwa `kaiwa-suite`), skill był aktywny i wywołany, sesja strumienia ruszyła. Zakończenie sesji strumienia, mapa kontekstu i moduł źródeł nie są sprawdzone.
    - **Konta uczelniane i służbowe Google Workspace (tam, gdzie działają Gems):** Wybierz **Eksploruj Gems** (nazwa menu niesprawdzona), kliknij **Nowy Gem** (polska nazwa niesprawdzona, po angielsku „New Gem“), wklej nazwę, opis i instrukcje z wybranego folderu (`2-agents/gemini/stream/`, `2-agents/gemini/map/`, `2-agents/gemini/analysis/`, `2-agents/gemini/sources/`).
 3. **Droga 3, podłączenie folderu Google Drive (Workspace / połączone aplikacje):** Jeśli na koncie masz włączone rozszerzenie Google Workspace, możesz trzymać `method/protocols/` i `method/prompts/` na Dysku Google i odwoływać się do nich w rozmowie bez ponownego wgrywania (niesprawdzone).
 4. **Droga 4, praca lokalna bez AI lub weryfikacja skrótów:** Te same skrypty z folderu `tools/` (`dictation_ledger.py`, `context.py`, `search.py`) oraz arkusze w `4-without-ai/registers.xlsx` sprawdzają wyniki poza Gemini.
@@ -37,7 +37,7 @@ Czy Gemini wykonuje kod: w teście na koncie Google Pro 25.11.2026 sam Gemini po
 |---|---|---|---|
 | KAIWA: strumień świadomości | `2-agents/gemini/stream/` | tak, do skrótów SHA-256 i pliku `.xlsx`, ale Gemini zgłosił brak interpretera (wypowiedź modelu, niesprawdzona) | skill wgrany i wywołany, sesja rozpoczęta, koniec sesji bez kodu poprawiony w `stream/INSTRUCTIONS.txt` i niesprawdzony ponownie, poza tym wersja robocza |
 | KAIWA: mapa kontekstu | `2-agents/gemini/map/` | tak, do walidacji `kontekst-1`, układu pliku mapy z `1-start/context.pl.md` i `.xlsx`, ale Gemini zgłosił brak interpretera (wypowiedź modelu, niesprawdzona) | wersja robocza, nieprzetestowana w Gemini, przypadek bez kodu dodany w `map/INSTRUCTIONS.txt` |
-| KAIWA: analiza | `2-agents/gemini/analysis/` | nie | wersja robocza, nieprzetestowana w Gemini |
+| KAIWA: analiza | `2-agents/gemini/analysis/` | nie | sprawdzona przez wydawcę w skillu, na pliku o tej samej strukturze co ZIP ze skillem (zgłoszone 26.11.2026), ZIP z późniejszymi poprawkami nietestowany, poza tym wersja robocza |
 | KAIWA: źródła | `2-agents/gemini/sources/` | opcjonalnie (do eksportu `.xlsx`) | wersja robocza, nieprzetestowana w Gemini |
 
 ### Kroki dla jednego modułu (Skill lub Gem)
@@ -67,7 +67,7 @@ Co zawiera plik:
 | Nazwy | tylko litery łacińskie bez znaków diakrytycznych, cyfry, `.`, `-`, `_` i `/`. Najdłuższa ścieżka ma 57 znaków, nad plikiem są najwyżej trzy poziomy folderów |
 | Wpisy ZIP | zapisane bez kompresji, system tworzący 0, wersja tworząca 2.0, wersja wymagana 1.0, wszystkie bity flag 0 (flaga UTF-8 nieustawiona), atrybuty zewnętrzne 0 dla plików i `0x10` dla folderów, bez pól dodatkowych, bez komentarzy, bez ZIP64, jeden znacznik czasu dla wszystkich wpisów (25.11.2026, 22:50:12, bez strefy czasowej) |
 
-**Porównanie z pakietem budowanym przez skrypt.** 30 plików `.md` i `.txt` ma te same bajty co pliki w ZIP ze skillem, który `tools/release.py` buduje z commitu `569570c`. Zbudowany ZIP różni się tym, że nie ma ikony ani wpisów folderów (30 wpisów), kompresuje pliki (Deflate), zapisuje system tworzący 3, wersję wymaganą 2.0 i uniksowe atrybuty zewnętrzne, a znacznik czasu bierze z commitu.
+**Pakiet budowany przez skrypt ma tę formę.** `tools/release.py` buduje ZIP ze skillem z tymi samymi 42 wpisami, tymi samymi ścieżkami w tej samej kolejności i tymi samymi wartościami w nagłówkach ZIP, razem z ikoną z `design/logo/kaiwa-icon-192.png`. Formę docelową zapisano w `release/gemini-skill-struktur.json`, bez treści plików, a test porównuje z nią zbudowany pakiet. Zbudowany ZIP różni się od obserwowanego pliku trzema tekstami poprawionymi później (`SKILL.md`, `sources/INSTRUCTIONS.txt`, `stream/INSTRUCTIONS.txt`), a przez to także rozmiarem i sumą kontrolną, oraz znacznikiem czasu, który pochodzi z commitu. ZIP z poprawionymi tekstami nie został jeszcze wgrany do Gemini. Pozostałe pakiety KAIWA są budowane tak jak wcześniej.
 
 **Czego to nie pokazuje.** Jeden przyjęty plik nie mówi, które z tych cech są potrzebne do wgrania, ani nie pokazuje, że plik o innych cechach zostanie odrzucony.
 

@@ -543,6 +543,19 @@ class SzukajTest(unittest.TestCase):
             S.main(["xyz", "--zrodla", "doaj"], pobierz=empty, dzien="2026-11-05")
         self.assertIn("w doaj z zapytaniem „xyz” dnia 2026-11-05 nic nie znaleziono", buf.getvalue())
 
+    def test_robots_header_spellings_and_bom(self):
+        import search as S
+
+        def allowed(robots):
+            return S.robots_pozwala("https://doaj.org/api/search/articles/x", lambda url: robots)
+        for header in ("UserAgent", "User agent", "useragent", "USER AGENT"):
+            with self.subTest(header=header):
+                foreign = "User-agent: *\nDisallow: /privat/\n\n%s: other-bot\nDisallow: /\n" % header
+                self.assertTrue(allowed(foreign))                       # another bot's group does not block us
+                self.assertFalse(allowed("%s: *\nDisallow: /api/\n" % header))
+                self.assertFalse(allowed("User-agent: *\nAllow: /\n\n%s: KAIWA-szukaj\nDisallow: /\n" % header))
+        self.assertFalse(allowed("\ufeffUser-agent: *\nDisallow: /api/\n"))
+
 
 def csv_reader(path):
     import csv

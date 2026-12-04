@@ -85,6 +85,13 @@ def z_doaj(d):
 PARSERY = {"openalex": z_openalex, "crossref": z_crossref, "doaj": z_doaj}
 
 
+def wiersze_robots(tekst):
+    """Wiersze dla urllib.robotparser: bez BOM na początku, „UserAgent:” i „User agent:” jako „User-agent:”.
+    Inaczej reguły pod takim nagłówkiem trafiają do poprzedniej grupy albo giną."""
+    return [re.sub(r"^(\s*)(?:useragent|user agent)(\s*:)", r"\1User-agent\2", w, flags=re.I)
+            for w in tekst.lstrip("\ufeff").splitlines()]
+
+
 def robots_pozwala(url, pobierz):
     u = urllib.parse.urlsplit(url)
     try:
@@ -92,7 +99,7 @@ def robots_pozwala(url, pobierz):
     except Exception:
         return True                      # nieczytelny robots.txt nie blokuje
     rp = urllib.robotparser.RobotFileParser()
-    rp.parse(tekst.splitlines())
+    rp.parse(wiersze_robots(tekst))
     return rp.can_fetch(UA, url)
 
 

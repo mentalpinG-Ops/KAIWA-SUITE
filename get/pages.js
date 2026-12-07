@@ -59,6 +59,15 @@
         box.appendChild(el("span", "sum", "SHA-256 " + found.sha256));
       } else {
         var p;
+        /* A skill, plugin or project kit is uploaded as one ZIP. The whole repository is no replacement for it. */
+        if (/-(skill|plugin|project-kit)$/.test(pkg)) {
+          p = el("p", "none", m ? "This file is not in release " + m.version + ". It comes with the next release. The whole package from the main branch is no replacement, it cannot be uploaded in this form."
+                                : "The release is not available yet. The whole package from the main branch is no replacement, it cannot be uploaded in this form.");
+          altSpan(p, m ? "Tego pliku nie ma w wydaniu " + m.version + ". Pojawi się w następnym wydaniu. Cały pakiet z gałęzi main go nie zastąpi, nie da się go wgrać w tej formie."
+                       : "Wydanie nie jest jeszcze dostępne. Cały pakiet z gałęzi main nie zastąpi tego pliku, nie da się go wgrać w tej formie.");
+          box.appendChild(p);
+          continue;
+        }
         if (m) {
           p = el("p", "none", "This file is not in release " + m.version + ". It comes with the next release. Until then take the whole package from the main branch.");
           altSpan(p, "Tego pliku nie ma w wydaniu " + m.version + ". Pojawi się w następnym wydaniu. Do tego czasu pobierz cały pakiet z gałęzi main.");

@@ -8,7 +8,7 @@ KAIWA: mapa kontekstu
 
 ## Opis (Description)
 
-Prowadzi mapę kontekstu: tematy z twoich dyktatów i notatek, ich pochodzenie, połączenia między nimi i twoje cele. Proponuje, wpisuje tylko to, co zatwierdzisz, i zapisuje plik Excel z rejestrem skrótów SHA-256. Mapa jest kontekstem, nie zbiorem reguł. Keeps a context map of topics, provenance, connections and goals from your dictations.
+Prowadzi mapę kontekstu: tematy z twoich dyktatów i notatek, ich pochodzenie, połączenia między nimi i twoje cele. Proponuje i wpisuje tylko to, co zatwierdzisz. Gdy czat wykonuje kod, tworzy plik Excel z rejestrem skrótów SHA-256. Bez kodu nie ma pliku Excel ani skrótów, są tabele w rozmowie. Mapa jest kontekstem, nie zbiorem reguł. Keeps a context map of topics, provenance, connections and goals from your dictations. With code execution it creates an Excel file with a SHA-256 register. Without code there is no Excel file and no hash, only tables in the chat.
 
 ## Instrukcje (Instructions)
 

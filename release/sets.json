@@ -104,7 +104,7 @@
    "t": "Strumień świadomości / stream",
    "p": "2-agents/gemini/stream/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": "sesja ruszyła w skillu, zakończenie niesprawdzone / session started in the skill, end not checked"
   },
   {
    "l": 2,
@@ -120,7 +120,7 @@
    "t": "Analiza / analysis",
    "p": "2-agents/gemini/analysis/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": "sprawdzono w skillu na pliku o tej samej strukturze / checked in the skill on a file of the same structure"
   },
   {
    "l": 2,

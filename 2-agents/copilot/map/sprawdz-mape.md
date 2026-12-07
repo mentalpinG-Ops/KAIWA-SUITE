@@ -1,6 +1,6 @@
 # Sprawdzenie mapy / map check (KAIWA, mapa kontekstu)
 
-KAIWA SUITE 26.01, wersja 0.2.3 (robocza / draft), 22.11.2026. Plik do dołączenia w rozmowie z agentem Copilot „KAIWA: mapa kontekstu”. Kod dla polecenia „sprawdź mapę”. Używa funkcji h, bledy i wiersze z bloku startowego instrukcji agenta. W PLIK wpisz ścieżkę dołączonego pliku mapy. / Code for the command “sprawdź mapę”. It uses the functions h, bledy and wiersze from the start block of the agent instructions. Put the path of the attached map file into PLIK.
+KAIWA SUITE 26.01, wersja 0.2.3 (robocza / draft), 07.12.2026. Plik do dołączenia w rozmowie z agentem Copilot „KAIWA: mapa kontekstu”. Kod dla polecenia „sprawdź mapę”. Używa funkcji h, bledy i wiersze z bloku startowego instrukcji agenta. W PLIK wpisz ścieżkę dołączonego pliku mapy. / Code for the command “sprawdź mapę”. It uses the functions h, bledy and wiersze from the start block of the agent instructions. Put the path of the attached map file into PLIK.
 
 ```python
 import openpyxl

@@ -1,6 +1,6 @@
 # Projekt-Set dla ChatGPT: KAIWA w każdym projekcie tematycznym / project kit for ChatGPT
 
-Część pakietu KAIWA, produkt 26.01, wersja 0.2.3 (robocza), 25.11.2026. Wersja robocza, nieprzetestowana w ChatGPT.
+Część pakietu KAIWA, produkt 26.01, wersja 0.2.3 (robocza), 07.12.2026. Wersja robocza, nieprzetestowana w ChatGPT.
 
 Wtyczka KAIWA Suite działa w każdym czacie konta, także w projektach. Projekt-Set dodaje to, czego wtyczka nie niesie: stały stan tematu. Każdy projekt tematyczny dostaje te same pliki i te same instrukcje, ale ma własny stan, własne mapy i własne rozmowy. / The plugin works in every chat of the account, also in projects. The kit adds the lasting state of a topic. Each topic project gets the same files and instructions and keeps its own state.
 

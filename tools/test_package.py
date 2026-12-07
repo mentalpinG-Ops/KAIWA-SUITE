@@ -448,6 +448,37 @@ class ProductIdentityTest(unittest.TestCase):
                 self.assertIn(data["nummer"], text)
                 self.assertIn(data["version"], text)
 
+    def test_heads_carry_the_date_of_the_product_file(self):
+        """X1 07.12.2026: "datum" in product.json nennt den Tag, an dem der Stand einer Version festgelegt wurde (Tag
+        des Versions-Commits), nicht den Tag des Release. Jede Kopfzeile, die Version und Datum zusammen nennt, traegt
+        diese Version und dieses Datum, polnisch als TT.MM.JJJJ, englisch als "7 December 2026". Anlass: Der Wert
+        blieb von 0.2.0 bis 0.2.3 auf dem 22.11.2026 stehen. Der Versionsschritt aendert also immer beides.
+        Abrufdaten und Pruefdaten im Text ("Read on 22 November 2026") sind keine Kopfzeilen und bleiben."""
+        import datetime
+        data = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
+        tag = datetime.date.fromisoformat(data["datum"])
+        monate = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                  "November", "December")
+        erlaubt = {tag.strftime("%d.%m.%Y"), "%d %s %d" % (tag.day, monate[tag.month - 1], tag.year)}
+        datum = r"(\d{2}\.\d{2}\.\d{4}|\d{1,2} [A-Z][a-z]+ \d{4})"
+        koepfe = (re.compile(r"(?:version|wersja) (\d+\.\d+\.\d+) \([^()]{1,40}\), " + datum),
+                  re.compile(r"[Ww]ersja [a-z]+ (\d+\.\d+\.\d+) \(" + datum + r"\)"))
+        gefunden = 0
+        for p in sorted(ROOT.rglob("*")):
+            teile = p.relative_to(ROOT).parts
+            if p.suffix not in (".md", ".txt") or not p.is_file() or teile[0].startswith(".") or teile[0] == "method":
+                continue
+            for nr, zeile in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                for muster in koepfe:
+                    for version, wert in muster.findall(zeile):
+                        gefunden += 1
+                        ort = "%s:%d" % (p.relative_to(ROOT).as_posix(), nr)
+                        self.assertEqual(version, data["version"], ort)
+                        self.assertIn(wert, erlaubt, ort)
+        self.assertGreaterEqual(gefunden, 1 if TEILPAKET else 20)
+        if not fehlt("release/README.md"):
+            self.assertIn("`datum`", (ROOT / "release/README.md").read_text(encoding="utf-8"))
+
     def test_logo_present(self):
         self.assertTrue((ROOT / "design/logo" / "kaiwa-logo.svg").exists())
         for name in ("README.md", "1-start/setup.pl.md", "1-start/setup.en.md"):

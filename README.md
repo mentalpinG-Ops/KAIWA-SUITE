@@ -61,7 +61,7 @@ Setup: `1-start/setup.en.md` covers all four agents, `1-start/setup.pl.md` too. 
 | `3-templates/after-triage.pl.md` | After triage: next step and output language, with paste text / po triażu: dalszy krok i język wyniku, z tekstem do wklejenia |
 | `3-templates/cultural-check.pl.md` | Cultural check: context question, closing block, checklist, paste text / kontrola kulturowa: pytanie o kontekst, blok na końcu wyniku, lista kontrolna, tekst do wklejenia |
 | `3-templates/tool-disclosure.pl.md` | Tool disclosure: platform, model, code runs, effort, with checklist / ujawnienie narzędzia: platforma, model, liczba uruchomień kodu, nakład, z listą kontrolną |
-| `method/prompts/` | Triage, catalogue and frameworks of the cultural and social sciences, copies from prompt-library (mentalpinG-Ops, CC BY-SA 4.0) / triaż, katalog ram, ramy kulturoznawcze i nauk społecznych |
+| `method/prompts/` | Triage, catalogue and the 16 frameworks of the catalogue (cultural sciences, social sciences, philosophy), copies from prompt-library (mentalpinG-Ops, CC BY-SA 4.0) / triaż, katalog ram, 16 ram katalogu (kulturoznawcze, nauk społecznych, filozoficzne) |
 | `method/protocols/` | Eight protocols of humanities-ai-methodology (Denis Pokropski, CC BY-SA 4.0) / osiem protokołów |
 | `4-without-ai/` | The protocols in Word and Excel without AI, `registers.xlsx` / protokoły w Word i Excel bez AI |
 | `tools/` | Python scripts, optional, only in the full package. A release without scripts leaves them out, then skip every hint to `tools/` / skrypty Python, opcjonalne, tylko w pełnym pakiecie. Wydanie bez skryptów ich nie zawiera, wtedy pomiń wszystkie wskazówki do `tools/` |

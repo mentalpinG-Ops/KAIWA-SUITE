@@ -374,6 +374,14 @@
      "method/prompts/social-science/conversation-analysis.md"
     ],
     [
+     "references/frameworks/critical-theory.md",
+     "method/prompts/philosophical/critical-theory.md"
+    ],
+    [
+     "references/frameworks/existentialism.md",
+     "method/prompts/philosophical/existentialism.md"
+    ],
+    [
      "references/frameworks/feminist-theory.md",
      "method/prompts/cultural-scientific/feminist-theory.md"
     ],
@@ -386,8 +394,20 @@
      "method/prompts/cultural-scientific/multimodal-analysis.md"
     ],
     [
+     "references/frameworks/phenomenology.md",
+     "method/prompts/philosophical/phenomenology.md"
+    ],
+    [
      "references/frameworks/postcolonial-theory.md",
      "method/prompts/cultural-scientific/postcolonial-theory.md"
+    ],
+    [
+     "references/frameworks/poststructuralism.md",
+     "method/prompts/philosophical/poststructuralism.md"
+    ],
+    [
+     "references/frameworks/pragmatism.md",
+     "method/prompts/philosophical/pragmatism.md"
     ],
     [
      "references/frameworks/semiotics.md",
@@ -396,6 +416,10 @@
     [
      "references/frameworks/source-criticism.md",
      "method/prompts/cultural-scientific/source-criticism.md"
+    ],
+    [
+     "references/frameworks/speech-act-theory.md",
+     "method/prompts/philosophical/speech-act-theory.md"
     ],
     [
      "references/frameworks/structuralism.md",
@@ -492,6 +516,14 @@
      "method/prompts/social-science/conversation-analysis.md"
     ],
     [
+     "skills/kaiwa-analysis/references/frameworks/critical-theory.md",
+     "method/prompts/philosophical/critical-theory.md"
+    ],
+    [
+     "skills/kaiwa-analysis/references/frameworks/existentialism.md",
+     "method/prompts/philosophical/existentialism.md"
+    ],
+    [
      "skills/kaiwa-analysis/references/frameworks/feminist-theory.md",
      "method/prompts/cultural-scientific/feminist-theory.md"
     ],
@@ -504,8 +536,20 @@
      "method/prompts/cultural-scientific/multimodal-analysis.md"
     ],
     [
+     "skills/kaiwa-analysis/references/frameworks/phenomenology.md",
+     "method/prompts/philosophical/phenomenology.md"
+    ],
+    [
      "skills/kaiwa-analysis/references/frameworks/postcolonial-theory.md",
      "method/prompts/cultural-scientific/postcolonial-theory.md"
+    ],
+    [
+     "skills/kaiwa-analysis/references/frameworks/poststructuralism.md",
+     "method/prompts/philosophical/poststructuralism.md"
+    ],
+    [
+     "skills/kaiwa-analysis/references/frameworks/pragmatism.md",
+     "method/prompts/philosophical/pragmatism.md"
     ],
     [
      "skills/kaiwa-analysis/references/frameworks/semiotics.md",
@@ -514,6 +558,10 @@
     [
      "skills/kaiwa-analysis/references/frameworks/source-criticism.md",
      "method/prompts/cultural-scientific/source-criticism.md"
+    ],
+    [
+     "skills/kaiwa-analysis/references/frameworks/speech-act-theory.md",
+     "method/prompts/philosophical/speech-act-theory.md"
     ],
     [
      "skills/kaiwa-analysis/references/frameworks/structuralism.md",
@@ -654,8 +702,32 @@
      "method/prompts/framework-catalog.md"
     ],
     [
+     "skills/artifact-analysis/references/method/prompts/philosophical/critical-theory.md",
+     "method/prompts/philosophical/critical-theory.md"
+    ],
+    [
+     "skills/artifact-analysis/references/method/prompts/philosophical/existentialism.md",
+     "method/prompts/philosophical/existentialism.md"
+    ],
+    [
      "skills/artifact-analysis/references/method/prompts/philosophical/hermeneutics.md",
      "method/prompts/philosophical/hermeneutics.md"
+    ],
+    [
+     "skills/artifact-analysis/references/method/prompts/philosophical/phenomenology.md",
+     "method/prompts/philosophical/phenomenology.md"
+    ],
+    [
+     "skills/artifact-analysis/references/method/prompts/philosophical/poststructuralism.md",
+     "method/prompts/philosophical/poststructuralism.md"
+    ],
+    [
+     "skills/artifact-analysis/references/method/prompts/philosophical/pragmatism.md",
+     "method/prompts/philosophical/pragmatism.md"
+    ],
+    [
+     "skills/artifact-analysis/references/method/prompts/philosophical/speech-act-theory.md",
+     "method/prompts/philosophical/speech-act-theory.md"
     ],
     [
      "skills/artifact-analysis/references/method/prompts/social-science/content-analysis.md",
@@ -855,8 +927,32 @@
      "method/prompts/LICENSE.md"
     ],
     [
+     "method/prompts/philosophical/critical-theory.md",
+     "method/prompts/philosophical/critical-theory.md"
+    ],
+    [
+     "method/prompts/philosophical/existentialism.md",
+     "method/prompts/philosophical/existentialism.md"
+    ],
+    [
      "method/prompts/philosophical/hermeneutics.md",
      "method/prompts/philosophical/hermeneutics.md"
+    ],
+    [
+     "method/prompts/philosophical/phenomenology.md",
+     "method/prompts/philosophical/phenomenology.md"
+    ],
+    [
+     "method/prompts/philosophical/poststructuralism.md",
+     "method/prompts/philosophical/poststructuralism.md"
+    ],
+    [
+     "method/prompts/philosophical/pragmatism.md",
+     "method/prompts/philosophical/pragmatism.md"
+    ],
+    [
+     "method/prompts/philosophical/speech-act-theory.md",
+     "method/prompts/philosophical/speech-act-theory.md"
     ],
     [
      "method/prompts/social-science/content-analysis.md",

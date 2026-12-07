@@ -299,7 +299,9 @@ class AgentsTest(unittest.TestCase):
             self.assertIn(s, t)
         self.assertLess(t.index("# Krok 2"), t.index("# Krok 3"))
         for f in ("feminist-theory", "multimodal-analysis", "postcolonial-theory", "semiotics", "source-criticism",
-                  "structuralism", "content-analysis", "conversation-analysis", "systems-theory", "hermeneutics"):
+                  "structuralism", "content-analysis", "conversation-analysis", "systems-theory", "hermeneutics",
+                  "critical-theory", "existentialism", "phenomenology", "poststructuralism", "pragmatism",
+                  "speech-act-theory"):
             self.assertIn(f, t)
             self.assertTrue(list((ROOT / "method/prompts").rglob(f + ".md")), f)
 
@@ -813,25 +815,28 @@ class ChatGPTPluginTest(unittest.TestCase):
                 lines = found
             self.assertEqual(found, lines, skill)
 
-    def test_ten_frameworks_named(self):
+    def test_all_16_frameworks_named(self):
         """Test in ChatGPT 25.11.2026: die Analyse wandte Hermeneutik an, deren Datei nicht im Paket war.
-        X1 25.11.2026: Hermeneutik aufgenommen (zehn Rahmen). Die SKILL.md nennt genau die Rahmen, deren Dateien
-        in references liegen, und sagt, was mit allen anderen geschieht."""
+        X1 25.11.2026: Hermeneutik aufgenommen (zehn Rahmen). X1 26.11.2026: alle 16 Rahmen des Katalogs, gebaut
+        mit 0.2.3. Die SKILL.md nennt genau die Rahmen, deren Dateien in references liegen, und sagt, was mit
+        allen anderen geschieht (ein Rahmen aus dem Gedaechtnis des Modells bleibt "poza pakietem")."""
         text = (self.P.PLUGIN / "skills/artifact-analysis/SKILL.md").read_text(encoding="utf-8")
         files = sorted(Path(n).stem for n in self.P.entries()
                        if n.startswith("skills/artifact-analysis/references/method/prompts/")
                        and ("/cultural-scientific/" in n or "/social-science/" in n or "/philosophical/" in n))
-        self.assertEqual(len(files), 10)
+        self.assertEqual(len(files), 16)
         self.assertIn("hermeneutics", files)
         for f in files:
             self.assertIn(f, text, f)
         self.assertIn("poza pakietem", text)
-        self.assertIn("holds the files of ten", text)
+        self.assertIn("holds the files of all 16", text)
+        self.assertIn("references/method/prompts/philosophical/", text)
 
-    def test_instruction_names_hermeneutics(self):
-        """Die Projekt-Anweisung der Analyse nennt die zehn Rahmen des Ordners method/prompts."""
+    def test_instruction_names_every_framework(self):
+        """Die Projekt-Anweisung der Analyse nennt die 16 Rahmen des Ordners method/prompts."""
         t = (ROOT / "2-agents/chatgpt/analysis/INSTRUCTIONS.txt").read_text(encoding="utf-8")
-        self.assertIn("philosophical (hermeneutics)", t)
+        self.assertIn("philosophical (critical-theory, existentialism, hermeneutics, phenomenology, "
+                      "poststructuralism, pragmatism, speech-act-theory)", t)
         for p in (ROOT / "method/prompts").rglob("*.md"):
             if p.parent.name in ("cultural-scientific", "social-science", "philosophical"):
                 self.assertIn(p.stem, t, p.name)
@@ -1117,7 +1122,7 @@ class ReleaseBuildTest(unittest.TestCase):
             self.assertIn(p, namen)
         rahmen = sorted(n.rsplit("/", 1)[1][:-3] for n in namen
                         if n.startswith("method/prompts/") and n.split("/")[2] in ("cultural-scientific", "social-science", "philosophical"))
-        self.assertEqual(len(rahmen), 10)
+        self.assertEqual(len(rahmen), 16)
         for r in rahmen:
             self.assertIn(r, skill)
 
@@ -1173,7 +1178,8 @@ class ReleaseBuildTest(unittest.TestCase):
                 else:
                     ok = ziel in blaetter
                 self.assertTrue(ok, "%s verweist auf %s, nicht im ZIP" % (quelle, ziel))
-        liste = re.search(r"files of ten frameworks: ([a-z, -]+)\.", skill).group(1).split(", ")
+        liste = re.search(r"files of 16 frameworks: ([a-z, -]+)\.", skill).group(1).split(", ")
+        self.assertEqual(len(liste), 16)
         for rahmen in liste:
             self.assertEqual(sum(n.startswith("method/prompts/") and n.endswith("/%s.md" % rahmen) for n in namen), 1, rahmen)
 

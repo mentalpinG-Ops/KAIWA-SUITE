@@ -13,4 +13,10 @@ method/protocols/read-write-boundary-protocol.md
 method/protocols/source-protocol.md
 method/protocols/tool-protocol.md
 method/protocols/writing-protocol.md
+method/prompts/philosophical/critical-theory.md
+method/prompts/philosophical/existentialism.md
 method/prompts/philosophical/hermeneutics.md
+method/prompts/philosophical/phenomenology.md
+method/prompts/philosophical/poststructuralism.md
+method/prompts/philosophical/pragmatism.md
+method/prompts/philosophical/speech-act-theory.md

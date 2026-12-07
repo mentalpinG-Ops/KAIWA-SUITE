@@ -1,5 +1,5 @@
 {
- "_hinweis": "Soll-Form des Pakets gemini-skill: Pfade, Reihenfolge und ZIP-Kopfwerte einer Datei, die sich nach Angabe des Herausgebers hochladen liess (eine Datei, ein Konto, mitgeteilt am 26.11.2026). Keine Inhalte. Welcher Wert fuer den Upload noetig ist, ist nicht belegt. tools/test_package.py vergleicht den Bau damit.",
+ "_hinweis": "Soll-Form des Pakets gemini-skill: Pfade, Reihenfolge und ZIP-Kopfwerte einer Datei, die sich nach Angabe des Herausgebers hochladen liess (eine Datei, ein Konto, mitgeteilt am 26.11.2026). Keine Inhalte. Welcher Wert fuer den Upload noetig ist, ist nicht belegt. tools/test_package.py vergleicht den Bau damit. Seit Version 0.2.3 liegen unter method/prompts/philosophical/ sieben statt einer Datei, die sechs weiteren lagen nicht in der hochgeladenen Datei.",
  "zentral": {
   "create_system": 0,
   "create_version": 20,
@@ -42,7 +42,13 @@
   "method/prompts/framework-catalog.md",
   "method/prompts/LICENSE.md",
   "method/prompts/philosophical/",
+  "method/prompts/philosophical/critical-theory.md",
+  "method/prompts/philosophical/existentialism.md",
   "method/prompts/philosophical/hermeneutics.md",
+  "method/prompts/philosophical/phenomenology.md",
+  "method/prompts/philosophical/poststructuralism.md",
+  "method/prompts/philosophical/pragmatism.md",
+  "method/prompts/philosophical/speech-act-theory.md",
   "method/prompts/social-science/",
   "method/prompts/social-science/content-analysis.md",
   "method/prompts/social-science/conversation-analysis.md",

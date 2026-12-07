@@ -17,7 +17,7 @@
     <img id="logo" src="../design/design-system/assets/Logos/kaiwa-icon-hell.svg" alt="KAIWA">
     <div>
       <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
-      <div class="meta">Microsoft 365 Copilot · package 26.01 · version 0.2.2 <span class="alt">/ pakiet 26.01 · wersja 0.2.2</span></div>
+      <div class="meta">Microsoft 365 Copilot · package 26.01 · version 0.2.3 <span class="alt">/ pakiet 26.01 · wersja 0.2.3</span></div>
     </div>
     <div class="sticker">draft / wersja robocza</div>
   </header>
@@ -47,8 +47,8 @@
         <tr><td>Chat attachment</td><td>single files, <strong>not</strong> a ZIP or TAR</td><td>Copilot Chat, paperclip</td><td>formats on the Microsoft list</td><td>ZIP rejected, single files accepted</td></tr>
         <tr><td>Agent Builder</td><td>nothing: paste name, description and <code>INSTRUCTIONS.txt</code>, choose the icon</td><td>“Plug-Ins” &gt; “Add” (Hinzufügen) &gt; “New agent” (Neuer Agent), then “Configure”. “Agents” on the left with “New agent” comes from the Microsoft documentation (unverified in this account).</td><td>Copilot Chat, no add-on licence</td><td>built in the test (this page, step 3)</td></tr>
         <tr><td>New skill (Neue Fähigkeit)</td><td>nothing prepared by KAIWA</td><td>“Plug-Ins” &gt; “Add” (Hinzufügen) &gt; “New skill” (Neue Fähigkeit)</td><td>not read</td><td>menu entry exists, not tried</td></tr>
-        <tr><td>Upload (Hochladen)</td><td><strong>Only</strong> <code>KAIWA-SUITE-copilot-skill-0.2.2.zip</code>: exactly one <code>SKILL.md</code> in the root of the ZIP, with a skill name and a description in YAML</td><td>“Plug-Ins” &gt; “Add” (Hinzufügen) &gt; “Upload” (Hochladen). It opens the dialog “Skill hochladen”.</td><td>skill rules of the dialog</td><td>dialog exists and takes only skills. <strong>Form tested, this ZIP not uploaded.</strong> The form (one agent with the skill <code>kaiwa-suite</code>, four modules) ran in a university account on 23 and 24 November 2026 and showed defects: a recording broke off and the agent switched to the map module, the analysis did not apply the frameworks, the export of sources lost 7 of 10 hits. This ZIP was not uploaded (usage limit until 26 November 2026). The corrected version is not in this set. The bundle <code>KAIWA-SUITE-copilot</code> is rejected: “The uploaded package must contain a 'SKILL.md' file.”</td></tr>
-        <tr><td>Plugin ZIP</td><td><code>KAIWA-SUITE-copilot-plugin-0.2.2.zip</code> (app package with four skills)</td><td>no own menu entry in this account. “Upload” takes only skills. Elsewhere: Cowork (“Customize”, “Plugins”, “Upload plugin”), Admin Center (“Agents”, “Tools”, “Registry”, “Upload”, or “Manage apps”, “Upload custom app”), or <code>atk install</code></td><td>Cowork: a Microsoft 365 Copilot licence. Admin Center: an administrator.</td><td><strong>Not verified.</strong> In “Upload” the plugin ZIP is rejected: “The uploaded package must contain exactly one 'SKILL.md' file, but found 4.” Cowork and Admin Center: not verified.</td></tr>
+        <tr><td>Upload (Hochladen)</td><td><strong>Only</strong> <code>KAIWA-SUITE-copilot-skill-0.2.3.zip</code>: exactly one <code>SKILL.md</code> in the root of the ZIP, with a skill name and a description in YAML</td><td>“Plug-Ins” &gt; “Add” (Hinzufügen) &gt; “Upload” (Hochladen). It opens the dialog “Skill hochladen”.</td><td>skill rules of the dialog</td><td>dialog exists and takes only skills. <strong>Form tested, this ZIP not uploaded.</strong> The form (one agent with the skill <code>kaiwa-suite</code>, four modules) ran in a university account on 23 and 24 November 2026 and showed defects: a recording broke off and the agent switched to the map module, the analysis did not apply the frameworks, the export of sources lost 7 of 10 hits. This ZIP was not uploaded (usage limit until 26 November 2026). The corrected version is not in this set. The bundle <code>KAIWA-SUITE-copilot</code> is rejected: “The uploaded package must contain a 'SKILL.md' file.”</td></tr>
+        <tr><td>Plugin ZIP</td><td><code>KAIWA-SUITE-copilot-plugin-0.2.3.zip</code> (app package with four skills)</td><td>no own menu entry in this account. “Upload” takes only skills. Elsewhere: Cowork (“Customize”, “Plugins”, “Upload plugin”), Admin Center (“Agents”, “Tools”, “Registry”, “Upload”, or “Manage apps”, “Upload custom app”), or <code>atk install</code></td><td>Cowork: a Microsoft 365 Copilot licence. Admin Center: an administrator.</td><td><strong>Not verified.</strong> In “Upload” the plugin ZIP is rejected: “The uploaded package must contain exactly one 'SKILL.md' file, but found 4.” Cowork and Admin Center: not verified.</td></tr>
         <tr><td>TAR</td><td>none</td><td>none</td><td>not named on any page we read</td><td>treat as not supported</td></tr>
       </tbody>
     </table></div>
@@ -58,8 +58,8 @@
 
   <section class="stack" aria-labelledby="oth">
     <h2 id="oth">Other packages for Copilot <span class="alt">/ inne pakiety dla Copilot</span></h2>
-    <p>Skill ZIP, the path: “Plug-Ins” &gt; “Add” (Hinzufügen) &gt; “Upload” (Hochladen). <strong>Only</strong> <code>KAIWA-SUITE-copilot-skill-0.2.2.zip</code> fits there, not the bundle and not the plugin ZIP. The bundle gets the message “The uploaded package must contain a 'SKILL.md' file.”
-      <span class="alt">ZIP ze skillem, droga: „Plug-Ins” &gt; „Add” (Hinzufügen) &gt; „Upload” (Hochladen). Pasuje tam <strong>tylko</strong> <code>KAIWA-SUITE-copilot-skill-0.2.2.zip</code>, nie pakiet i nie ZIP pluginu. Pakiet dostaje komunikat „The uploaded package must contain a 'SKILL.md' file.”</span></p>
+    <p>Skill ZIP, the path: “Plug-Ins” &gt; “Add” (Hinzufügen) &gt; “Upload” (Hochladen). <strong>Only</strong> <code>KAIWA-SUITE-copilot-skill-0.2.3.zip</code> fits there, not the bundle and not the plugin ZIP. The bundle gets the message “The uploaded package must contain a 'SKILL.md' file.”
+      <span class="alt">ZIP ze skillem, droga: „Plug-Ins” &gt; „Add” (Hinzufügen) &gt; „Upload” (Hochladen). Pasuje tam <strong>tylko</strong> <code>KAIWA-SUITE-copilot-skill-0.2.3.zip</code>, nie pakiet i nie ZIP pluginu. Pakiet dostaje komunikat „The uploaded package must contain a 'SKILL.md' file.”</span></p>
     <div class="cards">
       <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
         <span class="badge">Skill · form tested with defects, this ZIP not uploaded</span>
@@ -78,7 +78,7 @@
   </section>
 
   <footer class="foot">
-    <span><b>KAIWA</b> · 26.01 · version 0.2.2 · <span id="release-stamp">release not published yet</span></span>
+    <span><b>KAIWA</b> · 26.01 · version 0.2.3 · <span id="release-stamp">release not published yet</span></span>
     <span>Own content CC BY-NC-SA 4.0, except <code>method/</code> (CC BY-SA 4.0) and <code>design/fonts/</code> (OFL), see <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/LICENSE">LICENSE</a> · AI use: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.md">DISCLOSURE</a> · Feedback: Denis Pokropski, 285421@student.uwr.edu.pl</span>
   </footer>
 </div>

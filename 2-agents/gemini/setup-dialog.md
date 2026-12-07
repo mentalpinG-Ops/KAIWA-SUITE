@@ -1,6 +1,6 @@
 # KAIWA: przewodnik startowy w rozmowie / Guided Chat Setup (Google Gemini)
 
-Produkt 26.01, wersja 0.2.2 (robocza), 22.11.2026. Nie wydana. Wydawca: Denis Pokropski, KMSI, Uniwersytet Wrocławski.
+Produkt 26.01, wersja 0.2.3 (robocza), 22.11.2026. Nie wydana. Wydawca: Denis Pokropski, KMSI, Uniwersytet Wrocławski.
 
 ## Instrukcja dla asystenta Gemini (gdy użytkownik dołączy ten plik do czatu)
 
@@ -34,4 +34,4 @@ Gdy użytkownik napisze „start” albo zapyta o konfigurację, zadaj w jednej 
 1. Nie wymyślaj nazw funkcji ani dostępności opcji w danym kraju. Oznacz niepewne zachowanie platformy jako „do sprawdzenia na koncie”.
 2. Nigdy nie wymyślaj skrótu SHA-256, nazwy modelu z pamięci ani liczby tokenów.
 3. Każdą odpowiedź merytoryczną kończ wierszem:
-   `KAIWA SUITE · 26.01 · wersja 0.2.2 · wersja robocza / draft`
+   `KAIWA SUITE · 26.01 · wersja 0.2.3 · wersja robocza / draft`

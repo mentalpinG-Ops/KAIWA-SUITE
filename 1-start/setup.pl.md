@@ -4,7 +4,7 @@
 
 **Languages / języki:** [English](setup.en.md) · [Polski](setup.pl.md)
 
-Produkt 26.01, wersja 0.2.2 (robocza), 22.11.2026. Nie wydana. Wydawca: Denis Pokropski, lic. filozofii (Uniwersytet Wrocławski, 2019), student studiów II stopnia, Kolegium Międzydziedzinowych Studiów Indywidualnych (KMSI), Uniwersytet Wrocławski, kierunek wiodący komunikacja wizerunkowa, druga dyscyplina kulturoznawstwo, kontakt: 285421@student.uwr.edu.pl. Pakiet jest propozycją, żeby przetestować metodę: myśli mówione na głos zapisuje się dosłownie, a każdy wpis dostaje skrót SHA-256, który później pokazuje, czy tekst w pliku zgadza się ze skrótem.
+Produkt 26.01, wersja 0.2.3 (robocza), 22.11.2026. Nie wydana. Wydawca: Denis Pokropski, lic. filozofii (Uniwersytet Wrocławski, 2019), student studiów II stopnia, Kolegium Międzydziedzinowych Studiów Indywidualnych (KMSI), Uniwersytet Wrocławski, kierunek wiodący komunikacja wizerunkowa, druga dyscyplina kulturoznawstwo, kontakt: 285421@student.uwr.edu.pl. Pakiet jest propozycją, żeby przetestować metodę: myśli mówione na głos zapisuje się dosłownie, a każdy wpis dostaje skrót SHA-256, który później pokazuje, czy tekst w pliku zgadza się ze skrótem.
 
 ## Pobranie pakietu
 

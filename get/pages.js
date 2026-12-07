@@ -6,7 +6,7 @@
   var REPO = "https://github.com/mentalpinG-Ops/KAIWA-SUITE";
   var base = document.documentElement.getAttribute("data-base") || "";
   var MODES = {
-    sw: base + "design/design-system/assets/Logos/kaiwa-icon-hell.svg",
+    sw: base + "design/design-system/assets/Logos/kaiwa-icon-dunkel.svg",
     spectrum: base + "design/design-system/assets/Modi/kaiwa-icon-spectrum.svg",
     shift: base + "design/design-system/assets/Modi/kaiwa-icon-shift.svg"
   };

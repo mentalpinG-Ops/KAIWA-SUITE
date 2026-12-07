@@ -1365,8 +1365,13 @@ class PagesTest(unittest.TestCase):
         for s in ('id="tst"', 'href="#tst"', "Google Pro account", "<code>kaiwa-suite</code>", "stream session started",
                   "no Python interpreter", "a statement of the model, not checked independently", "pseudocode",
                   "not tested again", "never tried", "file of the same structure", "upload, activation and the analysis module",
-                  "has not been tested yet"):
+                  "are not checked"):
             self.assertIn(s.lower(), t.lower(), s)
+        # X1 07.12.2026: der Satz "This ZIP with the corrections has not been tested yet." steht nirgends mehr auf der
+        # Seite, auch nicht im Abschnitt "Tested state". Der Listenpunkt behaelt den zweiten Satz.
+        self.assertNotIn("has not been tested yet", t)
+        self.assertNotIn("nie był jeszcze testowany", t)
+        self.assertIn("<li>The end of a stream session and the context map are not checked.", t)
         self.assertNotIn("All four modules are drafts", t)
         # der Schritt "First test" darf den Python-Check nicht mehr als sicher voraussetzen
         test = t[t.index("<h2>First test"):t.index("<h2>Known limits")]

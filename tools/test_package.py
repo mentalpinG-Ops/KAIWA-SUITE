@@ -832,14 +832,29 @@ class ChatGPTPluginTest(unittest.TestCase):
         self.assertIn("holds the files of all 16", text)
         self.assertIn("references/method/prompts/philosophical/", text)
 
-    def test_instruction_names_every_framework(self):
-        """Die Projekt-Anweisung der Analyse nennt die 16 Rahmen des Ordners method/prompts."""
+    def test_instruction_points_to_the_catalogue_for_the_16_frameworks(self):
+        """X1 07.12.2026: die Projekt-Anweisung der Analyse zaehlt die Rahmen nicht mehr einzeln auf (Grenze 7500
+        Zeichen). Sie nennt die drei Ordner und die Zahl 16, die Liste kommt aus framework-catalog.md. Damit das
+        traegt, prueft der Test drei Dinge: der Katalog ist Projektdatei, er nennt jede Rahmen-Datei des Pakets
+        und keine weitere, und die Regel "poza pakietem" haengt am Katalog, nicht an einer Liste in der Anweisung."""
         t = (ROOT / "2-agents/chatgpt/analysis/INSTRUCTIONS.txt").read_text(encoding="utf-8")
-        self.assertIn("philosophical (critical-theory, existentialism, hermeneutics, phenomenology, "
-                      "poststructuralism, pragmatism, speech-act-theory)", t)
-        for p in (ROOT / "method/prompts").rglob("*.md"):
-            if p.parent.name in ("cultural-scientific", "social-science", "philosophical"):
-                self.assertIn(p.stem, t, p.name)
+        for s in ("pliki 16 ram w folderach cultural-scientific, social-science i philosophical",
+                  "Listę ram podaje framework-catalog.md", "Użytkownik dołącza je do rozmowy",
+                  "Polecaj tylko ramy z katalogu", "Ramę spoza katalogu nazwij „poza pakietem”",
+                  "Brak katalogu: bez routingu, ramę wybiera użytkownik"):
+            self.assertIn(s, t, s)
+        self.assertNotIn("z listy w „Pliki”", t)
+        self.assertNotIn("listę ram pakietu", t)
+        dateien = sorted((p.parent.name, p.stem) for p in (ROOT / "method/prompts").rglob("*.md")
+                         if p.parent.name in ("cultural-scientific", "social-science", "philosophical"))
+        self.assertEqual(len(dateien), 16)
+        for _, name in dateien:
+            self.assertNotIn(name, t, "Name in der Anweisung: " + name)
+        files = (ROOT / "2-agents/chatgpt/analysis/files.txt").read_text(encoding="utf-8").split()
+        self.assertIn("method/prompts/framework-catalog.md", files)
+        katalog = (ROOT / "method/prompts/framework-catalog.md").read_text(encoding="utf-8")
+        genannt = sorted(set(re.findall(r"prompts/(cultural-scientific|social-science|philosophical)/([a-z-]+)\.md", katalog)))
+        self.assertEqual(genannt, dateien)
 
 
 @braucht("2-agents/gemini")

@@ -30,7 +30,7 @@ Setup: `1-start/setup.en.md` covers all four agents, `1-start/setup.pl.md` too. 
 
 | Folder | Module / moduł | Status / stan |
 |---|---|---|
-| `2-agents/gemini/` | The same four modules for Google Gemini, with `2-agents/gemini/setup.en.md`, `2-agents/gemini/setup.pl.md`, `setup-dialog.md` and `SKILL.md`, as of 22 November 2026 / te same cztery moduły dla Google Gemini, stan 22.11.2026 | draft, untested in Gemini / roboczy, nieprzetestowany w Gemini |
+| `2-agents/gemini/` | The same four modules for Google Gemini, with `2-agents/gemini/setup.en.md`, `2-agents/gemini/setup.pl.md`, `setup-dialog.md` and `SKILL.md` / te same cztery moduły dla Google Gemini | draft, untested in Gemini / roboczy, nieprzetestowany w Gemini |
 
 ## ChatGPT projects / Projekty ChatGPT
 

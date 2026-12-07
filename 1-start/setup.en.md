@@ -53,7 +53,7 @@ Each session gives one file `dictation-YYYY-MM-DD-HHMM.xlsx` with three sheets: 
 
 ## Second agent: context map
 
-Optional. Method: `1-start/context.pl.md` (Polish). This part has not been tested in this form (separate agents). A version with one agent and a skill was checked on 24 November 2026, see step 6 below.
+Optional. Method: `1-start/context.pl.md` (Polish). A version with one agent and a skill was checked on 24 November 2026, see step 6 below.
 
 1. Create a second agent the same way as the first.
 2. Take name, description and starter prompts from `2-agents/copilot/map/AGENT.md`, the instructions from `2-agents/copilot/map/INSTRUCTIONS.txt`.

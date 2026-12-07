@@ -53,7 +53,7 @@ Każda sesja daje jeden plik `dictation-RRRR-MM-DD-GGMM.xlsx` z trzema arkuszami
 
 ## Drugi agent: mapa kontekstu
 
-Opcjonalnie. Opis metody: `1-start/context.pl.md`. Ta część nie była testowana w tej postaci (osobni agenci). Wersję z jednym agentem i skillem sprawdzono 24.11.2026, zob. punkt 6 niżej.
+Opcjonalnie. Opis metody: `1-start/context.pl.md`. Wersję z jednym agentem i skillem sprawdzono 24.11.2026, zob. punkt 6 niżej.
 
 1. Utwórz drugiego agenta tak samo jak pierwszego.
 2. Nazwę, opis i podpowiedzi startowe weź z pliku `2-agents/copilot/map/AGENT.md`, instrukcje z pliku `2-agents/copilot/map/INSTRUCTIONS.txt`.

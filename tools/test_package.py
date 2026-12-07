@@ -1386,8 +1386,11 @@ class PagesTest(unittest.TestCase):
                            ("gemini-skill", "Skill ZIP (for Skills &gt; Upload)")):
             self.assertRegex(t, r'data-pkg="%s" data-label="%s"' % (re.escape(pkg), re.escape(label)))
         for s in ("Never uploaded", "Gemini reported no Python interpreter", "Tried only in part",
-                  "file of the same structure", "has not been tested yet"):
+                  "file of the same structure"):
             self.assertIn(s, t, s)
+        # X1 07.12.2026: der Satz "This ZIP with the corrections has not been tested yet." steht nicht mehr auf der Karte
+        self.assertNotIn("has not been tested yet", t)
+        self.assertNotIn("nie był jeszcze testowany", t)
         self.assertNotIn('data-pkg="gemini"', t)
         self.assertEqual(t.count('href="get/gemini.html"'), 1)
 

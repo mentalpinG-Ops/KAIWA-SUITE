@@ -1467,6 +1467,21 @@ class PagesTest(unittest.TestCase):
         for v in ("copilot", "gemini", "chatgpt", "claude"):
             self.assertIn(self.PAGES_URL + "get/%s.html" % v, t)
 
+    def test_header_sticker_says_beta(self):
+        """X1 07.12.2026: der Aufkleber im Seitenkopf nennt "Beta" statt "Entwurf", und nur dort ("Nur im
+        Seitenkopf", Wortlaut "beta / wersja beta"). product.json (stand), die Kopfzeilen der Setups und die
+        Fusszeilen der Assistenten behalten "robocza / draft". Der Test haelt beides fest, damit keine Seite
+        zurueckfaellt und niemand den Rest des Pakets still mitzieht."""
+        for rel in self.PAGES:
+            if fehlt(rel):
+                continue
+            t = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertEqual(re.findall(r'<div class="sticker">([^<]*)</div>', t), ["beta / wersja beta"], rel)
+        if not fehlt("1-start/first-contact.html"):
+            t = (ROOT / "1-start/first-contact.html").read_text(encoding="utf-8")
+            self.assertEqual(re.findall(r'<div class="draft-sticker">([^<]*)</div>', t), ["wersja beta / beta"])
+        self.assertEqual(json.loads((ROOT / "product.json").read_text(encoding="utf-8"))["stand"], "robocza / draft")
+
     def test_contact_is_only_the_university_address(self):
         for rel in self.PAGES:
             t = (ROOT / rel).read_text(encoding="utf-8").lower()

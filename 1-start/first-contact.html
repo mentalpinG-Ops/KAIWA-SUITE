@@ -85,7 +85,7 @@ html, body {
   white-space: nowrap;
 }
 
-/* Animated intro banner */
+/* Intro banner */
 .intro-stage {
   margin-top: var(--space-6, 24px);
   background: var(--flaeche-hinweis, #e6e2d4);
@@ -166,7 +166,7 @@ html, body {
   outline-offset: 2px;
 }
 
-/* Intro animation: the K stays, the square lights up */
+/* KAIWA mark beside the intro text, a still picture */
 .mark-box {
   border: 3px solid var(--text, #14171f);
   background: var(--tinte, #14171f);
@@ -176,35 +176,6 @@ html, body {
   width: 100%;
   height: auto;
   display: block;
-}
-@keyframes squarePulse {
-  0%   { opacity: 0.45; }
-  50%  { opacity: 1; }
-  100% { opacity: 0.45; }
-}
-.anim-k, .anim-sq {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.anim-sq { animation: squarePulse 4.2s ease-in-out infinite; }
-/* Intro (plays once on load and on "Odtwórz intro / Replay"), then the loop continues. */
-@keyframes introK {
-  0%   { transform: translate(-24px, 0px); opacity: 0; }
-  100% { transform: translate(0px, 0px); opacity: 1; }
-}
-@keyframes introSq {
-  0%   { transform: scale(0); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-.intro-play .anim-k { animation: introK 1s cubic-bezier(.2,.7,.2,1) both; }
-.intro-play .anim-sq { animation: introSq 0.5s ease-out 0.9s both, squarePulse 4.2s ease-in-out 1.4s infinite; }
-
-/* Reduced motion: system setting or the page button (class .reduced-motion on the stage). Two rules, a selector list cannot sit inside a media query. */
-@media (prefers-reduced-motion: reduce) {
-  .anim-k, .anim-sq { animation: none !important; }
-}
-.reduced-motion .anim-k, .reduced-motion .anim-sq {
-  animation: none !important;
 }
 
 /* Target-group selector */
@@ -356,12 +327,12 @@ html, body {
 <div class="page" id="app">
   <header class="doc-head">
     <div class="doc-head-band" aria-hidden="true"></div>
-    <div id="header-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="KAIWA"><title>KAIWA</title><rect width="320" height="320" rx="48" fill="#F1EFE9"/><g transform="translate(-126.44 -52.76) scale(0.71111)"><path fill="#14171F" d="M275 175H349V277L448 175H522L409 292L469 354V410H446L349 317V410H275Z"/><rect fill="#14171F" x="488" y="353" width="57" height="57"/></g></svg></div>
+    <div id="header-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="KAIWA"><title>KAIWA</title><rect width="320" height="320" rx="48" fill="#14171F"/><g transform="translate(-126.44 -52.76) scale(0.71111)"><path fill="#F1EFE9" d="M275 175H349V277L448 175H522L409 292L469 354V410H446L349 317V410H275Z"/><rect fill="#FFED00" x="488" y="353" width="57" height="57"/></g></svg></div>
     <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
     <div class="draft-sticker">wersja beta / beta</div>
   </header>
 
-  <section class="intro-stage" aria-label="Animowane intro / Animated intro">
+  <section class="intro-stage" aria-label="Pierwszy kontakt / First contact">
     <div>
       <div class="intro-kicker">Pierwszy kontakt <span class="en">/ First contact · produkt 26.01</span></div>
       <h1 class="intro-title">Wybierz drogę według własnej praktyki pracy</h1>
@@ -370,17 +341,15 @@ html, body {
         <span class="en">Choose your starting setup by how you already work with AI and files — no single tool or subscription is forced.</span>
       </p>
       <div class="controls-row">
-        <button type="button" class="btn primary" id="btn-replay">Odtwórz intro / Replay</button>
-        <button type="button" class="btn" id="btn-motion" aria-pressed="false">Animacja: włączona / Motion on</button>
         <button type="button" class="btn" id="btn-theme" aria-pressed="false">Motyw: jasny / Light</button>
       </div>
     </div>
 
     <div class="mark-box">
-      <svg class="mark-svg" viewBox="165 150 490 285" role="img" aria-label="Animowany znak KAIWA „K.” / animated KAIWA “K.” mark">
+      <svg class="mark-svg" viewBox="165 150 490 285" role="img" aria-label="Znak KAIWA „K.” / KAIWA “K.” mark">
         <rect x="165" y="150" width="490" height="285" fill="#14171f"/>
-        <path class="anim-k" fill="#f1efe9" d="M275 175H349V277L448 175H522L409 292L469 354V410H446L349 317V410H275Z"/>
-        <rect class="anim-sq" fill="#ffed00" x="488" y="353" width="57" height="57"/>
+        <path fill="#f1efe9" d="M275 175H349V277L448 175H522L409 292L469 354V410H446L349 317V410H275Z"/>
+        <rect fill="#ffed00" x="488" y="353" width="57" height="57"/>
       </svg>
     </div>
   </section>
@@ -523,8 +492,6 @@ document.querySelectorAll(".persona-card").forEach((btn) => {
   btn.addEventListener("click", () => renderTier(btn.dataset.tier));
 });
 
-const ICON_HELL = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 320\" width=\"320\" height=\"320\" role=\"img\" aria-label=\"KAIWA\"><title>KAIWA</title><rect width=\"320\" height=\"320\" rx=\"48\" fill=\"#F1EFE9\"/><g transform=\"translate(-126.44 -52.76) scale(0.71111)\"><path fill=\"#14171F\" d=\"M275 175H349V277L448 175H522L409 292L469 354V410H446L349 317V410H275Z\"/><rect fill=\"#14171F\" x=\"488\" y=\"353\" width=\"57\" height=\"57\"/></g></svg>";
-const ICON_DUNKEL = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 320\" width=\"320\" height=\"320\" role=\"img\" aria-label=\"KAIWA\"><title>KAIWA</title><rect width=\"320\" height=\"320\" rx=\"48\" fill=\"#14171F\"/><g transform=\"translate(-126.44 -52.76) scale(0.71111)\"><path fill=\"#F1EFE9\" d=\"M275 175H349V277L448 175H522L409 292L469 354V410H446L349 317V410H275Z\"/><rect fill=\"#FFED00\" x=\"488\" y=\"353\" width=\"57\" height=\"57\"/></g></svg>";
 document.getElementById("btn-theme").addEventListener("click", (e) => {
   const root = document.documentElement;
   const isDark = root.getAttribute("data-theme") === "dunkel";
@@ -532,25 +499,7 @@ document.getElementById("btn-theme").addEventListener("click", (e) => {
   root.setAttribute("data-theme", nextTheme);
   e.currentTarget.setAttribute("aria-pressed", String(!isDark));
   e.currentTarget.textContent = !isDark ? "Motyw: ciemny / Dark" : "Motyw: jasny / Light";
-  const iconWrap = document.getElementById("header-icon");
-  iconWrap.innerHTML = !isDark ? ICON_DUNKEL : ICON_HELL;
 });
-
-document.getElementById("btn-motion").addEventListener("click", (e) => {
-  const stage = document.querySelector(".intro-stage");
-  const reduced = stage.classList.toggle("reduced-motion");
-  e.currentTarget.setAttribute("aria-pressed", String(reduced));
-  e.currentTarget.textContent = reduced ? "Animacja: wstrzymana / Motion off" : "Animacja: włączona / Motion on";
-});
-
-function playIntro() {
-  const stage = document.querySelector(".intro-stage");
-  stage.classList.remove("intro-play");
-  void stage.offsetWidth;
-  stage.classList.add("intro-play");
-}
-document.getElementById("btn-replay").addEventListener("click", playIntro);
-playIntro();
 
 renderTier("chat");
 </script>

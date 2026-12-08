@@ -13,7 +13,7 @@
 Kit for Academic Inquiry With AI. In Japanese, *kaiwa* means conversation.
 
 Product 26.01, version 0.2.3 (draft), not released yet. The last published draft is version 0.2.2 (GitHub release v0.2.2, 25 November 2026).
-Publisher: Denis Pokropski, BA in philosophy (University of Wrocław, 2019), master's student, College of Interdisciplinary Individual Studies (KMSI), University of Wrocław, leading programme image communication, second discipline cultural studies. Contact: 285421@student.uwr.edu.pl.
+Publisher: Denis Pokropski, BA in philosophy (University of Wrocław, 2019), master's student, College of Interdisciplinary Individual Studies (KMSI), University of Wrocław, leading programme image communication, second discipline cultural studies. Contact: see the [package page](https://mentalping-ops.github.io/KAIWA-SUITE/).
 
 A package to test a method of AI-assisted work in the humanities and social sciences: thoughts spoken aloud are recorded verbatim with a SHA-256 hash (the hash does not prove that the text was copied correctly, see the setup), topics from the dictations form a context map, artefacts are analysed after triage (a first sorting of what the artefact is and which frameworks fit it) with declared frameworks (ways of analysis described in advance), and literature is searched in open access with a verification level for every hit.
 

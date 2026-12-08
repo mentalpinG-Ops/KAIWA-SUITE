@@ -44,4 +44,4 @@ Te same pliki bez wersji w nazwie to stałe linki.
 
 ## Licencja
 
-Treść własna na CC BY-NC-SA 4.0, kopie w `method/` na CC BY-SA 4.0, czcionka na licencji OFL. Użycie komercyjne wymaga osobnej licencji, zob. `LICENSE-COMMERCIAL.pl.md`. Udział AI jest wymieniony w `DISCLOSURE.pl.md`. Uwagi: Denis Pokropski, 285421@student.uwr.edu.pl.
+Treść własna na CC BY-NC-SA 4.0, kopie w `method/` na CC BY-SA 4.0, czcionka na licencji OFL. Użycie komercyjne wymaga osobnej licencji, zob. `LICENSE-COMMERCIAL.pl.md`. Udział AI jest wymieniony w `DISCLOSURE.pl.md`. Uwagi: Denis Pokropski, zob. [stronę pakietu](https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html).

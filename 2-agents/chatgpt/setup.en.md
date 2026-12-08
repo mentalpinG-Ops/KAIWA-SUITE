@@ -4,7 +4,7 @@
 
 **Languages:** [English](setup.en.md) · [Polski](setup.pl.md) · [Deutsch](setup.de.md)
 
-Product 26.01, version 0.2.3 (draft), 7 December 2026. Not released. Publisher: Denis Pokropski, BA in philosophy (University of Wrocław, 2019), master's student, College of Interdisciplinary Individual Studies (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), University of Wrocław, leading programme image communication (komunikacja wizerunkowa), second discipline cultural studies, contact: 285421@student.uwr.edu.pl. The package brings the KAIWA method to ChatGPT. Each of the four agents is a separate project (Projects), a folder in ChatGPT with its own instructions, files and chats.
+Product 26.01, version 0.2.3 (draft), 7 December 2026. Not released. Publisher: Denis Pokropski, BA in philosophy (University of Wrocław, 2019), master's student, College of Interdisciplinary Individual Studies (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), University of Wrocław, leading programme image communication (komunikacja wizerunkowa), second discipline cultural studies, contact: see the [package page](https://mentalping-ops.github.io/KAIWA-SUITE/). The package brings the KAIWA method to ChatGPT. Each of the four agents is a separate project (Projects), a folder in ChatGPT with its own instructions, files and chats.
 
 Status: draft. The section "Tested state" below says what was tried in ChatGPT, everything else is untested in ChatGPT. This guide covers a ChatGPT Go account. The package does not use Custom GPTs.
 
@@ -92,6 +92,6 @@ Before using recorded texts in coursework, check the rules of your university an
 
 ## Feedback
 
-Contact: Denis Pokropski, 285421@student.uwr.edu.pl.
+Contact: Denis Pokropski, see the [package page](https://mentalping-ops.github.io/KAIWA-SUITE/).
 
 KAIWA SUITE · 26.01 · version 0.2.3 · draft

@@ -1,6 +1,6 @@
 # Kontextkarte
 
-Arbeitsergänzung zum KAIWA-Paket (Kit for Academic Inquiry With AI), 22.11.2026. Nicht veröffentlicht. Herausgeber: Denis Pokropski, B. A. in Philosophie (Universität Wrocław, 2019), Masterstudent, Kolleg für fächerübergreifende Individualstudien (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), Universität Wrocław, Leitfach komunikacja wizerunkowa, zweite Disziplin Kulturwissenschaft, Kontakt: 285421@student.uwr.edu.pl.
+Arbeitsergänzung zum KAIWA-Paket (Kit for Academic Inquiry With AI), 22.11.2026. Nicht veröffentlicht. Herausgeber: Denis Pokropski, B. A. in Philosophie (Universität Wrocław, 2019), Masterstudent, Kolleg für fächerübergreifende Individualstudien (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), Universität Wrocław, Leitfach komunikacja wizerunkowa, zweite Disziplin Kulturwissenschaft, Kontakt: siehe die [Paketseite](https://mentalping-ops.github.io/KAIWA-SUITE/index.de.html).
 
 ## Wozu
 
@@ -66,4 +66,4 @@ Der Autor führt eine solche Karte für seine eigenen Forschungsnotizen und nutz
 
 ## Stand
 
-Entwurf. Anmerkungen: Denis Pokropski, 285421@student.uwr.edu.pl.
+Entwurf. Anmerkungen: Denis Pokropski, siehe die [Paketseite](https://mentalping-ops.github.io/KAIWA-SUITE/index.de.html).

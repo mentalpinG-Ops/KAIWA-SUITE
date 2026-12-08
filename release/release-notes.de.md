@@ -44,4 +44,4 @@ Dieselben Dateien ohne Version im Namen sind die festen Links.
 
 ## Lizenz
 
-Eigene Inhalte unter CC BY-NC-SA 4.0, Kopien in `method/` unter CC BY-SA 4.0, Schrift unter OFL. Kommerzielle Nutzung braucht eine eigene Lizenz, siehe `LICENSE-COMMERCIAL.de.md`. Die Beteiligung von KI steht in `DISCLOSURE.de.md`. Rückmeldungen: Denis Pokropski, 285421@student.uwr.edu.pl.
+Eigene Inhalte unter CC BY-NC-SA 4.0, Kopien in `method/` unter CC BY-SA 4.0, Schrift unter OFL. Kommerzielle Nutzung braucht eine eigene Lizenz, siehe `LICENSE-COMMERCIAL.de.md`. Die Beteiligung von KI steht in `DISCLOSURE.de.md`. Rückmeldungen: Denis Pokropski, siehe die [Paketseite](https://mentalping-ops.github.io/KAIWA-SUITE/index.de.html).

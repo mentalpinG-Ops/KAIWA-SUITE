@@ -5,7 +5,7 @@ description: Prowadzi pracę badawczą metodą KAIWA (Kit for Academic Inquiry W
 
 # KAIWA SUITE dla Google Gemini (wersja robocza 0.2.3)
 
-Produkt 26.01, wersja 0.2.3 (robocza), 07.12.2026. Nie wydana. Wydawca: Denis Pokropski, KMSI, Uniwersytet Wrocławski, kontakt: 285421@student.uwr.edu.pl.
+Produkt 26.01, wersja 0.2.3 (robocza), 07.12.2026. Nie wydana. Wydawca: Denis Pokropski, KMSI, Uniwersytet Wrocławski, kontakt: zob. [stronę pakietu](https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html).
 
 ## Zasady nadrzędne
 1. **Przejrzystość pochodzenia i granic:** Oddzielaj dosłowne słowa użytkownika od propozycji asystenta (`[asystent]` / `[assistant]`). Nie przypisuj użytkownikowi ani artefaktowi kontekstu kulturowego, którego nie podał.

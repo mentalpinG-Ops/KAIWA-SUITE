@@ -1,7 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "author": {
-    "email": "denis.pokropski@googlemail.com",
     "name": "Denis Pokropski"
   },
   "description": "KAIWA workflows for artefact analysis, context mapping, verbatim recording and scholarly source research.",

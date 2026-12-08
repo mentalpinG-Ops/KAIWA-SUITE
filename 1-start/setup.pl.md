@@ -4,7 +4,7 @@
 
 **Języki:** [English](setup.en.md) · [Polski](setup.pl.md) · [Deutsch](setup.de.md)
 
-Produkt 26.01, wersja 0.2.3 (robocza), 07.12.2026. Nie wydana. Wydawca: Denis Pokropski, lic. filozofii (Uniwersytet Wrocławski, 2019), student studiów II stopnia, Kolegium Międzydziedzinowych Studiów Indywidualnych (KMSI), Uniwersytet Wrocławski, kierunek wiodący komunikacja wizerunkowa, druga dyscyplina kulturoznawstwo, kontakt: 285421@student.uwr.edu.pl. Pakiet jest propozycją, żeby przetestować metodę: myśli mówione na głos zapisuje się dosłownie, a każdy wpis dostaje skrót SHA-256, który później pokazuje, czy tekst w pliku zgadza się ze skrótem.
+Produkt 26.01, wersja 0.2.3 (robocza), 07.12.2026. Nie wydana. Wydawca: Denis Pokropski, lic. filozofii (Uniwersytet Wrocławski, 2019), student studiów II stopnia, Kolegium Międzydziedzinowych Studiów Indywidualnych (KMSI), Uniwersytet Wrocławski, kierunek wiodący komunikacja wizerunkowa, druga dyscyplina kulturoznawstwo, kontakt: zob. [stronę pakietu](https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html). Pakiet jest propozycją, żeby przetestować metodę: myśli mówione na głos zapisuje się dosłownie, a każdy wpis dostaje skrót SHA-256, który później pokazuje, czy tekst w pliku zgadza się ze skrótem.
 
 ## Pobranie pakietu
 
@@ -100,4 +100,4 @@ Odczytane 22.11.2026 w dokumentacji Microsoft Learn przez asystenta AI (autor ni
 
 ## Uwagi do testu
 
-Kontakt do zgłaszania uwag: Denis Pokropski, 285421@student.uwr.edu.pl.
+Kontakt do zgłaszania uwag: Denis Pokropski, zob. [stronę pakietu](https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html).

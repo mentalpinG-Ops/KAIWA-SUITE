@@ -1,6 +1,6 @@
 """Szukanie literatury w otwartych katalogach: OpenAlex, Crossref, DOAJ. Tylko biblioteka standardowa Pythona.
 
-Czesc pakietu KAIWA (Denis Pokropski, student, Uniwersytet Wroclawski, kontakt 285421@student.uwr.edu.pl). Wersja robocza, nie wydana.
+Czesc pakietu KAIWA (Denis Pokropski, student, Uniwersytet Wroclawski, kontakt zob. strone pakietu https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html). Wersja robocza, nie wydana.
 
 Uzycie:  python tools/search.py "zapytanie" [--zrodla openalex,crossref,doaj] [--ile 10] [--csv wynik.csv]
 Zasady (source-protocol.md):

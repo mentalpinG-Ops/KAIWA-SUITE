@@ -87,6 +87,6 @@ Bevor du aufgenommene Texte in Studienarbeiten verwendest, prüfe die Regeln dei
 
 ## Rückmeldung
 
-Kontakt: Denis Pokropski, 285421@student.uwr.edu.pl.
+Kontakt: Denis Pokropski, siehe die [Paketseite](https://mentalping-ops.github.io/KAIWA-SUITE/index.de.html).
 
 KAIWA SUITE · 26.01 · Version 0.2.3 · Entwurf

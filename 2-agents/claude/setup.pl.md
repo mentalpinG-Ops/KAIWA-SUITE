@@ -87,6 +87,6 @@ Zanim użyjesz zapisanych tekstów w pracy na zajęcia, sprawdź zasady uczelni 
 
 ## Uwagi
 
-Kontakt: Denis Pokropski, 285421@student.uwr.edu.pl.
+Kontakt: Denis Pokropski, zob. [stronę pakietu](https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html).
 
 KAIWA SUITE · 26.01 · wersja 0.2.3 · wersja robocza

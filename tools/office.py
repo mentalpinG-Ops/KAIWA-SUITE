@@ -2,7 +2,7 @@
 usable without AI. English has no suffix (registers.xlsx), Polish and German carry .pl and .de (registers.pl.xlsx).
 The names of the sheets are the same in every language, because the instructions of the assistants name them.
 
-Part of the KAIWA package by Denis Pokropski (student, University of Wroclaw, contact 285421@student.uwr.edu.pl). Draft, not yet released.
+Part of the KAIWA package by Denis Pokropski (student, University of Wroclaw, contact see the package page https://mentalping-ops.github.io/KAIWA-SUITE/). Draft, not yet released.
 
 Each sheet operationalises one protocol from method/protocols/ (CC BY-SA 4.0, author Denis Pokropski):
   zrodla          source-protocol.md  sections 2, 3, 5 (source kind, verification level, verified attribute)

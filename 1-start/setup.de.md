@@ -4,7 +4,7 @@
 
 **Sprachen:** [English](setup.en.md) · [Polski](setup.pl.md) · [Deutsch](setup.de.md)
 
-Produkt 26.01, Version 0.2.3 (Entwurf), 07.12.2026. Nicht veröffentlicht. Herausgeber: Denis Pokropski, B. A. in Philosophie (Universität Wrocław, 2019), Masterstudent, Kolleg für fächerübergreifende Individualstudien (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), Universität Wrocław, Leitfach komunikacja wizerunkowa, zweite Disziplin Kulturwissenschaft, Kontakt: 285421@student.uwr.edu.pl. Das Paket lädt dazu ein, eine Methode zu erproben: laut ausgesprochene Gedanken werden wörtlich festgehalten, und jeder Eintrag bekommt einen SHA-256-Hash, der später zeigt, ob der Text in der Datei zum Hash passt.
+Produkt 26.01, Version 0.2.3 (Entwurf), 07.12.2026. Nicht veröffentlicht. Herausgeber: Denis Pokropski, B. A. in Philosophie (Universität Wrocław, 2019), Masterstudent, Kolleg für fächerübergreifende Individualstudien (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), Universität Wrocław, Leitfach komunikacja wizerunkowa, zweite Disziplin Kulturwissenschaft, Kontakt: siehe die [Paketseite](https://mentalping-ops.github.io/KAIWA-SUITE/index.de.html). Das Paket lädt dazu ein, eine Methode zu erproben: laut ausgesprochene Gedanken werden wörtlich festgehalten, und jeder Eintrag bekommt einen SHA-256-Hash, der später zeigt, ob der Text in der Datei zum Hash passt.
 
 ## Paket herunterladen
 
@@ -100,4 +100,4 @@ Gelesen am 22.11.2026 in der Dokumentation Microsoft Learn von einem KI-Assisten
 
 ## Rückmeldung
 
-Kontakt für Rückmeldungen: Denis Pokropski, 285421@student.uwr.edu.pl.
+Kontakt für Rückmeldungen: Denis Pokropski, siehe die [Paketseite](https://mentalping-ops.github.io/KAIWA-SUITE/index.de.html).

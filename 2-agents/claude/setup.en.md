@@ -87,6 +87,6 @@ Before using recorded texts in coursework, check the rules of your university an
 
 ## Feedback
 
-Contact: Denis Pokropski, 285421@student.uwr.edu.pl.
+Contact: Denis Pokropski, see the [package page](https://mentalping-ops.github.io/KAIWA-SUITE/).
 
 KAIWA SUITE · 26.01 · version 0.2.3 · draft

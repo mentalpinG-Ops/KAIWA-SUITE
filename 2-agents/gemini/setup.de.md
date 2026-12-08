@@ -4,7 +4,7 @@
 
 **Sprachen:** [English](setup.en.md) · [Polski](setup.pl.md) · [Deutsch](setup.de.md)
 
-Produkt 26.01, Version 0.2.3 (Entwurf), 07.12.2026. Nicht veröffentlicht. Herausgeber: Denis Pokropski, B. A. in Philosophie (Universität Wrocław, 2019), Masterstudent, Kolleg für fächerübergreifende Individualstudien (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), Universität Wrocław, Leitfach komunikacja wizerunkowa, zweite Disziplin Kulturwissenschaft, Kontakt: 285421@student.uwr.edu.pl. Dieses Paket überträgt die KAIWA-Methode auf Google Gemini (Skills und Gems sind in Gemini gespeicherte feste Anweisungen, die du in einem Chat aufrufst, dazu kommen gewöhnliche Gemini-Chats mit Dateianhängen).
+Produkt 26.01, Version 0.2.3 (Entwurf), 07.12.2026. Nicht veröffentlicht. Herausgeber: Denis Pokropski, B. A. in Philosophie (Universität Wrocław, 2019), Masterstudent, Kolleg für fächerübergreifende Individualstudien (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), Universität Wrocław, Leitfach komunikacja wizerunkowa, zweite Disziplin Kulturwissenschaft, Kontakt: siehe die [Paketseite](https://mentalping-ops.github.io/KAIWA-SUITE/index.de.html). Dieses Paket überträgt die KAIWA-Methode auf Google Gemini (Skills und Gems sind in Gemini gespeicherte feste Anweisungen, die du in einem Chat aufrufst, dazu kommen gewöhnliche Gemini-Chats mit Dateianhängen).
 
 ## Paket herunterladen
 
@@ -83,6 +83,6 @@ Bevor du aufgenommene Texte in Studienarbeiten verwendest, prüfe die Regeln dei
 
 ## Rückmeldung
 
-Kontakt: Denis Pokropski, 285421@student.uwr.edu.pl.
+Kontakt: Denis Pokropski, siehe die [Paketseite](https://mentalping-ops.github.io/KAIWA-SUITE/index.de.html).
 
 KAIWA SUITE · 26.01 · Version 0.2.3 · Entwurf

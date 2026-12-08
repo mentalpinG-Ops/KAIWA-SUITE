@@ -1,6 +1,6 @@
 """Release-ZIPs fuer KAIWA SUITE: ein ZIP je Anbieter und Sprache, dazu die Pakete Skill, Plugin und Projekt-Set.
 
-Teil des Pakets KAIWA (Denis Pokropski, student, Uniwersytet Wroclawski, kontakt 285421@student.uwr.edu.pl). Wersja robocza, nie wydana.
+Teil des Pakets KAIWA (Denis Pokropski, student, Uniwersytet Wroclawski, kontakt zob. strone pakietu https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html). Wersja robocza, nie wydana.
 
 Der Dateisatz steht in release/sets.json (einzige Quelle, auch fuer die Paketseite). Gebaut wird aus dem Git-Baum eines
 Commits (Vorgabe HEAD), so nimmt ein Release nie unversionierte Dateien mit. Gleicher Commit ergibt gleiche Bytes.

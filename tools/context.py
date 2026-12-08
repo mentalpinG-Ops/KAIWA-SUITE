@@ -1,6 +1,6 @@
 """Mapa kontekstu, format kontekst-1: sprawdza plik mapy z agenta "KAIWA: mapa kontekstu".
 
-Czesc pakietu KAIWA (Denis Pokropski, student, Uniwersytet Wroclawski, kontakt 285421@student.uwr.edu.pl). Wersja robocza, nie wydana.
+Czesc pakietu KAIWA (Denis Pokropski, student, Uniwersytet Wroclawski, kontakt zob. strone pakietu https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html). Wersja robocza, nie wydana.
 
 Uzycie:  python tools/context.py sprawdz <mapa.xlsx>
 Wynik 0 = mapa zgodna z regulami i niezmieniona od zapisu, 1 = bledy (lista na ekranie),

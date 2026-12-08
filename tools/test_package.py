@@ -919,6 +919,19 @@ class GeminiTest(unittest.TestCase):
             self.assertNotRegex(text, r"\bT[0-9]{1,3}\b", name)  # Befundnummern gehoeren nur in Commit-Texte
         self.assertLessEqual(len((ROOT / "2-agents/chatgpt/analysis/INSTRUCTIONS.txt").read_text(encoding="utf-8")), 7500)
 
+    def test_chatgpt_setup_states_the_real_lengths_of_the_instructions(self):
+        """Teil-Gate 08.12.2026: die Setups nannten 7 481 Zeichen fuer die Analyse-Anweisung, die Datei hatte seit den
+        16 Rahmen 7 483. Die Zahlen im Setup kommen aus den Dateien, dieser Test haelt sie zusammen."""
+        n = {m: len((ROOT / "2-agents/chatgpt" / m / "INSTRUCTIONS.txt").read_text(encoding="utf-8"))
+             for m in ("stream", "map", "analysis", "sources")}
+        hoechst = max(n.values())
+        en = (ROOT / "2-agents/chatgpt/setup.en.md").read_text(encoding="utf-8")
+        pl = (ROOT / "2-agents/chatgpt/setup.pl.md").read_text(encoding="utf-8")
+        self.assertIn("stream {:,}, map {:,}, analysis {:,} and sources {:,} characters, at most {:,}.".format(
+            n["stream"], n["map"], n["analysis"], n["sources"], hoechst), en)
+        self.assertIn("strumień %d, mapa %d, analiza %d i źródła %d znaków, najwyżej %d." % (
+            n["stream"], n["map"], n["analysis"], n["sources"], hoechst), pl)
+
 
 @braucht("2-agents/claude")
 class ClaudeTest(unittest.TestCase):

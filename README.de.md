@@ -13,7 +13,7 @@
 Kit for Academic Inquiry With AI. Auf Japanisch heißt *kaiwa* Gespräch.
 
 Produkt 26.01, Version 0.2.3 (Entwurf), noch nicht veröffentlicht. Der zuletzt veröffentlichte Entwurf ist Version 0.2.2 (GitHub-Release v0.2.2, 25.11.2026).
-Herausgeber: Denis Pokropski, BA in Philosophie (Universität Wrocław, 2019), Masterstudent am Kolleg für interdisziplinäre Individualstudien (KMSI) der Universität Wrocław, Leitfach Imagekommunikation, zweite Disziplin Kulturwissenschaft. Kontakt: 285421@student.uwr.edu.pl.
+Herausgeber: Denis Pokropski, BA in Philosophie (Universität Wrocław, 2019), Masterstudent am Kolleg für interdisziplinäre Individualstudien (KMSI) der Universität Wrocław, Leitfach komunikacja wizerunkowa, zweite Disziplin Kulturwissenschaft. Kontakt: 285421@student.uwr.edu.pl.
 
 Ein Paket zum Erproben einer Methode für die Arbeit mit KI in den Geistes- und Sozialwissenschaften: Laut gesprochene Gedanken werden wörtlich mit einem SHA-256-Hash festgehalten (der Hash beweist nicht, dass richtig abgeschrieben wurde, siehe Einrichtung), die Themen aus den Diktaten bilden eine Kontextkarte, Artefakte werden nach einer Triage (einer ersten Einordnung, was das Artefakt ist und welche Rahmen dazu passen) mit deklarierten Rahmen (vorab beschriebenen Analyseweisen) untersucht, und Literatur wird im Open Access gesucht, mit einer Prüfstufe für jeden Treffer.
 

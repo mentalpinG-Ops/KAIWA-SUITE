@@ -4,7 +4,7 @@
 
 **Sprachen:** [English](setup.en.md) · [Polski](setup.pl.md) · [Deutsch](setup.de.md)
 
-Produkt 26.01, Version 0.2.3 (Entwurf), 07.12.2026. Nicht veröffentlicht. Herausgeber: Denis Pokropski, B. A. in Philosophie (Universität Wrocław, 2019), Masterstudent, Kolleg für fächerübergreifende Individualstudien (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), Universität Wrocław, Leitfach Bildkommunikation (komunikacja wizerunkowa), zweite Disziplin Kulturwissenschaft, Kontakt: 285421@student.uwr.edu.pl. Das Paket lädt dazu ein, eine Methode zu erproben: laut ausgesprochene Gedanken werden wörtlich festgehalten, und jeder Eintrag bekommt einen SHA-256-Hash, der später zeigt, ob der Text in der Datei zum Hash passt.
+Produkt 26.01, Version 0.2.3 (Entwurf), 07.12.2026. Nicht veröffentlicht. Herausgeber: Denis Pokropski, B. A. in Philosophie (Universität Wrocław, 2019), Masterstudent, Kolleg für fächerübergreifende Individualstudien (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), Universität Wrocław, Leitfach komunikacja wizerunkowa, zweite Disziplin Kulturwissenschaft, Kontakt: 285421@student.uwr.edu.pl. Das Paket lädt dazu ein, eine Methode zu erproben: laut ausgesprochene Gedanken werden wörtlich festgehalten, und jeder Eintrag bekommt einen SHA-256-Hash, der später zeigt, ob der Text in der Datei zum Hash passt.
 
 ## Paket herunterladen
 
@@ -80,7 +80,7 @@ Freiwillig. Dieser Teil wurde in Copilot noch nicht getestet.
 3. Die Anweisungen enthalten eine Kurzform des Quellenprotokolls. Du kannst die vollständige Datei `method/protocols/source-protocol.md` an das Gespräch anhängen.
 4. Auf dem eigenen Rechner kannst du ohne Copilot suchen: `python tools/search.py "Begriff" --csv ergebnis.csv`. Die Datei hat die Spalten des Blatts „zrodla“ in `4-without-ai/registers.xlsx`.
 
-Länge der Anweisungen der Agenten (Zeichen, Grenze 8 000): Bewusstseinsstrom 6223, Karte 7579, Analyse 6601, Quellen 4282. Füge sie unverändert aus der Datei ein, ein Editor mit CRLF-Zeilenenden kann Zeichen hinzufügen.
+Länge der Anweisungen der Agenten (Zeichen, Grenze 8 000): Bewusstseinsstrom 6223, Karte 7579, Analyse 6729, Quellen 4282. Füge sie unverändert aus der Datei ein, ein Editor mit CRLF-Zeilenenden kann Zeichen hinzufügen.
 
 ## Andere Plattformen
 

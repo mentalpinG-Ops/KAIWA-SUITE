@@ -4,7 +4,7 @@
 
 **Sprachen:** [English](setup.en.md) · [Polski](setup.pl.md) · [Deutsch](setup.de.md)
 
-Produkt 26.01, Version 0.2.3 (Entwurf), 07.12.2026. Nicht veröffentlicht. Herausgeber: Denis Pokropski, B. A. in Philosophie (Universität Wrocław, 2019), Masterstudent, Kolleg für fächerübergreifende Individualstudien (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), Universität Wrocław, Leitfach Bildkommunikation (komunikacja wizerunkowa), zweite Disziplin Kulturwissenschaft, Kontakt: 285421@student.uwr.edu.pl. Das Paket bringt die KAIWA-Methode zu ChatGPT. Jeder der vier Agenten ist ein eigenes Projekt (Projects), ein Ordner in ChatGPT mit eigenen Anweisungen, Dateien und Chats.
+Produkt 26.01, Version 0.2.3 (Entwurf), 07.12.2026. Nicht veröffentlicht. Herausgeber: Denis Pokropski, B. A. in Philosophie (Universität Wrocław, 2019), Masterstudent, Kolleg für fächerübergreifende Individualstudien (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), Universität Wrocław, Leitfach komunikacja wizerunkowa, zweite Disziplin Kulturwissenschaft, Kontakt: 285421@student.uwr.edu.pl. Das Paket bringt die KAIWA-Methode zu ChatGPT. Jeder der vier Agenten ist ein eigenes Projekt (Projects), ein Ordner in ChatGPT mit eigenen Anweisungen, Dateien und Chats.
 
 Stand: Entwurf. Der Abschnitt „Erprobter Stand“ unten sagt, was in ChatGPT ausprobiert wurde, alles andere ist in ChatGPT ungetestet. Diese Anleitung gilt für ein Konto ChatGPT Go. Eigene GPTs (Custom GPTs) nutzt das Paket nicht.
 

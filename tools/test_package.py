@@ -94,6 +94,19 @@ class InstructionsTest(unittest.TestCase):
             self.assertTrue(reg[2][0].endswith("-2"))   # same sentence after whitespace collapse gets a repeat number
             self.assertEqual(list(wb["entries"].iter_rows(values_only=True))[2][4], VERB[1])
 
+    def test_setup_states_the_real_lengths_of_the_instructions(self):
+        """Teil-Gate 08.12.2026 (studium F-0229): die Setups nannten 6601 Zeichen fuer die Analyse-Anweisung, die Datei
+        hatte seit den 16 Rahmen 6729. Die vier Zahlen im Setup kommen aus den Dateien, dieser Test haelt sie zusammen."""
+        n = {m: len((ROOT / "2-agents/copilot" / m / "INSTRUCTIONS.txt").read_text(encoding="utf-8"))
+             for m in ("stream", "map", "analysis", "sources")}
+        for rel, satz in (("1-start/setup.en.md", "stream {stream}, map {map}, analysis {analysis}, sources {sources}."),
+                          ("1-start/setup.pl.md", "strumień {stream}, mapa {map}, analiza {analysis}, źródła {sources}."),
+                          ("1-start/setup.de.md", "Bewusstseinsstrom {stream}, Karte {map}, Analyse {analysis}, Quellen {sources}.")):
+            if fehlt(rel):
+                continue
+            with self.subTest(rel):
+                self.assertIn(satz.format(**n), (ROOT / rel).read_text(encoding="utf-8"))
+
 
 class LedgerTest(unittest.TestCase):
     def test_scan_verify_probe(self):
@@ -1621,6 +1634,19 @@ class LanguageDocumentsTest(unittest.TestCase):
                     text = "\n".join(z for z in text.split("\n")
                                      if not ("Polski" in z and ("English" in z or "Deutsch" in z)))
                     self.assertEqual(fremdsprache(text, sprache), [])
+
+    def test_german_names_the_leading_programme_only_in_polish(self):
+        """Teil-Gate 08.12.2026 (studium F-0230): das Leitfach stand deutsch in zwei Formen da (Bildkommunikation,
+        Imagekommunikation). X1: nur polnisch, ohne deutsche Uebersetzung."""
+        for pfad in sorted(ROOT.rglob("*.de.*")):
+            if ".git" in pfad.parts or pfad.suffix not in (".md", ".html"):
+                continue
+            text = pfad.read_text(encoding="utf-8")
+            with self.subTest(pfad.relative_to(ROOT).as_posix()):
+                self.assertNotIn("Bildkommunikation", text)
+                self.assertNotIn("Imagekommunikation", text)
+                if "Leitfach" in text:
+                    self.assertIn("Leitfach komunikacja wizerunkowa", text)
 
 
 if __name__ == "__main__":

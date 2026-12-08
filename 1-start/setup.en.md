@@ -80,7 +80,7 @@ Optional. This part has not been tested in Copilot yet.
 3. The instructions hold a short form of the source protocol. You can attach the full file `method/protocols/source-protocol.md` to the conversation.
 4. On your own computer you can search without Copilot: `python tools/search.py "term" --csv result.csv`. The file has the columns of the sheet "zrodla" in `4-without-ai/registers.xlsx`.
 
-Length of the agent instructions (characters, limit 8,000): stream 6223, map 7579, analysis 6601, sources 4282. Paste them from the file unchanged, an editor with CRLF line endings can add characters.
+Length of the agent instructions (characters, limit 8,000): stream 6223, map 7579, analysis 6729, sources 4282. Paste them from the file unchanged, an editor with CRLF line endings can add characters.
 
 ## Other platforms
 

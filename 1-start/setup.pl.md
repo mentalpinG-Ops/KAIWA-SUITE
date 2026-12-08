@@ -80,7 +80,7 @@ Opcjonalnie. Ta część nie była jeszcze testowana w Copilot.
 3. Instrukcje zawierają skrót protokołu źródeł. Pełny plik `method/protocols/source-protocol.md` możesz dołączyć do rozmowy.
 4. Na własnym komputerze możesz szukać bez Copilot: `python tools/search.py "hasło" --csv wynik.csv`. Plik ma kolumny arkusza „zrodla“ z `4-without-ai/registers.xlsx`.
 
-Długość instrukcji agentów (znaki, granica 8000): strumień 6223, mapa 7579, analiza 6601, źródła 4282. Wklejaj z pliku bez zmian, edytor z końcami wierszy CRLF może dodać znaki.
+Długość instrukcji agentów (znaki, granica 8000): strumień 6223, mapa 7579, analiza 6729, źródła 4282. Wklejaj z pliku bez zmian, edytor z końcami wierszy CRLF może dodać znaki.
 
 ## Bez Copilot
 

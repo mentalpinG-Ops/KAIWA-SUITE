@@ -21,4 +21,4 @@ W ChatGPT: Plugins, przycisk dodawania, przesłanie archiwum wtyczki, plik `dist
 
 ## Stan
 
-Wersja `0.2.3-chatgpt.1`, robocza, nieprzetestowana w ChatGPT. Bez narzędzi MCP i bez skryptów lokalnych.
+Wersja `0.2.3-chatgpt.1`, robocza, nieprzetestowana w ChatGPT.

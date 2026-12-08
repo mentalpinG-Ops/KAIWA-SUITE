@@ -64,7 +64,7 @@ Google nennt die unterstützten Dateitypen, darunter Bilddateien, und verlangt `
 
 ## Warnhinweise zur Nutzung und Grenzen der Plattform
 
-1. **Einschränkungen nach Region und Einrichtung:** In manchen Regionen (darunter Teile des EWR und der EU) und in verwalteten Google-Workspace-Konten können Skills, das Teilen von Skills, Drive-Erweiterungen oder die Codeausführung aus Datenschutz- oder Verwaltungsgründen abgeschaltet sein (ungeprüft). Nutze dann Weg 1 (Anhang im Chat) oder als Ersatz `4-without-ai/README.de.md`.
+1. **Einschränkungen nach Region und Einrichtung:** In manchen Regionen und in verwalteten Google-Workspace-Konten können Skills, das Teilen von Skills, Drive-Erweiterungen oder die Codeausführung aus Datenschutz- oder Verwaltungsgründen abgeschaltet sein (ungeprüft). Nutze dann Weg 1 (Anhang im Chat) oder als Ersatz `4-without-ai/README.de.md`.
 2. **Getrennte Speicher:** Anweisungen in der Gemini-Web-App und die Personalisierung in der Seitenleiste von Workspace gleichen sich nicht von selbst ab (ungeprüft).
 3. **Dateien von Hand herunterladen:** Dateien aus dem Code-Interpreter in Gemini müssen direkt aus der Chat-Antwort heruntergeladen (ungeprüft) und in deinem Arbeitsordner gespeichert werden (zum Beispiel `KAIWA/`).
 4. **Länge der Sitzung:** Beende Sitzungen mit dem Bewusstseinsstrom nach zwanzig Einträgen, damit die wörtliche Aufnahme verlässlich bleibt.

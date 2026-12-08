@@ -1,6 +1,6 @@
 ---
 name: kaiwa-suite
-description: KAIWA SUITE (Kit for Academic Inquiry With AI) with four modules, stream of consciousness (SHA-256 register only with code execution), context map, artefact analysis with declared frameworks and open access sources. Use when the user writes start, zaczynam, rozpocznij, starte or names a KAIWA module. Cztery moduły KAIWA, strumień świadomości, mapa kontekstu, analiza artefaktu i źródła.
+description: KAIWA SUITE (Kit for Academic Inquiry With AI) with four modules, stream of consciousness (SHA-256 register only with code execution), context map, artefact analysis with declared frameworks and open access sources. Use when the user writes start, zaczynam, rozpocznij, starte or names a KAIWA module.
 ---
 
 # KAIWA SUITE for Google Gemini (skill)

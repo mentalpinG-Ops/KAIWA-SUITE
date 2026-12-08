@@ -8,7 +8,7 @@ A model has a default view that it does not always see itself: what it takes as 
 
 1. After the triage and the choice of the next step, the assistant asks about the context, together with the question about the output language (`3-templates/after-triage.en.md`, step 2).
 2. For each framework the assistant writes one sentence about the material for which it was described.
-3. The result ends with a fixed block “Cultural check” (the instructions of the agent name it `Kontrola kulturowa`).
+3. The result ends with a fixed block that the instructions of the agent name `Kontrola kulturowa`.
 
 ## The question about the context
 

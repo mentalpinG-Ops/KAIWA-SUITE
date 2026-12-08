@@ -8,7 +8,7 @@
 
 **First contact:** [https://mentalping-ops.github.io/KAIWA-SUITE/1-start/first-contact.html](https://mentalping-ops.github.io/KAIWA-SUITE/1-start/first-contact.html)
 
-**Download:** From version 0.2.3 on, every ZIP exists in English, Polish and German: `KAIWA-SUITE-<package>-<en|pl|de>-<version>.zip`. For each vendor the [package page](https://mentalping-ops.github.io/KAIWA-SUITE/) offers one package: `copilot`, `gemini-skill`, `chatgpt-plugin`, `claude`, and `any` for work without an AI. The other packages are only in the [releases](https://github.com/mentalpinG-Ops/KAIWA-SUITE/releases). Steps per assistant: `get/copilot.html`, `get/gemini.html`, `get/chatgpt.html`, `get/claude.html` on the package page.
+**Download:** For each vendor the [package page](https://mentalping-ops.github.io/KAIWA-SUITE/) offers one package: `copilot`, `gemini-skill`, `chatgpt-plugin`, `claude`, and `any` for work without an AI. The other packages are only in the [releases](https://github.com/mentalpinG-Ops/KAIWA-SUITE/releases). Steps per assistant: `get/copilot.html`, `get/gemini.html`, `get/chatgpt.html`, `get/claude.html` on the package page.
 
 Kit for Academic Inquiry With AI. In Japanese, *kaiwa* means conversation.
 
@@ -92,7 +92,3 @@ Every agent has fallbacks in its instructions: first the Copilot agents, then an
 ## Licences
 
 The package's own content is dual-licensed: CC BY-NC-SA 4.0, and a commercial licence on request (mentalpingoperator@gmail.com), terms in [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md). `method/prompts/` and `method/protocols/` stay CC BY-SA 4.0, the font in `design/fonts/` is under the SIL Open Font License 1.1. Scope by folder and full text: `LICENSE`.
-
-Sprint and transfer into Polish follow after the author's decisions.
-
-Before release: the author checks the Polish text, the agents are tested in Copilot, a check before publication.

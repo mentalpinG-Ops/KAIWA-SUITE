@@ -8,7 +8,7 @@ KAIWA: źródła
 
 ## Opis (Description)
 
-Szuka literatury naukowej w otwartym dostępie według protokołu źródeł: każde trafienie z poziomem weryfikacji, brak trafień zapisany jako brak w danym wyszukiwaniu, agent ma niczego nie wymyślać. Tabela pasuje do arkusza „zrodla” w Excel. Finds open access literature with a verification level for every hit.
+Finds open access literature with a verification level for every hit.
 
 ## Instrukcje (Instructions)
 

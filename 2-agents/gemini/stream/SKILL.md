@@ -8,7 +8,7 @@ KAIWA: strumień świadomości
 
 ## Opis (Description)
 
-Przyjmuje strumień świadomości bez przerywania. Mówisz albo piszesz swobodnie, asystent nie zadaje pytań i trzyma się dosłownego brzmienia. Gdy czat wykonuje kod, na koniec tworzy plik Excel z wpisami i z rejestrem skrótów SHA-256, który pokazuje później, czy tekst się nie zmienił. Bez kodu nie ma pliku Excel ani skrótów, jest tabela w rozmowie z dosłownymi tekstami. Takes a stream of consciousness without interruption. With code execution it creates an Excel file with the entries and a SHA-256 register at the end. Without code there is no Excel file and no hash, only a table in the chat with the verbatim texts.
+Takes a stream of consciousness without interruption. With code execution it creates an Excel file with the entries and a SHA-256 register at the end. Without code there is no Excel file and no hash, only a table in the chat with the verbatim texts.
 
 ## Instrukcje (Instructions)
 

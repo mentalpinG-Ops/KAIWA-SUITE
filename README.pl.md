@@ -8,7 +8,7 @@
 
 **Pierwszy kontakt:** [https://mentalping-ops.github.io/KAIWA-SUITE/1-start/first-contact.pl.html](https://mentalping-ops.github.io/KAIWA-SUITE/1-start/first-contact.pl.html)
 
-**Pobieranie:** Od wersji 0.2.3 każdy plik ZIP jest po angielsku, po polsku i po niemiecku: `KAIWA-SUITE-<pakiet>-<en|pl|de>-<wersja>.zip`. Dla każdego dostawcy [strona pakietu](https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html) udostępnia jeden pakiet: `copilot`, `gemini-skill`, `chatgpt-plugin`, `claude`, a do pracy bez AI `any`. Pozostałe pakiety są tylko w [wydaniach](https://github.com/mentalpinG-Ops/KAIWA-SUITE/releases). Kroki dla każdego asystenta: `get/copilot.pl.html`, `get/gemini.pl.html`, `get/chatgpt.pl.html`, `get/claude.pl.html` na stronie pakietu.
+**Pobieranie:** Dla każdego dostawcy [strona pakietu](https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html) udostępnia jeden pakiet: `copilot`, `gemini-skill`, `chatgpt-plugin`, `claude`, a do pracy bez AI `any`. Pozostałe pakiety są tylko w [wydaniach](https://github.com/mentalpinG-Ops/KAIWA-SUITE/releases). Kroki dla każdego asystenta: `get/copilot.pl.html`, `get/gemini.pl.html`, `get/chatgpt.pl.html`, `get/claude.pl.html` na stronie pakietu.
 
 Kit for Academic Inquiry With AI. Po japońsku *kaiwa* znaczy rozmowa.
 
@@ -92,7 +92,3 @@ Każdy agent ma w instrukcjach drogi zapasowe. Kolejność: agenci Copilot, pote
 ## Licencje
 
 Treść własna pakietu jest na licencji CC BY-NC-SA 4.0 (Creative Commons Uznanie autorstwa, Użycie niekomercyjne, Na tych samych warunkach). Treść własna ma dwie licencje (dual licence): licencja komercyjna na zapytanie, mentalpingoperator@gmail.com, warunki w [`LICENSE-COMMERCIAL.pl.md`](LICENSE-COMMERCIAL.pl.md). `method/prompts/` i `method/protocols/` pozostają na licencji CC BY-SA 4.0, czcionka w `design/fonts/` na licencji SIL Open Font License 1.1. Zakres według folderów i pełny tekst: `LICENSE`.
-
-Tryby „sprint“ i „przekład na polski“ dojdą po decyzjach autora.
-
-Przed wydaniem: sprawdzenie polskiego tekstu przez autora, test agentów w Copilot, kontrola przed publikacją.

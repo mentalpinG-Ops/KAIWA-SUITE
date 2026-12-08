@@ -21,4 +21,4 @@ In ChatGPT: Plugins, the add button, upload a plugin archive, file `dist/KAIWA-S
 
 ## Status
 
-Version `0.2.3-chatgpt.1`, draft, untested in ChatGPT. No MCP tools and no local scripts.
+Version `0.2.3-chatgpt.1`, draft, untested in ChatGPT.

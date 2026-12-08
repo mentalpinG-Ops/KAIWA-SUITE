@@ -64,7 +64,7 @@ Google wymienia obsługiwane typy plików, wśród nich pliki graficzne, oraz wy
 
 ## Ostrzeżenia dotyczące użycia i ograniczenia platformy
 
-1. **Dostępność funkcji według kraju i rodzaju konta:** W części krajów (m.in. w EOG/UE) oraz na wybranych kontach uczelnianych Google Workspace niektóre funkcje Gemini (np. Skills, udostępnianie Skills, połączenie z Dyskiem Google lub wykonywanie kodu) mogą być wyłączone z powodów regulacyjnych lub administracyjnych (niesprawdzone). Wtedy użyj drogi 1 (załącznik w czacie) lub drogi zapasowej w `4-without-ai/README.pl.md`.
+1. **Dostępność funkcji według kraju i rodzaju konta:** W części krajów oraz na wybranych kontach uczelnianych Google Workspace niektóre funkcje Gemini (np. Skills, udostępnianie Skills, połączenie z Dyskiem Google lub wykonywanie kodu) mogą być wyłączone z powodów regulacyjnych lub administracyjnych (niesprawdzone). Wtedy użyj drogi 1 (załącznik w czacie) lub drogi zapasowej w `4-without-ai/README.pl.md`.
 2. **Rozdzielenie Gemini web i panelu bocznego Workspace:** Instrukcje zapisane w aplikacji Gemini i personalizacja w panelu bocznym Dokumentów/Dysku Google nie synchronizują się automatycznie (niesprawdzone).
 3. **Brak automatycznego zapisu na Dysk Google z interpretera kodu:** Pliki `.xlsx` wygenerowane kodem w Gemini pobiera się bezpośrednio z okna rozmowy (niesprawdzone). Zapisz je ręcznie w swoim folderze roboczym (np. `KAIWA/`).
 4. **Długa sesja:** Po dwudziestu wpisach w strumieniu świadomości zakończ sesję i rozpocznij nową, aby uniknąć utraty dosłowności.

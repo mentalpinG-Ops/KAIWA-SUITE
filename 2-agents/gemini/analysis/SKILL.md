@@ -8,7 +8,7 @@ KAIWA: analiza
 
 ## Opis (Description)
 
-Analiza artefaktu metodą deklarowanych ram: najpierw triaż, potem wybór dalszego kroku (dalej, komentarz albo problem badawczy), potem język wyniku i kontekst kulturowy, potem analiza według dołączonych plików ram, na końcu blok „Kontrola kulturowa”. Przetwarza po angielsku, wynik podaje w wybranym języku. Artefact analysis with declared frameworks: triage, next step, output language, then framework analysis.
+Artefact analysis with declared frameworks: triage, next step, output language, then framework analysis.
 
 ## Instrukcje (Instructions)
 

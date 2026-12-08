@@ -8,7 +8,7 @@ Ein Modell hat einen voreingestellten Blick, den es selbst nicht immer sieht: wa
 
 1. Nach der Triage und der Wahl des nächsten Schritts fragt der Assistent nach dem Kontext, zusammen mit der Frage nach der Ausgabesprache (`3-templates/after-triage.de.md`, Schritt 2).
 2. Zu jedem Rahmen schreibt der Assistent einen Satz darüber, für welches Material er beschrieben wurde.
-3. Das Ergebnis endet mit einem festen Block „Kulturelle Prüfung“ (die Anweisungen des Agenten nennen ihn `Kontrola kulturowa`).
+3. Das Ergebnis endet mit einem festen Block, den die Anweisungen des Agenten `Kontrola kulturowa` nennen.
 
 ## Die Frage nach dem Kontext
 

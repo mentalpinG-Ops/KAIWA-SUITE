@@ -21,4 +21,4 @@ In ChatGPT: Plugins, die Schaltfläche zum Hinzufügen, Plugin-Archiv hochladen,
 
 ## Stand
 
-Version `0.2.3-chatgpt.1`, Entwurf, in ChatGPT nicht getestet. Ohne MCP-Werkzeuge und ohne lokale Skripte.
+Version `0.2.3-chatgpt.1`, Entwurf, in ChatGPT nicht getestet.

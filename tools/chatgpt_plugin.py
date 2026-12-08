@@ -44,6 +44,7 @@ KIT_FILES = {
     "registers.xlsx": "4-without-ai/registers.xlsx",
     "kaiwa-template.docx": "4-without-ai/kaiwa-template.docx",
     "README.pl.md": "4-without-ai/README.pl.md",
+    "README.md": "4-without-ai/README.md",
     "LICENSE": "LICENSE",
     "LICENSE-COMMERCIAL.md": "LICENSE-COMMERCIAL.md",
     "DISCLOSURE.md": "DISCLOSURE.md",

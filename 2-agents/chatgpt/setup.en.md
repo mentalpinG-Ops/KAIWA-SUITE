@@ -2,7 +2,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../../design/logo/kaiwa-logo-hell.svg"><img src="../../design/logo/kaiwa-logo.svg" alt="KAIWA" width="240"></picture>
 
-**Languages / języki:** [English](setup.en.md) · [Polski](setup.pl.md)
+**Languages:** [English](setup.en.md) · [Polski](setup.pl.md) · [Deutsch](setup.de.md)
 
 Product 26.01, version 0.2.3 (draft), 7 December 2026. Not released. Publisher: Denis Pokropski, BA in philosophy (University of Wrocław, 2019), master's student, College of Interdisciplinary Individual Studies (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), University of Wrocław, leading programme image communication (komunikacja wizerunkowa), second discipline cultural studies, contact: 285421@student.uwr.edu.pl. The package brings the KAIWA method to ChatGPT. Each of the four agents is a separate project (Projects), a folder in ChatGPT with its own instructions, files and chats.
 
@@ -10,7 +10,7 @@ Status: draft. The section "Tested state" below says what was tried in ChatGPT, 
 
 ## Get the package
 
-Open the package page https://mentalping-ops.github.io/KAIWA-SUITE/, choose the vendor "ChatGPT" and press the download button. Unpack the ZIP file into a folder of your choice. All paths in this guide start in that folder.
+Open the package page https://mentalping-ops.github.io/KAIWA-SUITE/, press the download button on the card "ChatGPT" and keep the ZIP packed. This is the plugin (way 1), and the package page offers only this ZIP for ChatGPT. The other two ways need the files of the package: download `KAIWA-SUITE-chatgpt-en-<version>.zip` from the releases at https://github.com/mentalpinG-Ops/KAIWA-SUITE/releases and unpack it into a folder of your choice. All paths in this guide start in that folder.
 
 ## What you need
 
@@ -20,28 +20,28 @@ Open the package page https://mentalping-ops.github.io/KAIWA-SUITE/, choose the 
 
 ## Three ways
 
-1. **Plugin for the whole account.** The plugin KAIWA Suite holds the four modules as skills and works in every chat of the account, also inside a project. ZIP `KAIWA-SUITE-chatgpt-plugin-<version>.zip` from the package page (section "Plugin for every chat"), install with Plugins, add, upload plugin archive. Sources in `2-agents/chatgpt/plugin/`, built by `tools/chatgpt_plugin.py`.
-2. **Project kit for each topic project.** What the plugin cannot carry goes into a project: `2-agents/chatgpt/project-kit/` holds the project instructions (`INSTRUCTIONS.txt`), the registers `registers.xlsx`, the Word template and the manual. Each topic project gets the same files and keeps its own state. Steps in `project-kit/PROJECT.md`. ZIP `KAIWA-SUITE-chatgpt-project-kit-<version>.zip`.
+1. **Plugin for the whole account.** The plugin KAIWA Suite holds the four modules as skills and works in every chat of the account, also inside a project. ZIP `KAIWA-SUITE-chatgpt-plugin-en-<version>.zip` from the package page, install with Plugins, add, upload plugin archive. Sources in `2-agents/chatgpt/plugin/`, built by `tools/chatgpt_plugin.py`.
+2. **Project kit for each topic project.** What the plugin cannot carry goes into a project: `2-agents/chatgpt/project-kit/` holds the project instructions (`INSTRUCTIONS.txt`), the registers `registers.xlsx`, the Word template and the manual. Each topic project gets the same files and keeps its own state. Steps in `project-kit/PROJECT.md`. ZIP `KAIWA-SUITE-chatgpt-project-kit-en-<version>.zip` from the releases.
 3. **Four projects (the first way of this guide).** One project for each module, the sections below.
 
-## Tested state (25 November 2026)
+## Tested state
 
-Tried by the publisher on a ChatGPT Go account on 24 and 25 November 2026, the rest is untested in ChatGPT:
+Tried (November 2026, ChatGPT Go account): installing the plugin and finding it in the plus menu with its icon, and the analysis in an earlier version. In those runs the analysis did not keep to every rule: the menu picture was missing, a step was skipped, the context was not taken word for word, a framework was applied without its full text. The instructions were corrected afterwards and not run again.
 
-1. Plugin: a first plugin was created by ChatGPT itself from an uploaded ZIP. The plugin of this package was then uploaded with "New version". It appears in the plus menu of a project chat and as a building block in a chat outside a project, the icon shows. "New version" took one plugin ZIP and refused another one, which files these were and why is not confirmed (`tools/chatgpt_plugin.py` now writes a Unix header, `test_zip_header_says_unix`). It also refused the project bundle ZIP, which has no `plugin.json`.
-2. Analysis in the plugin: run live on 24 and 25 November 2026. The plugin version of these runs is not recorded, version 0.2.0-chatgpt.4 was installed on 25 November. Findings: the menu picture was not shown (in the plugin that ChatGPT had created itself), step 2 was skipped, the context was not taken word for word, hermeneutics was applied without the full text of the framework and marked as less faithful. The fixes are in `plugin/skills/artifact-analysis/SKILL.md` (items 7 to 13) and in `analysis/INSTRUCTIONS.txt`. They were not run live again.
-3. Never tried: stream of consciousness, context map and sources in the plugin, hashes and `.xlsx` files made by ChatGPT, the project kit (never uploaded), the field `websiteURL` of the plugin, and a comparison of an exported plugin with the repository (`python tools/chatgpt_plugin.py --check`).
+Not tried: stream of consciousness, context map, sources, the project kit, the four projects.
+
+Watch: check every file and hash that ChatGPT produces.
 
 ## Four projects
 
 | Project | Folder | Project files | Status |
 |---|---|---|---|
-| KAIWA: stream of consciousness (`strumień świadomości`) | `2-agents/chatgpt/stream/` | 1 | draft, untested in ChatGPT |
-| KAIWA: context map (`mapa kontekstu`) | `2-agents/chatgpt/map/` | 3 | draft, untested in ChatGPT |
-| KAIWA: analysis (`analiza`) | `2-agents/chatgpt/analysis/` | 10 | draft, untested in ChatGPT |
-| KAIWA: sources (`źródła`) | `2-agents/chatgpt/sources/` | 2 | draft, untested in ChatGPT |
+| KAIWA: stream of consciousness | `2-agents/chatgpt/stream/` | 1 | draft, untested in ChatGPT |
+| KAIWA: context map | `2-agents/chatgpt/map/` | 3 | draft, untested in ChatGPT |
+| KAIWA: analysis | `2-agents/chatgpt/analysis/` | 10 | draft, untested in ChatGPT |
+| KAIWA: sources | `2-agents/chatgpt/sources/` | 2 | draft, untested in ChatGPT |
 
-Each folder holds `PROJECT.md` (name, description, first message, in Polish), `INSTRUCTIONS.txt` (project instructions) and `files.txt` (project files).
+Each folder holds `PROJECT.md` (name, description, first message), `INSTRUCTIONS.txt` (project instructions) and `files.txt` (project files).
 
 ## Set up one project
 
@@ -54,7 +54,7 @@ Length of the instructions: the OpenAI help "Projects in ChatGPT" (checked 22 No
 
 ## Start menu (analysis)
 
-In the project "KAIWA: analiza" attach a file and write "start" (also in Polish or German, list in `analysis/SUIT-START-MENU.md`). ChatGPT should first show the picture `kaiwa-start-menu.png` and a text menu: triage, framework analysis, research problem, other modules. It should not analyse the file before you choose. Untested in ChatGPT.
+In the project "KAIWA: analysis" attach a file and write "start" (also in Polish or German, list in `analysis/SUIT-START-MENU.md`). ChatGPT should first show the picture `kaiwa-start-menu.png` and a text menu: triage, framework analysis, research problem, other modules. It should not analyse the file before you choose. Untested in ChatGPT.
 
 ## First test
 
@@ -94,4 +94,4 @@ Before using recorded texts in coursework, check the rules of your university an
 
 Contact: Denis Pokropski, 285421@student.uwr.edu.pl.
 
-KAIWA SUITE · 26.01 · wersja 0.2.3 · wersja robocza / draft
+KAIWA SUITE · 26.01 · version 0.2.3 · draft

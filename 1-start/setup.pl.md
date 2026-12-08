@@ -2,18 +2,18 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../design/logo/kaiwa-logo-hell.svg"><img src="../design/logo/kaiwa-logo.svg" alt="KAIWA" width="240"></picture>
 
-**Languages / języki:** [English](setup.en.md) · [Polski](setup.pl.md)
+**Języki:** [English](setup.en.md) · [Polski](setup.pl.md) · [Deutsch](setup.de.md)
 
 Produkt 26.01, wersja 0.2.3 (robocza), 07.12.2026. Nie wydana. Wydawca: Denis Pokropski, lic. filozofii (Uniwersytet Wrocławski, 2019), student studiów II stopnia, Kolegium Międzydziedzinowych Studiów Indywidualnych (KMSI), Uniwersytet Wrocławski, kierunek wiodący komunikacja wizerunkowa, druga dyscyplina kulturoznawstwo, kontakt: 285421@student.uwr.edu.pl. Pakiet jest propozycją, żeby przetestować metodę: myśli mówione na głos zapisuje się dosłownie, a każdy wpis dostaje skrót SHA-256, który później pokazuje, czy tekst w pliku zgadza się ze skrótem.
 
 ## Pobranie pakietu
 
-Otwórz stronę pakietu https://mentalping-ops.github.io/KAIWA-SUITE/, wybierz dostawcę „Microsoft 365 Copilot” i naciśnij przycisk pobierania. Rozpakuj plik ZIP do wybranego folderu. Wszystkie ścieżki w tej instrukcji zaczynają się w tym folderze.
+Otwórz stronę pakietu https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html, wybierz dostawcę „Microsoft 365 Copilot” i naciśnij przycisk pobierania. Rozpakuj plik ZIP do wybranego folderu. Wszystkie ścieżki w tej instrukcji zaczynają się w tym folderze.
 
 ## Czego potrzebujesz
 
 1. Konto uczelniane z dostępem do Microsoft 365 Copilot Chat. Licencja Copilot nie jest potrzebna.
-2. Około dziesięciu minut na konfigurację. Zaczynaj rozmowę w polu z nazwą agenta (w teście: „Nachricht an KAIWA SUITE senden”). Jeśli pole nosi tylko nazwę „Copilot”, rozmowa toczy się poza agentem i jego zasady nie działają.
+2. Około dziesięciu minut na konfigurację. Zaczynaj rozmowę w polu z nazwą agenta (na przykład „Nachricht an KAIWA SUITE senden” w niemieckim interfejsie). Jeśli pole nosi tylko nazwę „Copilot”, rozmowa toczy się poza agentem i jego zasady nie działają.
 3. Python 3.8 lub nowszy tylko wtedy, gdy chcesz sprawdzać pliki na własnym komputerze. To jest opcjonalne.
 
 ## Konfiguracja agenta
@@ -24,7 +24,7 @@ Nazwy przycisków mogą się różnić w zależności od języka interfejsu. Pon
 2. Wybierz konfigurację ręczną („Configure“, „Skip to configure“).
 3. Wklej nazwę, opis i podpowiedzi startowe z pliku `2-agents/copilot/stream/AGENT.md`.
 4. Jako ikonę („Icon“, „Upload“) wgraj plik `design/logo/kaiwa-icon-192.png`. Microsoft przyjmuje plik PNG do 192 × 192 pikseli i do 1 MB.
-5. Wklej do pola instrukcji całą zawartość pliku `2-agents/copilot/stream/INSTRUCTIONS.txt`. Instrukcja jest po angielsku i tak zostaje, bo to tekst dla modelu (prompt), nie dla czytelnika. Pierwszą wersję przetestowano na koncie UWr 17.10.2026 (bez protokołu), obecna wersja jest od tego czasu zmieniona i nieprzetestowana. Instrukcja każe agentowi odpowiadać w języku użytkownika, ale jej stałe krótkie odpowiedzi są po angielsku.
+5. Wklej do pola instrukcji całą zawartość pliku `2-agents/copilot/stream/INSTRUCTIONS.txt`. Instrukcja jest po angielsku i tak zostaje, bo to tekst dla modelu (prompt), nie dla czytelnika. Pierwszy test agenta strumienia odbył się na koncie uczelnianym w październiku 2026 (bez protokołu), obecna wersja jest nieprzetestowana. Instrukcja każe agentowi odpowiadać w języku użytkownika, ale jej stałe krótkie odpowiedzi są po angielsku.
 6. W sekcji wiedzy nic nie dodawaj.
 7. Zapisz agenta („Create“).
 
@@ -44,7 +44,7 @@ Nazwy przycisków mogą się różnić w zależności od języka interfejsu. Pon
 
 ## Gdzie są pliki
 
-Każda sesja daje jeden plik `dictation-RRRR-MM-DD-GGMM.xlsx` z trzema arkuszami: „entries“ (wpisy z tekstem), „register“ (skróty, liczba znaków i słów, bez tekstu) i „tool“ (opis niżej). Plik z Copilot ma we właściwościach (autor, ostatnio zmodyfikował) imię i nazwisko właściciela konta (test 22.11.2026). Sprawdź to, zanim go komuś przekażesz. Pliki Excel z interpretera kodu trafiają zwykle same do OneDrive, do folderu Copilot (niesprawdzone w dokumentacji Microsoft). Tak było w teście na koncie UWr 17.10.2026 (bez protokołu w pakiecie), ale Microsoft tego nie gwarantuje. Arkusz „tool“ zapisuje narzędzie, model (tak, jak podaje czat), liczbę uruchomień kodu i nakład, a czego nie wiadomo, oznacza „unknown“. Arkusz nie ma skrótu, więc przeczytaj go raz (`3-templates/tool-disclosure.pl.md`). Agent zawsze proponuje też pobranie pliku. Copilot nie nadpisuje plików (niesprawdzone), dlatego folder działa jak rejestr, do którego się tylko dopisuje. Możesz przenosić pliki do własnego folderu, na przykład „KAIWA“.
+Każda sesja daje jeden plik `dictation-RRRR-MM-DD-GGMM.xlsx` z trzema arkuszami: „entries“ (wpisy z tekstem), „register“ (skróty, liczba znaków i słów, bez tekstu) i „tool“ (opis niżej). Plik z Copilot ma we właściwościach (autor, ostatnio zmodyfikował) imię i nazwisko właściciela konta. Sprawdź to, zanim go komuś przekażesz. Pliki Excel z interpretera kodu trafiają zwykle same do OneDrive, do folderu Copilot (niesprawdzone w dokumentacji Microsoft). Tak było w teście na koncie uczelnianym (październik 2026), ale Microsoft tego nie gwarantuje. Arkusz „tool“ zapisuje narzędzie, model (tak, jak podaje czat), liczbę uruchomień kodu i nakład, a czego nie wiadomo, oznacza „unknown“. Arkusz nie ma skrótu, więc przeczytaj go raz (`3-templates/tool-disclosure.pl.md`). Agent zawsze proponuje też pobranie pliku. Copilot nie nadpisuje plików (niesprawdzone), dlatego folder działa jak rejestr, do którego się tylko dopisuje. Możesz przenosić pliki do własnego folderu, na przykład „KAIWA“.
 
 ## Sprawdzanie
 
@@ -53,14 +53,14 @@ Każda sesja daje jeden plik `dictation-RRRR-MM-DD-GGMM.xlsx` z trzema arkuszami
 
 ## Drugi agent: mapa kontekstu
 
-Opcjonalnie. Opis metody: `1-start/context.pl.md`. Wersję z jednym agentem i skillem sprawdzono 24.11.2026, zob. punkt 6 niżej.
+Opcjonalnie. Opis metody: `1-start/context.pl.md`. Tej części w tej postaci nie sprawdzono w Copilot.
 
 1. Utwórz drugiego agenta tak samo jak pierwszego.
 2. Nazwę, opis i podpowiedzi startowe weź z pliku `2-agents/copilot/map/AGENT.md`, instrukcje z pliku `2-agents/copilot/map/INSTRUCTIONS.txt`.
 3. W sekcji wiedzy nic nie dodawaj. Pliki dołączasz do rozmowy.
 4. Napisz „start“. Agent powinien odpowiedzieć „Mapa gotowa. Skróty działają.“
 5. Dołącz plik dyktatu z pierwszego agenta i napisz „dodaj dołączone dyktaty do mapy“. Zatwierdź propozycje numerami, potem napisz „zapisz“.
-6. Sprawdzenie w Copilot: dołącz plik mapy i plik `2-agents/copilot/map/sprawdz-mape.md`, napisz „sprawdź mapę”. Test 24.11.2026 (wersja z jednym agentem i skillem, nie te instrukcje): agent może napisać własny kod albo go nie uruchomić i wtedy nie wykryje zmiany w mapie. Zaufaj tylko odpowiedzi „MAPA OK” albo liście błędów z uruchomionego kodu (otwórz panel rozumowania w odpowiedzi i sprawdź, że kod z pliku się wykonał). Pewne jest tylko sprawdzenie na własnym komputerze: `python tools/context.py sprawdz <plik mapy>` (wymaga pakietu openpyxl).
+6. Sprawdzenie w Copilot: dołącz plik mapy i plik `2-agents/copilot/map/sprawdz-mape.md`, napisz „sprawdź mapę”. Agent może napisać własny kod albo go nie uruchomić i wtedy nie wykryje zmiany w mapie. Zaufaj tylko odpowiedzi „MAPA OK” albo liście błędów z uruchomionego kodu (otwórz panel rozumowania w odpowiedzi i sprawdź, że kod z pliku się wykonał). Pewne jest tylko sprawdzenie na własnym komputerze: `python tools/context.py sprawdz <plik mapy>` (wymaga pakietu openpyxl).
 
 ## Trzeci agent: analiza
 
@@ -80,6 +80,8 @@ Opcjonalnie. Ta część nie była jeszcze testowana w Copilot.
 3. Instrukcje zawierają skrót protokołu źródeł. Pełny plik `method/protocols/source-protocol.md` możesz dołączyć do rozmowy.
 4. Na własnym komputerze możesz szukać bez Copilot: `python tools/search.py "hasło" --csv wynik.csv`. Plik ma kolumny arkusza „zrodla“ z `4-without-ai/registers.xlsx`.
 
+Długość instrukcji agentów (znaki, granica 8000): strumień 6223, mapa 7579, analiza 6601, źródła 4282. Wklejaj z pliku bez zmian, edytor z końcami wierszy CRLF może dodać znaki.
+
 ## Bez Copilot
 
 Te same agenty jako moduły Gemini: `2-agents/gemini/setup.pl.md`, jako projekty ChatGPT: `2-agents/chatgpt/setup.pl.md`. Gdy agenci nie działają: prompty i protokoły działają w każdym asystencie AI, a rejestry w Excel także bez AI. Opis: `4-without-ai/README.pl.md`.
@@ -95,8 +97,6 @@ Odczytane 22.11.2026 w dokumentacji Microsoft Learn przez asystenta AI (autor ni
 1. Pola agenta i ikona (nazwa 30 znaków, opis 1000, instrukcje 8000, PNG do 192 × 192 pikseli i 1 MB): https://learn.microsoft.com/plugins/agent-builder-build-agents
 2. Bez licencji Copilot działają agenci z instrukcjami i stronami publicznymi, inni tylko w płatnym rozliczeniu: https://learn.microsoft.com/copilot/plan/copilot-overview
 3. W przeszukanych stronach (22.11.2026) nie znaleziono liczbowych limitów użycia: https://learn.microsoft.com/partner-center/announcements/2026-november
-
-Długość instrukcji agentów (znaki, granica 8000): strumień 6223, mapa 7579, analiza 6601, źródła 4282. Wklejaj z pliku bez zmian, edytor z końcami wierszy CRLF może dodać znaki.
 
 ## Uwagi do testu
 

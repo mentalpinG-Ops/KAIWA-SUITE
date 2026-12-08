@@ -2,7 +2,7 @@
 
 <img src="../../design/logo/kaiwa-logo.svg" alt="KAIWA" width="96">
 
-**Languages / języki:** [English](setup.en.md) · [Polski](setup.pl.md)
+**Języki:** [English](setup.en.md) · [Polski](setup.pl.md) · [Deutsch](setup.de.md)
 
 Produkt 26.01, wersja 0.2.3 (robocza), 07.12.2026. Nie wydana. Wydawca: Denis Pokropski, lic. filozofii (Uniwersytet Wrocławski, 2019), student studiów II stopnia, Kolegium Międzydziedzinowych Studiów Indywidualnych (KMSI), Uniwersytet Wrocławski.
 
@@ -10,7 +10,7 @@ Status: wersja robocza, nieprzetestowana w Claude. Instrukcja opisuje dwie drogi
 
 ## Pobranie pakietu
 
-Otwórz stronę pakietu https://mentalping-ops.github.io/KAIWA-SUITE/, wybierz dostawcę „Claude” i naciśnij przycisk pobierania. Rozpakuj plik ZIP do wybranego folderu. Wszystkie ścieżki w tej instrukcji zaczynają się w tym folderze.
+Otwórz stronę pakietu https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html, wybierz dostawcę „Claude” i naciśnij przycisk pobierania. Rozpakuj plik ZIP do wybranego folderu. Wszystkie ścieżki w tej instrukcji zaczynają się w tym folderze.
 
 Która droga do ciebie pasuje: droga A wymaga tylko przeglądarki i pasuje większości osób. Droga B jest dla osób, które już używają Claude Code, programu uruchamiającego Claude w terminalu na własnym komputerze.
 
@@ -89,4 +89,4 @@ Zanim użyjesz zapisanych tekstów w pracy na zajęcia, sprawdź zasady uczelni 
 
 Kontakt: Denis Pokropski, 285421@student.uwr.edu.pl.
 
-KAIWA SUITE · 26.01 · wersja 0.2.3 · wersja robocza / draft
+KAIWA SUITE · 26.01 · wersja 0.2.3 · wersja robocza

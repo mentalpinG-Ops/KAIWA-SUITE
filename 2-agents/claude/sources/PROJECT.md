@@ -1,32 +1,32 @@
-# Projekt „KAIWA: źródła”, pola do wklejenia (Claude)
+# Project “KAIWA: sources”, fields to paste (Claude)
 
-Projekt w Claude (Projects, claude.ai, aplikacja desktop niesprawdzona). Wersja robocza, nieprzetestowana w Claude. Konfiguracja: `2-agents/claude/setup.pl.md`.
+Project in Claude (Projects, claude.ai, desktop app unverified). Draft, untested in Claude. Setup: `2-agents/claude/setup.en.md`.
 
-## Nazwa projektu
+## Project name
 
-KAIWA: źródła
+KAIWA: sources
 
-## Opis (dla ciebie, Claude go nie wymaga)
+## Description (for you, Claude does not require it)
 
-Szuka literatury naukowej w otwartym dostępie według protokołu źródeł: każde trafienie z poziomem weryfikacji, brak trafień zapisany jako brak w danym wyszukiwaniu, agent ma niczego nie wymyślać. Tabela pasuje do arkusza „zrodla” w Excel. Finds open access literature with a verification level for every hit.
+Searches for open access scholarly literature by the source protocol: every hit with a verification level, no hits recorded as none in that search, the agent is to invent nothing. The table fits the sheet “zrodla” in Excel.
 
-## Instrukcje projektu (Set project instructions)
+## Project instructions (Set project instructions)
 
-Cała zawartość pliku `2-agents/claude/sources/INSTRUCTIONS.txt`.
+The whole content of the file `2-agents/claude/sources/INSTRUCTIONS.txt`.
 
-## Pliki projektu (2, wiedza projektu / project knowledge)
+## Project files (2, project knowledge)
 
 1. `method/protocols/source-protocol.md`
 2. `3-templates/tool-disclosure.pl.md`
 
-Ta sama lista w `files.txt`.
+The same list is in `files.txt`.
 
-## Pierwsza wiadomość w nowej rozmowie
+## First message in a new chat
 
 ```text
-start. Temat poszukiwań: <temat w jednym zdaniu>.
+start. Topic of the search: <topic in one sentence>.
 ```
 
-## Co dołączasz w rozmowie
+## What you attach in the chat
 
-Nic na stałe. Tabelę trafień możesz przenieść do arkusza „zrodla” w `4-without-ai/registers.xlsx`.
+Nothing permanent. You can move the table of hits into the sheet “zrodla” in `4-without-ai/registers.xlsx`.

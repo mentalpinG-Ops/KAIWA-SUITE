@@ -1,4 +1,6 @@
-"""Builds 4-without-ai/registers.xlsx: the protocols of the package as Excel registers, usable without AI.
+"""Builds the Excel registers and the Word template in 4-without-ai/ in three languages: the protocols of the package,
+usable without AI. English has no suffix (registers.xlsx), Polish and German carry .pl and .de (registers.pl.xlsx).
+The names of the sheets are the same in every language, because the instructions of the assistants name them.
 
 Part of the KAIWA package by Denis Pokropski (student, University of Wroclaw, contact 285421@student.uwr.edu.pl). Draft, not yet released.
 
@@ -11,15 +13,15 @@ Each sheet operationalises one protocol from method/protocols/ (CC BY-SA 4.0, au
   narzedzie       no protocol of the package. Tool, model and computational effort of each AI-assisted session, by
                   analogy with the Leiden Declaration (Zenodo 20302944, 2 June 2026), the recommendation "Disclose tool use".
                   The Declaration addresses mathematics, for this package it is an analogy only.
-Run:  python tools/office.py   (needs openpyxl)
+Run:  python tools/office.py   (needs openpyxl, for the Word template also python-docx)
 """
 import datetime
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "4-without-ai" / "registers.xlsx"
-OUT_WORD = ROOT / "4-without-ai" / "kaiwa-template.docx"
+OUT_DIR = ROOT / "4-without-ai"
+SPRACHEN = ("en", "pl", "de")
 # Farben und Schrift aus design/design-system/tokens.css (KAIWA SUITE). Space Grotesk liegt in design/fonts,
 # warp steht im Font-Stack, eine Datei dafür gibt es nicht. Ohne installierte Schrift ersetzt Office sie.
 TINTE, PAPIER, SIGNAL, GEDAEMPFT, LINIE, HINWEIS, ENTWURF = "14171F", "F1EFE9", "FFED00", "4A4F5A", "7C796F", "E6E2D4", "8A3B12"
@@ -32,7 +34,7 @@ LISTS = {
     "atrybut": ["istnienie", "brzmienie", "data", "status", "liczba"],
     "tak_nie": ["tak", "nie"],
     "znacznik": ["[H]", "[AI]", "[AI+]", "[H+AI]"],
-    "nauka": ["nauczone (learned)", "rusztowanie (scaffolded)", "jeszcze nie oceniono"],
+    "nauka": ["nauczone", "rusztowanie", "jeszcze nie oceniono"],
     "model_zrodlo": ["wg czatu", "wpisane przez osobę", "nieznane"],
 }
 
@@ -54,12 +56,12 @@ SHEETS = [
                          "Sześć kroków jako osobny etap, nie jako ogólna korekta.",
      [("Krok", None, 30), ("Co sprawdzasz", None, 44), ("Wobec czego", None, 34), ("Zrobione", "tak_nie", 10),
       ("Data", None, 12), ("Uwagi", None, 30)],
-     [["Kontrola źródeł (source re-check)", "każdy cytat i każde przywołane twierdzenie", "oryginał źródła, nie wcześniejszy szkic"],
-      ["Kontrola artefaktu (artefact re-check)", "każde twierdzenie „to pokazuje X“", "sam artefakt, nie jego widok w narzędziu"],
-      ["Lektura w innym formacie (composition self-read)", "tekst w wersji do publikacji", "świeżo wygenerowana wersja w innym formacie niż edytor"],
-      ["Audyt czasowników (verb audit)", "czasowniki, które przypisują działanie albo winę", "to, co aktor rzeczywiście zrobił"],
-      ["Audyt adresata (addressee audit)", "do kogo mówi tekst, kto jest „my“, kto „oni“", "zamierzona publiczność"],
-      ["Ochrona przed ramą dyskredytującą (discrediting-frame inoculation)", "miejsca, które łatwo odczytać jako atak", "możliwe odczytania krytyków"]]),
+     [["Kontrola źródeł", "każdy cytat i każde przywołane twierdzenie", "oryginał źródła, nie wcześniejszy szkic"],
+      ["Kontrola artefaktu", "każde twierdzenie „to pokazuje X“", "sam artefakt, nie jego widok w narzędziu"],
+      ["Lektura w innym formacie", "tekst w wersji do publikacji", "świeżo wygenerowana wersja w innym formacie niż edytor"],
+      ["Audyt czasowników", "czasowniki, które przypisują działanie albo winę", "to, co aktor rzeczywiście zrobił"],
+      ["Audyt adresata", "do kogo mówi tekst, kto jest „my“, kto „oni“", "zamierzona publiczność"],
+      ["Ochrona przed ramą dyskredytującą", "miejsca, które łatwo odczytać jako atak", "możliwe odczytania krytyków"]]),
     ("falsyfikacja", "Testy falsyfikacji (falsification-protocol.md, sekcja 3). W razie wątpliwości "
                      "rozstrzyga oryginał w protokole.",
      [("Test", None, 10), ("Pytanie", None, 70), ("Odpowiedź", None, 50), ("Data", None, 12)],
@@ -81,16 +83,162 @@ SHEETS = [
       ("Nakład obliczeniowy (tokeny, jeśli widoczne)", None, 24), ("Do czego użyte", None, 30), ("Uwagi", None, 30)], []),
 ]
 
+# SHEETS und LISTS oben sind die polnische Fassung (tools/search.py hat dieselben Spalten wie "zrodla").
+# Englisch und Deutsch: gleiche Blattnamen, gleiche Spaltenfolge, gleiche Listen je Spalte.
+LISTS_BY_LANG = {
+    "pl": LISTS,
+    "en": {
+        "rodzaj": ["primary", "secondary", "tertiary"],
+        "poziom": LISTS["poziom"],
+        "atrybut": ["existence", "wording", "date", "status", "count"],
+        "tak_nie": ["yes", "no"],
+        "znacznik": LISTS["znacznik"],
+        "nauka": ["learned", "scaffolded", "not yet assessed"],
+        "model_zrodlo": ["stated by chat", "entered by user", "unknown"],
+    },
+    "de": {
+        "rodzaj": ["primär", "sekundär", "tertiär"],
+        "poziom": LISTS["poziom"],
+        "atrybut": ["Existenz", "Wortlaut", "Datum", "Status", "Zahl"],
+        "tak_nie": ["ja", "nein"],
+        "znacznik": LISTS["znacznik"],
+        "nauka": ["gelernt", "Gerüst", "noch nicht beurteilt"],
+        "model_zrodlo": ["laut Chat", "von der Person eingetragen", "unbekannt"],
+    },
+}
 
-def build(path=OUT):
+# je Blatt: (Hinweiszeile, Spaltenköpfe, vorausgefüllte Zeilen)
+TEXTE = {
+    "en": {
+        "zrodla": ("Sources (source-protocol.md, sections 2, 3, 5). Before a synthesis, raise every agent-reported or "
+                   "aggregator-only entry to deep-read or remove it from the load-bearing arguments.",
+                   ["Source (author, title, year)", "Link or DOI", "Kind of source", "Verification level",
+                    "Verified attribute", "Date of check", "Verbatim quote", "Load-bearing in the argument", "Notes"], []),
+        "pochodzenie": ("Provenance (provenance-protocol.md, sections 2.1 and 3). Set the mark at first introduction and at "
+                        "every rewriting. In case of doubt be careful: rather [AI] than [AI+], rather [AI+] than [H].",
+                        ["Date", "Concept, claim or methodological step", "Mark", "Where introduced",
+                         "Learned or scaffolded", "Notes"], []),
+        "decyzje": ("Coding decisions (interpretive-frame-protocol.md, sections 2.3 and 3). For every decision: the term, "
+                    "the alternatives, the reason, the name of the operation and what the operation does not give.",
+                    ["Date", "Element", "Term used", "Alternatives considered", "Reason", "Operation",
+                     "What the operation does not give"], []),
+        "przed_publikacja": ("Before publication (writing-protocol.md, section 3, actant-self-check.md, section 2). "
+                             "Six steps as a stage of their own, not as general proof-reading.",
+                             ["Step", "What you check", "Against what", "Done", "Date", "Notes"],
+                             [["Source re-check", "every quotation and every cited claim", "the original source, not an earlier draft"],
+                              ["Artefact re-check", "every claim “this shows X”", "the artefact itself, not its view in a tool"],
+                              ["Composition self-read", "the text in the version for publication", "a freshly rendered version in a format other than the editor"],
+                              ["Verb audit", "verbs that assign an action or blame", "what the actor really did"],
+                              ["Addressee audit", "whom the text speaks to, who is “we”, who is “they”", "the intended audience"],
+                              ["Discrediting-frame inoculation", "places that are easy to read as an attack", "possible readings by critics"]]),
+        "falsyfikacja": ("Falsification tests (falsification-protocol.md, section 3). In case of doubt the original in the "
+                         "protocol decides.",
+                         ["Test", "Question", "Answer", "Date"],
+                         [["OT-1", "What would falsify this load-bearing claim?"],
+                          ["OT-2", "Is the claim universal in form? If so, does it read “tested in N cases, falsifiable by Z”?"],
+                          ["OT-3", "Does the added rule or patch increase what the method forbids?"],
+                          ["OT-4", "Was an ad hoc save performed? If so, was the whole system tested again, not only the patch?"],
+                          ["OT-5", "Does the change of method rest on one failure or on a reproducible pattern?"],
+                          ["OT-6", "For every load-bearing claim, is there an answer to “how is this tested?”, not only to “what is this grounded on?”"],
+                          ["OT-7", "Do the labels “stable”, “canonical”, “final” state their conditions of falsification?"],
+                          ["OT-8", "Was the validation gate (reference key, flip set) fixed before the data were seen?"],
+                          ["OT-9", "Is the difficulty of the test material declared and varied (at least 2 levels), or is the conclusion narrowed?"],
+                          ["OT-10", "Does the gate hold the same content with only the tested property switched (minimal pair)?"]]),
+        "narzedzie": ("Tool (no protocol, an analogy to the Leiden Declaration, recommendation “Disclose tool use”). One row per "
+                      "session with AI. Enter the model as the chat states it and mark how you know it. What you do not know stays "
+                      "“unknown”. Copilot and free chats usually do not show tokens, and a model can state its version wrongly.",
+                      ["Date", "Tool (platform and agent)", "Model", "Source of the model name", "Code runs",
+                       "Session time (min)", "Computational effort (tokens, if visible)", "Used for", "Notes"], []),
+    },
+    "de": {
+        "zrodla": ("Quellen (source-protocol.md, Abschnitte 2, 3, 5). Vor einer Synthese hebe jeden Eintrag agent-reported "
+                   "oder aggregator-only auf deep-read oder nimm ihn aus den tragenden Argumenten.",
+                   ["Quelle (Autor, Titel, Jahr)", "Link oder DOI", "Art der Quelle", "Prüfstufe", "Geprüftes Merkmal",
+                    "Datum der Prüfung", "Wörtliches Zitat", "Tragend im Argument", "Anmerkungen"], []),
+        "pochodzenie": ("Herkunft (provenance-protocol.md, Abschnitte 2.1 und 3). Das Zeichen steht bei der ersten Einführung und "
+                        "bei jedem Umschreiben. Im Zweifel vorsichtiger: eher [AI] als [AI+], eher [AI+] als [H].",
+                        ["Datum", "Begriff, Behauptung oder Methodenschritt", "Zeichen", "Wo eingeführt",
+                         "Gelernt oder Gerüst", "Anmerkungen"], []),
+        "decyzje": ("Kodierentscheidungen (interpretive-frame-protocol.md, Abschnitte 2.3 und 3). Zu jeder Entscheidung: Begriff, "
+                    "Alternativen, Begründung, Name der Operation und was die Operation nicht leistet.",
+                    ["Datum", "Element", "Verwendeter Begriff", "Erwogene Alternativen", "Begründung", "Operation",
+                     "Was die Operation nicht leistet"], []),
+        "przed_publikacja": ("Vor der Veröffentlichung (writing-protocol.md, Abschnitt 3, actant-self-check.md, Abschnitt 2). "
+                             "Sechs Schritte als eigene Arbeitsstufe, nicht als allgemeines Korrekturlesen.",
+                             ["Schritt", "Was du prüfst", "Wogegen", "Erledigt", "Datum", "Anmerkungen"],
+                             [["Prüfung der Quellen", "jedes Zitat und jede angeführte Behauptung", "die Originalquelle, nicht ein früherer Entwurf"],
+                              ["Prüfung des Artefakts", "jede Behauptung „das zeigt X“", "das Artefakt selbst, nicht seine Ansicht in einem Werkzeug"],
+                              ["Lektüre in anderem Format", "der Text in der Fassung für die Veröffentlichung", "eine frisch erzeugte Fassung in einem anderen Format als im Editor"],
+                              ["Prüfung der Verben", "Verben, die eine Handlung oder Schuld zuschreiben", "was der Akteur wirklich getan hat"],
+                              ["Prüfung der Adressaten", "zu wem der Text spricht, wer „wir“ ist, wer „sie“", "das gemeinte Publikum"],
+                              ["Schutz gegen abwertende Rahmung", "Stellen, die sich leicht als Angriff lesen lassen", "mögliche Lesarten von Kritikern"]]),
+        "falsyfikacja": ("Falsifikationstests (falsification-protocol.md, Abschnitt 3). Im Zweifel entscheidet das Original im "
+                         "Protokoll.",
+                         ["Test", "Frage", "Antwort", "Datum"],
+                         [["OT-1", "Was würde diese tragende Behauptung falsifizieren?"],
+                          ["OT-2", "Hat die Behauptung eine allgemeine Form? Wenn ja, lautet sie „in N Fällen geprüft, falsifizierbar durch Z“?"],
+                          ["OT-3", "Vergrößert die ergänzte Regel oder Korrektur das, was die Methode verbietet?"],
+                          ["OT-4", "Wurde eine Ad-hoc-Rettung vorgenommen? Wenn ja, wurde das ganze System neu geprüft, nicht nur die Korrektur?"],
+                          ["OT-5", "Stützt sich die Änderung der Methode auf einen einzelnen Fehler oder auf ein wiederholbares Muster?"],
+                          ["OT-6", "Gibt es zu jeder tragenden Behauptung eine Antwort auf „wie wird das geprüft?“, nicht nur auf „worauf stützt es sich?“"],
+                          ["OT-7", "Nennen die Etiketten „stabil“, „kanonisch“, „endgültig“ ihre Bedingungen der Falsifikation?"],
+                          ["OT-8", "Stand die Schwelle zur Validierung (Referenzschlüssel, Gegenmenge) fest, bevor die Daten gesehen wurden?"],
+                          ["OT-9", "Ist die Schwierigkeit des Testmaterials erklärt und variiert (mindestens 2 Stufen), oder ist der Schluss eingeschränkt?"],
+                          ["OT-10", "Enthält die Schwelle dieselben Inhalte, bei denen nur die geprüfte Eigenschaft umgeschaltet ist (Minimalpaar)?"]]),
+        "narzedzie": ("Werkzeug (ohne Protokoll, Analogie zur Leiden Declaration, Empfehlung „Disclose tool use“). Eine Zeile je "
+                      "Sitzung mit KI. Trage das Modell so ein, wie der Chat es angibt, und vermerke, woher du es weißt. Was du nicht "
+                      "weißt, bleibt „unbekannt“. Copilot und kostenlose Chats zeigen Tokens meist nicht, und ein Modell kann seine "
+                      "Version falsch angeben.",
+                      ["Datum", "Werkzeug (Plattform und Agent)", "Modell", "Herkunft des Modellnamens", "Codeläufe",
+                       "Sitzungsdauer (min)", "Rechenaufwand (Tokens, falls sichtbar)", "Wofür genutzt", "Anmerkungen"], []),
+    },
+}
+
+WORD = {
+    "pl": {"titel": "KAIWA SUITE %s, wersja %s", "version": "wersja", "entwurf": " WERSJA ROBOCZA ", "seite": "strona",
+           "hinweis": "Wskazówka", "pruefen": "Do sprawdzenia", "dokument": "Tytuł dokumentu", "h1": "Nagłówek 1",
+           "text": "Tekst. Zażółć gęślą jaźń.", "hinweistext": "Uwaga: wskazówka.", "pruefentext": "Do sprawdzenia.",
+           "spalten": ("Fragment", "Pochodzenie", "Sprawdzenie")},
+    "en": {"titel": "KAIWA SUITE %s, version %s", "version": "version", "entwurf": " DRAFT ", "seite": "page",
+           "hinweis": "Note", "pruefen": "To be checked", "dokument": "Document title", "h1": "Heading 1",
+           "text": "Text. The quick brown fox jumps over the lazy dog.", "hinweistext": "Note: a hint.", "pruefentext": "To be checked.",
+           "spalten": ("Passage", "Provenance", "Check")},
+    "de": {"titel": "KAIWA SUITE %s, Version %s", "version": "Version", "entwurf": " ENTWURF ", "seite": "Seite",
+           "hinweis": "Hinweis", "pruefen": "Zu prüfen", "dokument": "Titel des Dokuments", "h1": "Überschrift 1",
+           "text": "Text. Zwölf Boxkämpfer jagen Viktor quer über den großen Sylter Deich.", "hinweistext": "Hinweis: eine Anmerkung.",
+           "pruefentext": "Zu prüfen.", "spalten": ("Textstelle", "Herkunft", "Prüfung")},
+}
+
+
+def out_path(name, lang):
+    """registers.xlsx ist englisch, die anderen Sprachen tragen den Zusatz vor der Endung."""
+    stamm, endung = name.rsplit(".", 1)
+    return OUT_DIR / (name if lang == "en" else "%s.%s.%s" % (stamm, lang, endung))
+
+
+def sheets(lang):
+    """SHEETS in einer Sprache: (Blattname, Hinweis, [(Kopf, Liste, Breite)], Zeilen)."""
+    if lang == "pl":
+        return SHEETS
+    out = []
+    for name, _, cols, _ in SHEETS:
+        note, heads, rows = TEXTE[lang][name]
+        if len(heads) != len(cols):
+            raise ValueError("%s %s: Zahl der Spalten weicht ab" % (lang, name))
+        out.append((name, note, [(h, lst, width) for h, (_, lst, width) in zip(heads, cols)], rows))
+    return out
+
+
+def build(path=None, lang="pl"):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.worksheet.datavalidation import DataValidation
+    path = path or out_path("registers.xlsx", lang)
     wb = Workbook()
     wb.properties.creator = "KAIWA (Denis Pokropski)"
     wb.properties.created = FIXED
     wb.properties.modified = FIXED
-    for name, note, cols, rows in SHEETS:
+    for name, note, cols, rows in sheets(lang):
         ws = wb.create_sheet(name)
         ws.append([note])
         ws["A1"].font = Font(name=SCHRIFT, italic=True, color=GEDAEMPFT, size=10)
@@ -106,7 +254,7 @@ def build(path=OUT):
             letter = ws.cell(row=2, column=i + 1).column_letter
             ws.column_dimensions[letter].width = width
             if lst:
-                dv = DataValidation(type="list", formula1='"%s"' % ",".join(LISTS[lst]), allow_blank=True)
+                dv = DataValidation(type="list", formula1='"%s"' % ",".join(LISTS_BY_LANG[lang][lst]), allow_blank=True)
                 ws.add_data_validation(dv)
                 dv.add("%s3:%s500" % (letter, letter))
         for row in ws.iter_rows(min_row=3):
@@ -122,7 +270,7 @@ def build(path=OUT):
     return path
 
 
-def build_word(path=OUT_WORD):
+def build_word(path=None, lang="pl"):
     """Word-Vorlage mit Formatvorlagen der KAIWA SUITE: Kopfzeile mit Produkt und Entwurfsmarke,
     Fußzeile mit Commit-Platzhalter und Seitenzahl, Absatz- und Tabellenformate in Farben und Schrift des Systems."""
     import json
@@ -132,12 +280,14 @@ def build_word(path=OUT_WORD):
     from docx.oxml.ns import qn
     from docx.shared import Mm, Pt, RGBColor
 
+    path = path or out_path("kaiwa-template.docx", lang)
+    w = WORD[lang]
     produkt = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
     rgb = lambda h: RGBColor.from_string(h)
     doc = Document()
     cp = doc.core_properties
     cp.author = "KAIWA (Denis Pokropski)"
-    cp.title = "KAIWA SUITE %s, wersja %s" % (produkt["nummer"], produkt["version"])
+    cp.title = w["titel"] % (produkt["nummer"], produkt["version"])
     cp.created = cp.modified = FIXED
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Mm(210), Mm(297)
@@ -165,7 +315,7 @@ def build_word(path=OUT_WORD):
     schrift(st["Heading 2"], 12.5, fett=True)
     schrift(st["Heading 3"], 11, fett=False)
     schrift(st["Caption"], 8.5, farbe=GEDAEMPFT)
-    for name, farbe in (("Hinweis", TINTE), ("Do sprawdzenia", ENTWURF)):
+    for name, farbe in ((w["hinweis"], TINTE), (w["pruefen"], ENTWURF)):
         s_ = st.add_style(name, 1)
         s_.base_style = st["Normal"]
         schrift(s_, 10, farbe=farbe)
@@ -188,27 +338,27 @@ def build_word(path=OUT_WORD):
     kopf = sec.header.paragraphs[0]
     r = kopf.add_run("%s %s" % (produkt["name"], produkt.get("suite", "")))
     r.bold, r.font.size, r.font.color.rgb = True, Pt(11), rgb(TINTE)
-    r = kopf.add_run("   %s · wersja %s   " % (produkt["nummer"], produkt["version"]))
+    r = kopf.add_run("   %s · %s %s   " % (produkt["nummer"], w["version"], produkt["version"]))
     r.font.size, r.font.color.rgb = Pt(9), rgb(GEDAEMPFT)
     if produkt["version"].startswith("0."):
-        r = kopf.add_run(" WERSJA ROBOCZA / DRAFT ")
+        r = kopf.add_run(w["entwurf"])
         r.bold, r.font.size, r.font.color.rgb = True, Pt(8), rgb(TINTE)
         r.font.highlight_color = 7  # gelb, nächster Ton zu signal
     fuss = sec.footer.paragraphs[0]
-    r = fuss.add_run("KAIWA · %s · wersja %s · commit ⟨commit⟩ · strona " % (produkt["nummer"], produkt["version"]))
+    r = fuss.add_run("KAIWA · %s · %s %s · commit ⟨commit⟩ · %s " % (produkt["nummer"], w["version"], produkt["version"], w["seite"]))
     r.font.size, r.font.color.rgb = Pt(8), rgb(GEDAEMPFT)
     r = fuss.add_run()
     r.font.size = Pt(8)
     feld(r, "PAGE")
     fuss.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
-    doc.add_paragraph("Tytuł dokumentu / document title", style="Title")
-    doc.add_paragraph("Nagłówek 1 / heading 1", style="Heading 1")
-    doc.add_paragraph("Tekst. Zażółć gęślą jaźń.", style="Normal")
-    doc.add_paragraph("Uwaga / note: hinweis.", style="Hinweis")
-    doc.add_paragraph("Do sprawdzenia / to be checked.", style="Do sprawdzenia")
+    doc.add_paragraph(w["dokument"], style="Title")
+    doc.add_paragraph(w["h1"], style="Heading 1")
+    doc.add_paragraph(w["text"], style="Normal")
+    doc.add_paragraph(w["hinweistext"], style=w["hinweis"])
+    doc.add_paragraph(w["pruefentext"], style=w["pruefen"])
     t = doc.add_table(rows=2, cols=3)
-    for i, txt in enumerate(("Fragment", "Pochodzenie / provenance", "Sprawdzenie / check")):
+    for i, txt in enumerate(w["spalten"]):
         c = t.rows[0].cells[i]
         c.text = txt
         run = c.paragraphs[0].runs[0]
@@ -224,8 +374,10 @@ def build_word(path=OUT_WORD):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    print(build())
+    for sprache in SPRACHEN:
+        print(build(lang=sprache))
     try:
-        print(build_word())
+        for sprache in SPRACHEN:
+            print(build_word(lang=sprache))
     except ImportError:
         print("python-docx fehlt, Word-Vorlage nicht gebaut")

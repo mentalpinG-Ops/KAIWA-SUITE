@@ -1,33 +1,33 @@
-# Projekt „KAIWA: mapa kontekstu”, pola do wklejenia (Claude)
+# Project “KAIWA: context map”, fields to paste (Claude)
 
-Projekt w Claude (Projects, claude.ai, aplikacja desktop niesprawdzona). Wersja robocza, nieprzetestowana w Claude. Konfiguracja: `2-agents/claude/setup.pl.md`.
+Project in Claude (Projects, claude.ai, desktop app unverified). Draft, untested in Claude. Setup: `2-agents/claude/setup.en.md`.
 
-## Nazwa projektu
+## Project name
 
-KAIWA: mapa kontekstu
+KAIWA: context map
 
-## Opis (dla ciebie, Claude go nie wymaga)
+## Description (for you, Claude does not require it)
 
-Prowadzi mapę kontekstu: tematy z twoich dyktatów i notatek, ich pochodzenie, połączenia między nimi i twoje cele. Proponuje, wpisuje tylko to, co zatwierdzisz, i zapisuje plik Excel z rejestrem skrótów SHA-256. Mapa jest kontekstem, nie zbiorem reguł. Keeps a context map of topics, provenance, connections and goals from your dictations.
+Keeps a context map: topics from your dictations and notes, their provenance, the connections between them and your goals. Proposes, enters only what you approve, and saves an Excel file with a register of SHA-256 hashes. The map is context, not a set of rules.
 
-## Instrukcje projektu (Set project instructions)
+## Project instructions (Set project instructions)
 
-Cała zawartość pliku `2-agents/claude/map/INSTRUCTIONS.txt`.
+The whole content of the file `2-agents/claude/map/INSTRUCTIONS.txt`.
 
-## Pliki projektu (3, wiedza projektu / project knowledge)
+## Project files (3, project knowledge)
 
 1. `1-start/context.pl.md`
 2. `3-templates/tool-disclosure.pl.md`
-3. `2-agents/claude/map/sprawdz-mape.md` (kod sprawdzenia mapy / map check code)
+3. `2-agents/claude/map/sprawdz-mape.md` (map check code)
 
-Ta sama lista w `files.txt`.
+The same list is in `files.txt`.
 
-## Pierwsza wiadomość w nowej rozmowie
+## First message in a new chat
 
 ```text
-start. Obowiązujący plik mapy w tej sesji: <nazwa pliku albo „nowa mapa”>. Dołączam też pliki dyktatów: <nazwy>.
+start. The active map file in this session: <file name or “new map”>. I also attach the dictation files: <names>.
 ```
 
-## Co dołączasz w rozmowie
+## What you attach in the chat
 
-Obowiązujący plik mapy (`mapa-….xlsx`) i pliki dyktatów (`dictation-….xlsx`) z bieżącej pracy. Po każdej zmianie pobierasz nowy plik mapy.
+The active map file (`mapa-….xlsx`) and the dictation files (`dictation-….xlsx`) of the current work. After every change you download the new map file.

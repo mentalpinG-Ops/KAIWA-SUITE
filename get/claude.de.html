@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de" data-theme="hell" data-mode="sw" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIWA SUITE · Claude · Schritte</title>
+<link rel="icon" href="../design/logo/kaiwa-icon-32.png">
+<link rel="stylesheet" href="../design/fonts/fonts.css">
+<link rel="stylesheet" href="../design/design-system/tokens.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#steps">Zu den Schritten springen</a>
+<div class="page">
+  <header class="doc-head">
+    <div class="band" aria-hidden="true"></div>
+    <img id="logo" src="../design/design-system/assets/Logos/kaiwa-icon-dunkel.svg" alt="KAIWA">
+    <div>
+      <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
+      <div class="meta">Claude · Paket 26.01 · Version 0.2.3</div>
+    </div>
+    <div class="sticker">beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Sprache</span><select id="lang">
+        <option value="claude.html" lang="en">English</option>
+        <option value="claude.pl.html" lang="pl">Polski</option>
+        <option value="claude.de.html" lang="de" selected>Deutsch</option>
+      </select></label>
+      <label><span class="vh">Logo-Modus</span><select id="mode">
+        <option value="sw">schwarzweiß</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="claude.html" lang="en">English</a> <a href="claude.pl.html" lang="pl">Polski</a></noscript>
+    </div>
+  </header>
+  <p class="crumb"><a href="../index.de.html">Alle Assistenten</a></p>
+
+  <section class="stack">
+    <h1>KAIWA SUITE in Claude</h1>
+    <p>Vom Herunterladen bis zu Projekten in claude.ai oder Skills in Claude Code. Entwurf, in Claude nicht getestet.</p>
+  </section>
+
+  <ol class="steps" id="steps">
+<li><h2>Herunterladen</h2><p>Dies ist das Paket für Claude: Projekte für claude.ai und Skills für Claude Code.</p><div class="dl" data-pkg="claude" data-label="Claude-Paket zum Entpacken" aria-live="polite">Wird geladen…</div></li>
+<li><h2>Entpacken</h2><p>Entpacke die ZIP-Datei in einen Ordner deiner Wahl. Windows: Rechtsklick auf die Datei, dann „Alle extrahieren“. Mac: Doppelklick auf die Datei. Du erhältst einen Ordner mit dem Namen <code>KAIWA-SUITE-claude</code>. Alle Pfade auf dieser Seite beginnen in diesem Ordner.</p></li>
+<li><h2>Weg wählen und einrichten</h2><p>Weg A braucht nur einen Browser und passt für die meisten. Weg B ist für Menschen, die Claude Code schon nutzen, ein Programm, das Claude in einem Terminal auf deinem Rechner ausführt.</p><h3>Weg A: Projekte in claude.ai</h3><p>Du brauchst ein Claude-Konto. Die Einstellung „Code execution and file creation“ muss eingeschaltet sein (Settings, Capabilities), sonst können die Excel-Dateien nicht entstehen.</p><ol><li>Lege in claude.ai ein neues Projekt an und gib ihm den Namen aus <code>2-agents/claude/stream/PROJECT.md</code> (die Desktop-App sollte dasselbe bieten, ungeprüft).</li><li>Wähle „Set project instructions“ (Name der Schaltfläche ungeprüft) und füge den ganzen Inhalt von <code>INSTRUCTIONS.txt</code> aus demselben Ordner ein.</li><li>Füge die in <code>files.txt</code> genannten Dateien zum Projektwissen hinzu.</li><li>Beginne im Projekt einen neuen Chat mit der ersten Nachricht aus <code>PROJECT.md</code>. Wiederhole das für <code>map</code>, <code>analysis</code> und <code>sources</code>.</li></ol><h3>Weg B: Skills in Claude Code</h3><ol><li>Öffne ein Terminal im entpackten Ordner (dem mit <code>README.md</code>). Du brauchst außerdem Python 3.8 oder neuer und <code>pip install openpyxl</code>.</li><li>Kopiere die vier Ordner aus <code>2-agents/claude/code/</code> nach <code>.claude/skills/</code> in diesem Ordner, sodass <code>.claude/skills/kaiwa-stream/SKILL.md</code> existiert. Ein Ordner, dessen Name mit einem Punkt beginnt, kann in deinem Dateimanager ausgeblendet sein.</li><li>Starte Claude Code in diesem Ordner und schreibe zum Beispiel <code>/kaiwa-stream</code>.</li></ol></li>
+<li><h2>Erster Test</h2><ol><li>Schreibe im Modul „Bewusstseinsstrom“ „start“. Claude soll ein kurzes Stück Python-Code ausführen und „OK“ zeigen. Prüfe die Datei nach der Sitzung, das „OK“ allein beweist nichts.</li><li>Gib zwei Testsätze ein und schreibe dann „koniec“ (Ende). Prüfe die Datei <code>dictation-JJJJ-MM-TT-HHMM.xlsx</code> und ihre Blätter „entries“, „register“ und „tool“.</li></ol></li>
+<li><h2>Bekannte Grenzen</h2><ul><li>Alle Module sind Entwürfe und in Claude nicht getestet. Die Skills sind für Claude Code geschrieben, in claude.ai nutzt du die Projekte.</li><li>Lade Dateien, die Claude in einem Chat erzeugt, sofort herunter (ungeprüft, ob sie erhalten bleiben).</li><li>Ein Hash zeigt, dass sich der Text in der Datei nach der Aufzeichnung nicht verändert hat. Er zeigt nicht, dass das Modell deine Worte genau übernommen hat.</li><li>Was Claude aus früheren Chats behält, ist kein Nachweis der Herkunft.</li></ul></li>
+<li><h2>Hilfe</h2><p>Die vollständige Anleitung: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/2-agents/claude/setup.de.md">2-agents/claude/setup.de.md</a>.</p><p>Fragen und Befunde: Denis Pokropski, 285421@student.uwr.edu.pl. Welche KI-Werkzeuge an dem Paket mitgewirkt haben, steht in <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.de.md">DISCLOSURE</a>.</p></li>
+  </ol>
+
+  <section class="stack" aria-labelledby="tst">
+    <h2 id="tst">Teststand</h2>
+    <p>In Claude nicht erprobt.</p>
+  </section>
+
+  <footer class="foot">
+    <span><b>KAIWA</b> · 26.01 · Version 0.2.3 · <span id="release-stamp">Release noch nicht veröffentlicht</span></span>
+    <span>Eigene Inhalte unter CC BY-NC-SA 4.0, ausgenommen <code>method/</code> (CC BY-SA 4.0) und <code>design/fonts/</code> (OFL), siehe <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/LICENSE">LICENSE</a> · KI-Einsatz: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.de.md">DISCLOSURE</a> · Rückmeldungen: Denis Pokropski, 285421@student.uwr.edu.pl</span>
+  </footer>
+</div>
+<script src="pages.js"></script>
+</body>
+</html>

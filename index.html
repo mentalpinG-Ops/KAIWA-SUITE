@@ -3,104 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KAIWA SUITE · 26.01 · Package / Pakiet</title>
+<title>KAIWA SUITE · 26.01 · Package</title>
 <link rel="icon" href="design/logo/kaiwa-icon-32.png">
 <link rel="stylesheet" href="design/fonts/fonts.css">
 <link rel="stylesheet" href="design/design-system/tokens.css">
 <link rel="stylesheet" href="get/pages.css">
 </head>
 <body>
-<a class="skip" href="#vendors">Skip to the downloads <span class="alt">/ przejdź do pobierania</span></a>
+<a class="skip" href="#vendors">Skip to the downloads</a>
 <div class="page">
   <header class="doc-head">
     <div class="band" aria-hidden="true"></div>
     <img id="logo" src="design/design-system/assets/Logos/kaiwa-icon-dunkel.svg" alt="KAIWA">
     <div>
       <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
-      <div class="meta">Package 26.01 · version 0.2.3 <span class="alt">/ pakiet 26.01 · wersja 0.2.3</span></div>
+      <div class="meta">Package 26.01 · version 0.2.3</div>
     </div>
-    <div class="sticker">beta / wersja beta</div>
+    <div class="sticker">beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Language</span><select id="lang">
+        <option value="index.html" lang="en" selected>English</option>
+        <option value="index.pl.html" lang="pl">Polski</option>
+        <option value="index.de.html" lang="de">Deutsch</option>
+      </select></label>
+      <label><span class="vh">Logo mode</span><select id="mode">
+        <option value="sw">black &amp; white</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="index.pl.html" lang="pl">Polski</a> <a href="index.de.html" lang="de">Deutsch</a></noscript>
+    </div>
   </header>
 
   <section class="stack" aria-labelledby="what">
-    <h1 id="what">Work with AI and keep track of who thought what <span class="alt">/ Praca z AI z zapisem, kto co pomyślał</span></h1>
-    <p class="lead">KAIWA is a package of four modules for students and researchers: it records your thoughts word for word with a hash, builds a context map, analyses an artefact with declared frameworks and lists open access sources with a level of verification.
-      <span class="alt">KAIWA to pakiet czterech modułów dla studentów i badaczy: zapisuje myśli dosłownie ze skrótem, buduje mapę kontekstu, analizuje artefakt według zadeklarowanych ram i podaje źródła w otwartym dostępie z poziomem weryfikacji.</span></p>
+    <h1 id="what">Work with AI and keep track of who thought what</h1>
+    <p class="lead">KAIWA is a package of four modules for students and researchers: it records your thoughts word for word with a hash, builds a context map, analyses an artefact with declared frameworks and lists open access sources with a level of verification.</p>
     <div class="note" role="note">
-      <p><strong>To be checked.</strong> This is a draft that nobody has reviewed from outside. The publisher tried parts of it in Copilot, ChatGPT and Gemini, the page of each assistant says what was tried and what failed. The Claude way is untested. Features depend on your account and its administrator.
-        <span class="alt"><strong>Do sprawdzenia.</strong> To wersja robocza, której nikt z zewnątrz nie sprawdził. Wydawca wypróbował części pakietu w Copilot, ChatGPT i Gemini, strona każdego asystenta podaje, co wypróbowano i co zawiodło. Droga Claude jest nieprzetestowana. Dostępność funkcji zależy od konta i ustawień administratora.</span></p>
+      <p><strong>To be checked.</strong> This is a draft that nobody has reviewed from outside. The publisher tried parts of it in Copilot, ChatGPT and Gemini, the page of each assistant says what was tried and what was not. The Claude way is untested. Features depend on your account and its administrator.</p>
     </div>
   </section>
 
   <section class="stack" id="vendors" aria-labelledby="pick">
-    <h2 id="pick">Pick your assistant <span class="alt">/ Wybierz asystenta</span></h2>
-    <p>Each card leads to a page with the steps from the download to the running agent. <span class="alt">Każda karta prowadzi do strony z krokami od pobrania do działającego agenta.</span></p>
+    <h2 id="pick">Pick your assistant</h2>
+    <p>Each assistant card leads to a page with the steps from the download to the first test.</p>
     <div class="cards">
       <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
         <span class="badge">Microsoft 365 Copilot</span>
-        <h2>Copilot Chat <span class="alt">/ Agent Builder</span></h2>
-        <p>Four agents, university account, no Copilot licence needed. The Skill ZIP for “Upload” is on the Copilot page. The skill form ran in a university account on 23 and 24 November 2026 with defects, this ZIP was not uploaded, details on the Copilot page. <span class="alt">Czterej agenci, konto uczelniane, licencja Copilot niepotrzebna. ZIP ze skillem do „Upload” jest na stronie Copilot. Forma ze skillem działała na koncie uczelnianym 23 i 24 listopada 2026 z wadami, tego ZIP nie wgrano, szczegóły na stronie Copilot.</span></p>
-        <div class="dl" data-pkg="copilot" data-label="Bundle to unpack (not for Upload)" data-label-pl="pakiet do rozpakowania (nie do wgrywania)" aria-live="polite" data-nolang>Loading… / ładowanie…</div>
-        <a class="btn plain" href="get/copilot.html">Steps for Copilot <span class="alt">/ kroki dla Copilot</span></a>
+        <h2>Copilot Chat</h2>
+        <p>Four agents, university account, no Copilot licence needed. Tried only in part, see the Copilot page.</p>
+        <div class="dl" data-pkg="copilot" data-label="Bundle to unpack (not for Upload)" aria-live="polite">Loading…</div>
+        <a class="btn plain" href="get/copilot.html">Steps for Copilot</a>
       </div></article>
       <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
         <span class="badge">Google Gemini</span>
-        <h2 data-nolang>Gemini</h2>
-        <p>Skill ZIP for the Skills upload. The publisher checked upload, activation and the analysis on a file of the same structure. Tried only in part: in an earlier test a stream session started and Gemini reported no Python interpreter (a statement of the model). The context map is not checked. <span class="alt">ZIP ze skillem do wgrania w Skills. Wydawca sprawdził wgranie, aktywację i analizę na pliku o tej samej strukturze. Wypróbowane tylko częściowo: we wcześniejszym teście ruszyła sesja strumienia, a Gemini zgłosił brak interpretera Pythona (wypowiedź modelu). Mapa kontekstu nie jest sprawdzona.</span></p>
-        <div class="dl" data-pkg="gemini-skill" data-label="Skill ZIP (for Skills &gt; Upload)" data-label-pl="ZIP ze skillem (dla Skills &gt; Upload)" aria-live="polite" data-nolang>Loading… / ładowanie…</div>
-        <a class="btn plain" href="get/gemini.html">Steps for Gemini <span class="alt">/ kroki dla Gemini</span></a>
+        <h2>Gemini</h2>
+        <p>Skill ZIP for the Skills upload. Tried only in part, see the Gemini page.</p>
+        <div class="dl" data-pkg="gemini-skill" data-label="Skill ZIP (for Skills &gt; Upload)" aria-live="polite">Loading…</div>
+        <a class="btn plain" href="get/gemini.html">Steps for Gemini</a>
       </div></article>
       <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
         <span class="badge">ChatGPT</span>
-        <h2>ChatGPT <span class="alt">/ Projects</span></h2>
-        <p>Three ways on a Go account: plugin, project kit or four projects. Tried only in part, see the ChatGPT page. This card is the bundle for the four projects. <span class="alt">Trzy drogi na koncie Go: wtyczka, Projekt-Set albo cztery projekty. Wypróbowane tylko częściowo, zob. strona ChatGPT. Ta karta to pakiet dla czterech projektów.</span></p>
-        <div class="dl" data-pkg="chatgpt" data-label="Bundle for four projects (not for plugin upload)" data-label-pl="pakiet dla czterech projektów (nie do wgrania jako wtyczka)" aria-live="polite" data-nolang>Loading… / ładowanie…</div>
-        <a class="btn plain" href="get/chatgpt.html">Steps for ChatGPT <span class="alt">/ kroki dla ChatGPT</span></a>
-      </div></article>
-      <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
-        <span class="badge">ChatGPT · plugin</span>
-        <h2>ChatGPT plugin <span class="alt">/ wtyczka ChatGPT</span></h2>
-        <p>Four skills for every chat of the account. Installed and shown in the plus menu, the analysis tried live in an earlier version, the rest never tried. <span class="alt">Cztery skille w każdym czacie konta. Zainstalowana i widoczna w menu plus, analiza wypróbowana na żywo we wcześniejszej wersji, reszta nigdy niewypróbowana.</span></p>
-        <div class="dl" data-pkg="chatgpt-plugin" data-label="Plugin ZIP (every chat)" data-label-pl="ZIP z wtyczką (każdy czat)" aria-live="polite" data-nolang>Loading… / ładowanie…</div>
-        <a class="btn plain" href="get/chatgpt.html">Steps for ChatGPT <span class="alt">/ kroki dla ChatGPT</span></a>
-      </div></article>
-      <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
-        <span class="badge">ChatGPT · project kit</span>
-        <h2>ChatGPT project kit <span class="alt">/ Projekt-Set ChatGPT</span></h2>
-        <p>Instructions, registers, Word template and manual for each topic project. Never uploaded. <span class="alt">Instrukcje, rejestry, szablon Word i instrukcja dla każdego projektu tematycznego. Nigdy niewgrany.</span></p>
-        <div class="dl" data-pkg="chatgpt-project-kit" data-label="Project kit ZIP (for topic projects)" data-label-pl="ZIP Projekt-Setu (dla projektów tematycznych)" aria-live="polite" data-nolang>Loading… / ładowanie…</div>
-        <a class="btn plain" href="get/chatgpt.html">Steps for ChatGPT <span class="alt">/ kroki dla ChatGPT</span></a>
+        <h2>ChatGPT plugin</h2>
+        <p>One plugin with four skills for every chat of the account, written for a Go account. Tried only in part, see the ChatGPT page.</p>
+        <div class="dl" data-pkg="chatgpt-plugin" data-label="Plugin ZIP (every chat)" aria-live="polite">Loading…</div>
+        <a class="btn plain" href="get/chatgpt.html">Steps for ChatGPT</a>
       </div></article>
       <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
         <span class="badge">Claude</span>
-        <h2>Claude <span class="alt">/ projects or Claude Code</span></h2>
-        <p>Projects in claude.ai or skills in Claude Code. Untested. <span class="alt">Projekty w claude.ai albo skille w Claude Code. Nieprzetestowane.</span></p>
-        <div class="dl" data-pkg="claude" aria-live="polite" data-nolang>Loading… / ładowanie…</div>
-        <a class="btn plain" href="get/claude.html">Steps for Claude <span class="alt">/ kroki dla Claude</span></a>
+        <h2>Claude</h2>
+        <p>Projects in claude.ai or skills in Claude Code. Not tried in Claude.</p>
+        <div class="dl" data-pkg="claude" data-label="Claude bundle to unpack" aria-live="polite">Loading…</div>
+        <a class="btn plain" href="get/claude.html">Steps for Claude</a>
       </div></article>
       <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
-        <span class="badge">Without AI / bez AI</span>
-        <h2>Templates, protocols, scripts <span class="alt">/ szablony, protokoły, skrypty</span></h2>
-        <p>Word and Excel files and Python scripts. Works with any assistant or without one. <span class="alt">Pliki Word i Excel oraz skrypty Python. Działa z dowolnym asystentem albo bez niego.</span></p>
-        <div class="dl" data-pkg="any" aria-live="polite" data-nolang>Loading… / ładowanie…</div>
-        <a class="btn plain" href="1-start/first-contact.html">Which way fits me? <span class="alt">/ która droga pasuje?</span></a>
+        <span class="badge">Without AI</span>
+        <h2>Templates, protocols, scripts</h2>
+        <p>Word and Excel files and Python scripts. Works with any assistant or without one.</p>
+        <div class="dl" data-pkg="any" data-label="ZIP to unpack (without AI)" aria-live="polite">Loading…</div>
+        <a class="btn plain" href="1-start/first-contact.html">Which way fits me?</a>
       </div></article>
-    </div>
-    <p>Whole package with every vendor: <a data-whole href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/archive/refs/heads/main.zip">ZIP of the repository</a>. <span class="alt">Cały pakiet ze wszystkimi dostawcami: ZIP repozytorium.</span></p>
-  </section>
-
-  <section class="stack" aria-labelledby="mode">
-    <h2 id="mode">Logo mode <span class="alt">/ tryb logo</span></h2>
-    <div class="chips" role="group" aria-labelledby="mode">
-      <button type="button" class="chip" data-mode="sw" aria-pressed="true">black &amp; white <span class="alt">/ czarno-biały</span></button>
-      <button type="button" class="chip" data-mode="spectrum" aria-pressed="false">spectrum <span class="alt">/ rainbow</span></button>
-      <button type="button" class="chip" data-mode="shift" aria-pressed="false">SHIFT <span class="alt">/ trans</span></button>
     </div>
   </section>
 
   <details>
-    <summary>What is inside <span class="alt">/ co jest w środku</span></summary>
-    <div id="inside"><p data-nolang>Loading the file list… / ładowanie listy plików…</p></div>
+    <summary>What is inside</summary>
+    <div id="inside"><p>Loading the file list…</p></div>
   </details>
 
   <footer class="foot">

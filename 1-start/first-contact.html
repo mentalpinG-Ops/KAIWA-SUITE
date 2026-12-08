@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pl" data-theme="hell">
+<html lang="en" data-theme="hell" data-mode="sw" data-base="../">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KAIWA SUITE · 26.01 — Pierwszy kontakt / First Contact</title>
+<title>KAIWA SUITE · 26.01 · First contact</title>
 <link rel="stylesheet" href="../design/fonts/fonts.css">
 <link rel="stylesheet" href="../design/design-system/tokens.css">
 <style>
@@ -110,12 +110,6 @@ html, body {
   text-transform: uppercase;
   margin-bottom: var(--space-2, 8px);
 }
-.intro-kicker .en {
-  color: var(--text-gedaempft, #4a4f5a);
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 400;
-}
 .intro-title {
   margin: 0 0 var(--space-3, 12px);
   font-family: var(--font-kopf, "Space Grotesk", system-ui, Arial, sans-serif);
@@ -126,12 +120,6 @@ html, body {
 .intro-sub {
   margin: 0 0 var(--space-4, 16px);
   color: var(--text, #14171f);
-}
-.intro-sub .en {
-  color: var(--text-gedaempft, #4a4f5a);
-  display: block;
-  margin-top: 4px;
-  font-size: 14px;
 }
 
 .controls-row {
@@ -195,7 +183,7 @@ html, body {
   font-weight: 700;
   font-size: 22px;
 }
-.section-head .en {
+.section-head .muted {
   color: var(--text-gedaempft, #4a4f5a);
   font-size: 14px;
 }
@@ -244,10 +232,10 @@ html, body {
   font-size: 14px;
   line-height: 20px;
 }
-.persona-card.active .en {
+.persona-card.active .muted {
   color: var(--tinte, #14171f);
 }
-.en {
+.muted {
   color: var(--text-gedaempft, #4a4f5a);
 }
 
@@ -321,6 +309,22 @@ html, body {
   border: 2px dashed var(--tinte, #14171f);
   padding: 0 6px;
 }
+
+/* Language and logo mode, top right. Shown with get/pages.js only: the ZIP holds this page without get/. */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.head-controls { grid-column: 1 / -1; grid-row: 1; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; min-width: 0; }
+.head-controls label { display: none; }
+.js-pages .head-controls label { display: block; position: relative; }
+.head-controls select { font: inherit; font-size: 13px; line-height: 19px; max-width: 100%; padding: 3px 6px; border-radius: 0; border: 2px solid var(--tinte, #14171f); background: var(--papier, #f1efe9); color: var(--tinte, #14171f); }
+.head-controls #mode { font-size: 11px; line-height: 16px; padding: 2px 4px; }
+.head-controls select:focus-visible { outline: 2px solid var(--signal, #ffed00); outline-offset: 2px; }
+.head-controls noscript a { display: inline-block; padding: 2px 6px; background: var(--tinte, #14171f); color: var(--papier, #f1efe9); }
+[data-mode="spectrum"] .doc-head-band { background: repeating-linear-gradient(-35deg, #E40303 0 14px, #FF8C00 14px 28px, #FFED00 28px 42px, #008026 42px 56px, #24408E 56px 70px, #732982 70px 84px); }
+[data-mode="spectrum"] .draft-sticker { background: linear-gradient(90deg, #EB8582, #F7C280, #F7EE80, #85BD91, #95A0C0, #B896BB); }
+[data-mode="shift"] .doc-head-band { background: repeating-linear-gradient(-35deg, #5BCEFA 0 14px, #F5A9B8 14px 28px, #FFFFFF 28px 42px, #F5A9B8 42px 56px, #5BCEFA 56px 70px); }
+[data-mode="shift"] .draft-sticker { background: linear-gradient(90deg, #AEE0F1, #F3D0D3, #F7F6F3, #F3D0D3, #AEE0F1); }
+.page { overflow-wrap: break-word; }
+.persona-grid > *, .intro-stage > * { min-width: 0; }
 </style>
 </head>
 <body>
@@ -329,24 +333,36 @@ html, body {
     <div class="doc-head-band" aria-hidden="true"></div>
     <div id="header-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="KAIWA"><title>KAIWA</title><rect width="320" height="320" rx="48" fill="#14171F"/><g transform="translate(-126.44 -52.76) scale(0.71111)"><path fill="#F1EFE9" d="M275 175H349V277L448 175H522L409 292L469 354V410H446L349 317V410H275Z"/><rect fill="#FFED00" x="488" y="353" width="57" height="57"/></g></svg></div>
     <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
-    <div class="draft-sticker">wersja beta / beta</div>
+    <div class="draft-sticker">beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Language</span><select id="lang">
+        <option value="first-contact.html" lang="en" selected>English</option>
+        <option value="first-contact.pl.html" lang="pl">Polski</option>
+        <option value="first-contact.de.html" lang="de">Deutsch</option>
+      </select></label>
+      <label><span class="vh">Logo mode</span><select id="mode">
+        <option value="sw">black &amp; white</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="first-contact.pl.html" lang="pl">Polski</a> <a href="first-contact.de.html" lang="de">Deutsch</a></noscript>
+    </div>
   </header>
 
-  <section class="intro-stage" aria-label="Pierwszy kontakt / First contact">
+  <section class="intro-stage" aria-label="First contact">
     <div>
-      <div class="intro-kicker">Pierwszy kontakt <span class="en">/ First contact · produkt 26.01</span></div>
-      <h1 class="intro-title">Wybierz drogę według własnej praktyki pracy</h1>
+      <div class="intro-kicker">First contact · product 26.01</div>
+      <h1 class="intro-title">Choose your way by how you already work</h1>
       <p class="intro-sub">
-        KAIWA łączy zapis dyktatu ze skrótem SHA-256, mapę kontekstu, analizę według deklarowanych ram oraz wyszukiwanie w otwartym dostępie.
-        <span class="en">Choose your starting setup by how you already work with AI and files — no single tool or subscription is forced.</span>
+        KAIWA combines dictation records with a SHA-256 hash, a context map, analysis with declared frameworks and search in open access. Choose your starting setup by how you already work with AI and files, no single tool or subscription is forced.
       </p>
       <div class="controls-row">
-        <button type="button" class="btn" id="btn-theme" aria-pressed="false">Motyw: jasny / Light</button>
+        <button type="button" class="btn" id="btn-theme" aria-pressed="false">Theme: light</button>
       </div>
     </div>
 
     <div class="mark-box">
-      <svg class="mark-svg" viewBox="165 150 490 285" role="img" aria-label="Znak KAIWA „K.” / KAIWA “K.” mark">
+      <svg class="mark-svg" viewBox="165 150 490 285" role="img" aria-label="KAIWA “K.” mark">
         <rect x="165" y="150" width="490" height="285" fill="#14171f"/>
         <path fill="#f1efe9" d="M275 175H349V277L448 175H522L409 292L469 354V410H446L349 317V410H275Z"/>
         <rect fill="#ffed00" x="488" y="353" width="57" height="57"/>
@@ -355,58 +371,58 @@ html, body {
   </section>
 
   <div class="section-head">
-    <h2>1. Stopnie dopasowane do odbiorcy <span class="en">/ Target-group tiers</span></h2>
-    <span class="en">Kliknij kartę, aby zobaczyć zalecany pakiet i kroki</span>
+    <h2>1. Levels by audience</h2>
+    <span class="muted">Click a card to see the recommended package and the steps</span>
   </div>
 
-  <div class="persona-grid" role="group" aria-label="Wybór grupy odbiorców / Audience tier selection">
+  <div class="persona-grid" role="group" aria-label="Choice of the audience level">
     <button type="button" class="persona-card active" data-tier="chat" aria-pressed="true">
       <div>
-        <div class="persona-step">Poziom 1 · Bez konfiguracji</div>
-        <div class="persona-name">Rozmowa w czacie <span class="en">/ Chat &amp; attach</span></div>
-        <div class="persona-desc">Dla osób zaczynających w przeglądarce: dołączasz plik i zaczynasz od razu. <span class="en">No setup, untested in Gemini.</span></div>
+        <div class="persona-step">Level 1 · No setup</div>
+        <div class="persona-name">Conversation in the chat</div>
+        <div class="persona-desc">For people who start in the browser: you attach a file and begin right away. No setup, untested in Gemini.</div>
       </div>
-      <div class="en">Pakiet: setup-dialog.md + instrukcje modułu</div>
+      <div class="muted">Package: setup-dialog.md + module instructions</div>
     </button>
 
     <button type="button" class="persona-card" data-tier="agent" aria-pressed="false">
       <div>
-        <div class="persona-step">Poziom 2 · Stały moduł</div>
-        <div class="persona-name">Agent / Skill / Gem <span class="en">/ Configured assistant</span></div>
-        <div class="persona-desc">Dla stałej pracy w Copilot, Gemini (Skills/Gems) lub projektach z gotowymi rolami. <span class="en">Persistent instructions per task.</span></div>
+        <div class="persona-step">Level 2 · Permanent module</div>
+        <div class="persona-name">Agent / Skill / Gem</div>
+        <div class="persona-desc">For regular work in Copilot, Gemini (Skills/Gems) or projects with ready roles. Persistent instructions per task.</div>
       </div>
-      <div class="en">Pakiet: 2-agents/copilot/*, 2-agents/gemini/* oraz 2-agents/chatgpt/* (Gemini, ChatGPT oraz agenci Copilot mapa, analiza, źródła: nieprzetestowane / untested)</div>
+      <div class="muted">Package: 2-agents/copilot/*, 2-agents/gemini/* and 2-agents/chatgpt/* (tried only in part, see the page of your assistant)</div>
     </button>
 
     <button type="button" class="persona-card" data-tier="drive" aria-pressed="false">
       <div>
-        <div class="persona-step">Poziom 3 · Pliki i rejestry</div>
-        <div class="persona-name">Dysk i arkusze <span class="en">/ Drive &amp; registers</span></div>
-        <div class="persona-desc">Dla pracy z arkuszami `.xlsx`, dyktatami, mapą kontekstu i protokołami w folderze. <span class="en">Structured files &amp; provenance logs.</span></div>
+        <div class="persona-step">Level 3 · Files and registers</div>
+        <div class="persona-name">Drive and spreadsheets</div>
+        <div class="persona-desc">For work with <code>.xlsx</code> sheets, dictations, the context map and protocols in a folder. Structured files and provenance logs.</div>
       </div>
-      <div class="en">Pakiet: method/protocols/, method/prompts/, 3-templates/, 4-without-ai/</div>
+      <div class="muted">Package: method/protocols/, method/prompts/, 3-templates/, 4-without-ai/</div>
     </button>
 
     <button type="button" class="persona-card" data-tier="cli" aria-pressed="false">
       <div>
-        <div class="persona-step">Poziom 4 · Skrypty i testy</div>
-        <div class="persona-name">Lokalny Python i CLI <span class="en">/ Scripts &amp; verification</span></div>
-        <div class="persona-desc">Dla weryfikacji skrótów SHA-256, walidacji mapy i testów pakietu w terminalu. <span class="en">Local reproducibility &amp; checks.</span></div>
+        <div class="persona-step">Level 4 · Scripts and tests</div>
+        <div class="persona-name">Local Python and CLI</div>
+        <div class="persona-desc">For checking SHA-256 hashes, validating the map and testing the package in a terminal. Local reproducibility and checks.</div>
       </div>
-      <div class="en">Pakiet: tools/*.py + test_package.py</div>
+      <div class="muted">Package: tools/*.py + test_package.py</div>
     </button>
   </div>
 
   <section class="recommendation-box" id="rec-box" aria-live="polite">
-    <div class="rec-badge" id="rec-badge">Wybrano: Poziom 1 · Rozmowa w czacie</div>
-    <h3 id="rec-title" style="margin:0 0 8px;">Szybki start bez konfiguracji konta</h3>
-    <p id="rec-summary" style="margin:0;"></p>
-    <ol class="rec-list" id="rec-steps"></ol>
+    <div class="rec-badge" id="rec-badge">Selected: Level 1 · Chat and attach</div>
+    <h3 id="rec-title" style="margin:0 0 8px;">Quick start without setting up the account</h3>
+    <p id="rec-summary" style="margin:0;">Suitable for the start, or when an account has no access to own agents, Skills or Gems.</p>
+    <ol class="rec-list" id="rec-steps"><li>Attach a start file from the package (for example 2-agents/gemini/setup-dialog.md or a suitable template from 3-templates/).</li><li>Write “start” and choose a module: stream of consciousness, context map, analysis or sources (the setup dialog leads the choice for Gemini, for Copilot, ChatGPT and Claude see their setup guides).</li><li>After the session download the generated .xlsx file and save it in your working folder.</li></ol>
   </section>
 
   <section class="vendor-links" aria-labelledby="vendors-h">
-    <h2 id="vendors-h">2. Steps for your assistant <span class="en">/ Kroki dla twojego asystenta</span></h2>
-    <p>One page per assistant, from the download to a running agent. <span class="en">Jedna strona na asystenta, od pobrania do działającego agenta.</span></p>
+    <h2 id="vendors-h">2. Steps for your assistant</h2>
+    <p>One page per assistant, from the download to the first test.</p>
     <div class="vendor-row">
       <a class="btn" href="https://mentalping-ops.github.io/KAIWA-SUITE/get/copilot.html">Microsoft 365 Copilot</a>
       <a class="btn" href="https://mentalping-ops.github.io/KAIWA-SUITE/get/gemini.html">Google Gemini</a>
@@ -416,55 +432,55 @@ html, body {
   </section>
 
   <aside class="check-notice" role="note">
-    <strong>Do sprawdzenia / To be checked:</strong> Dostępność funkcji w konkretnym koncie (np. wykonywanie kodu, Skills, Gems lub rozszerzenia Dysku) zależy od regionu i ustawień administratora. Skrót SHA-256 potwierdza integralność zapisu, nie zastępuje własnej lektury pliku ani oceny merytorycznej.
+    <strong>To be checked:</strong> Which features a particular account has (for example code execution, Skills, Gems or Drive extensions) depends on the region and the settings of the administrator. A SHA-256 hash confirms the integrity of the record, it does not replace your own reading of the file or a judgement of its content.
   </aside>
 
   <footer class="doc-foot">
-    <span><b>KAIWA</b> · 26.01 · wersja 0.2.3 · commit <span class="commit-ph">⟨commit⟩</span></span>
-    <span>strona 1 z 1 <span class="en">/ page 1 of 1</span></span>
+    <span><b>KAIWA</b> · 26.01 · version 0.2.3 · commit <span class="commit-ph">⟨commit⟩</span></span>
+    <span>page 1 of 1</span>
   </footer>
 </div>
 
 <script>
 const TIERS = {
-  chat: {
-    badge: "Wybrano: Poziom 1 · Rozmowa w czacie / Chat & attach",
-    title: "Start w jednej rozmowie bez zakładania stałych agentów",
-    summary: "Odpowiednie na start lub gdy w danym koncie nie ma dostępu do własnych agentów, Skillów albo Gemów.",
-    steps: [
-      "Dołącz plik startowy z pakietu (np. 2-agents/gemini/setup-dialog.md lub odpowiedni szablon z 3-templates/).",
-      "Wpisz „start” i wybierz moduł: strumień świadomości, mapa kontekstu, analiza albo źródła (wybór modułu prowadzi setup-dialog dla Gemini, dla Copilot, ChatGPT i Claude zob. ich setup).",
-      "Po zakończeniu sesji pobierz wygenerowany plik .xlsx i zapisz go w swoim folderze roboczym."
+  "chat": {
+    "badge": "Selected: Level 1 · Chat and attach",
+    "title": "Start in one conversation without creating permanent agents",
+    "summary": "Suitable for the start, or when an account has no access to own agents, Skills or Gems.",
+    "steps": [
+      "Attach a start file from the package (for example 2-agents/gemini/setup-dialog.md or a suitable template from 3-templates/).",
+      "Write “start” and choose a module: stream of consciousness, context map, analysis or sources (the setup dialog leads the choice for Gemini, for Copilot, ChatGPT and Claude see their setup guides).",
+      "After the session download the generated .xlsx file and save it in your working folder."
     ]
   },
-  agent: {
-    badge: "Wybrano: Poziom 2 · Agent / Skill / Gem",
-    title: "Stała konfiguracja modułów dla wybranego produktu AI",
-    summary: "Odpowiednie, gdy chcesz mieć cztery moduły (strumień, mapa, analiza, źródła) gotowe bez wklejania zasad w każdym czacie.",
-    steps: [
-      "Wybierz folder pakietu docelowego (np. 2-agents/copilot/* dla Microsoft 365 Copilot lub 2-agents/gemini/* dla Google Gemini, 2-agents/chatgpt/* dla projektów ChatGPT).",
-      "Skopiuj pola nazwy/opisu oraz pełne instrukcje dla wybranego modułu.",
-      "Przetestuj komendą „start” i sprawdź, czy wymagany interpreter kodu działa na Twoim koncie."
+  "agent": {
+    "badge": "Selected: Level 2 · Agent / Skill / Gem",
+    "title": "A permanent setup of the modules for the chosen AI product",
+    "summary": "Suitable when you want the four modules (stream, map, analysis, sources) ready without pasting the rules into every chat.",
+    "steps": [
+      "Choose the folder of the target package (for example 2-agents/copilot/* for Microsoft 365 Copilot or 2-agents/gemini/* for Google Gemini, 2-agents/chatgpt/* for ChatGPT projects).",
+      "Copy the name and description fields and the full instructions for the chosen module.",
+      "Test with the command “start” and check whether the code interpreter it needs works in your account."
     ]
   },
-  drive: {
-    badge: "Wybrano: Poziom 3 · Dysk i rejestry / Drive & registers",
-    title: "Praca na plikach dyktatów, mapie kontekstu i protokołach",
-    summary: "Odpowiednie dla systematycznego prowadzenia notatek, celów, pochodzenia twierdzeń oraz kontroli przed publikacją.",
-    steps: [
-      "Trzymaj pliki dyktatów (dictation-*.xlsx), mapę (mapa-*.xlsx) i rejestry (4-without-ai/registers.xlsx) w uporządkowanym folderze.",
-      "Oddzielaj własne notatki od propozycji asystenta i zapisuj luki jako pytania do własnego namysłu.",
-      "Przed oddaniem lub publikacją przejdź kroki kontroli z method/protocols/ oraz 3-templates/."
+  "drive": {
+    "badge": "Selected: Level 3 · Drive and registers",
+    "title": "Work on dictation files, the context map and the protocols",
+    "summary": "Suitable for keeping notes, goals, the provenance of claims and the check before publication in a systematic way.",
+    "steps": [
+      "Keep dictation files (dictation-*.xlsx), the map (mapa-*.xlsx) and the registers (4-without-ai/registers.xlsx) in an orderly folder.",
+      "Separate your own notes from the proposals of the assistant and write gaps down as questions for your own reflection.",
+      "Before you hand in or publish, go through the checks in method/protocols/ and 3-templates/."
     ]
   },
-  cli: {
-    badge: "Wybrano: Poziom 4 · Lokalny Python i CLI / Scripts & verification",
-    title: "Lokalna weryfikacja skrótów, walidacja mapy i testy pakietu",
-    summary: "Odpowiednie dla osób pracujących lokalnie w terminalu, które chcą niezależnie sprawdzić pliki i integralność pakietu.",
-    steps: [
-      "Uruchom skrypty w tools/ (dictation_ledger.py, context.py, search.py, office.py) w lokalnym środowisku Python.",
-      "Zweryfikuj skróty SHA-256 oraz zgodność struktury przed planowanym wydaniem pakietu.",
-      "Utrzymuj ręczny porządek przy synchronizacji z chmurą i nie publikuj bez własnego sprawdzenia."
+  "cli": {
+    "badge": "Selected: Level 4 · Local Python and CLI",
+    "title": "Local verification of hashes, map validation and package tests",
+    "summary": "Suitable for people who work locally in a terminal and want to check the files and the integrity of the package on their own.",
+    "steps": [
+      "Run the scripts in tools/ (dictation_ledger.py, context.py, search.py, office.py) in a local Python environment.",
+      "Verify the SHA-256 hashes and the structure before a planned release of the package.",
+      "Keep order by hand when syncing with the cloud and do not publish without your own check."
     ]
   }
 };
@@ -498,10 +514,11 @@ document.getElementById("btn-theme").addEventListener("click", (e) => {
   const nextTheme = isDark ? "hell" : "dunkel";
   root.setAttribute("data-theme", nextTheme);
   e.currentTarget.setAttribute("aria-pressed", String(!isDark));
-  e.currentTarget.textContent = !isDark ? "Motyw: ciemny / Dark" : "Motyw: jasny / Light";
+  e.currentTarget.textContent = !isDark ? "Theme: dark" : "Theme: light";
 });
 
 renderTier("chat");
 </script>
+<script src="../get/pages.js"></script>
 </body>
 </html>

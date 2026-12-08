@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pl" data-theme="hell" data-mode="sw" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIWA SUITE · 26.01 · Pakiet</title>
+<link rel="icon" href="design/logo/kaiwa-icon-32.png">
+<link rel="stylesheet" href="design/fonts/fonts.css">
+<link rel="stylesheet" href="design/design-system/tokens.css">
+<link rel="stylesheet" href="get/pages.css">
+</head>
+<body>
+<a class="skip" href="#vendors">Przejdź do pobierania</a>
+<div class="page">
+  <header class="doc-head">
+    <div class="band" aria-hidden="true"></div>
+    <img id="logo" src="design/design-system/assets/Logos/kaiwa-icon-dunkel.svg" alt="KAIWA">
+    <div>
+      <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
+      <div class="meta">Pakiet 26.01 · wersja 0.2.3</div>
+    </div>
+    <div class="sticker">wersja beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Język</span><select id="lang">
+        <option value="index.html" lang="en">English</option>
+        <option value="index.pl.html" lang="pl" selected>Polski</option>
+        <option value="index.de.html" lang="de">Deutsch</option>
+      </select></label>
+      <label><span class="vh">Tryb logo</span><select id="mode">
+        <option value="sw">czarno-biały</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="index.html" lang="en">English</a> <a href="index.de.html" lang="de">Deutsch</a></noscript>
+    </div>
+  </header>
+
+  <section class="stack" aria-labelledby="what">
+    <h1 id="what">Praca z AI z zapisem, kto co pomyślał</h1>
+    <p class="lead">KAIWA to pakiet czterech modułów dla studentów i badaczy: zapisuje myśli dosłownie ze skrótem, buduje mapę kontekstu, analizuje artefakt według zadeklarowanych ram i podaje źródła w otwartym dostępie z poziomem weryfikacji.</p>
+    <div class="note" role="note">
+      <p><strong>Do sprawdzenia.</strong> To wersja robocza, której nikt z zewnątrz nie sprawdził. Wydawca wypróbował części pakietu w Copilot, ChatGPT i Gemini, strona każdego asystenta podaje, co wypróbowano, a czego nie. Droga Claude jest nieprzetestowana. Dostępność funkcji zależy od konta i ustawień administratora.</p>
+    </div>
+  </section>
+
+  <section class="stack" id="vendors" aria-labelledby="pick">
+    <h2 id="pick">Wybierz asystenta</h2>
+    <p>Każda karta asystenta prowadzi do strony z krokami od pobrania do pierwszego testu.</p>
+    <div class="cards">
+      <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
+        <span class="badge">Microsoft 365 Copilot</span>
+        <h2>Copilot Chat</h2>
+        <p>Czterej agenci, konto uczelniane, licencja Copilot niepotrzebna. Wypróbowane tylko częściowo, zob. strona Copilot.</p>
+        <div class="dl" data-pkg="copilot" data-label="Pakiet do rozpakowania (nie do wgrywania)" aria-live="polite">Ładowanie…</div>
+        <a class="btn plain" href="get/copilot.pl.html">Kroki dla Copilot</a>
+      </div></article>
+      <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
+        <span class="badge">Google Gemini</span>
+        <h2>Gemini</h2>
+        <p>ZIP ze skillem do wgrania w Skills. Wypróbowane tylko częściowo, zob. strona Gemini.</p>
+        <div class="dl" data-pkg="gemini-skill" data-label="ZIP ze skillem (dla Skills &gt; Upload)" aria-live="polite">Ładowanie…</div>
+        <a class="btn plain" href="get/gemini.pl.html">Kroki dla Gemini</a>
+      </div></article>
+      <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
+        <span class="badge">ChatGPT</span>
+        <h2>Wtyczka ChatGPT</h2>
+        <p>Jedna wtyczka z czterema skillami w każdym czacie konta, opisana dla konta Go. Wypróbowane tylko częściowo, zob. strona ChatGPT.</p>
+        <div class="dl" data-pkg="chatgpt-plugin" data-label="ZIP z wtyczką (każdy czat)" aria-live="polite">Ładowanie…</div>
+        <a class="btn plain" href="get/chatgpt.pl.html">Kroki dla ChatGPT</a>
+      </div></article>
+      <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
+        <span class="badge">Claude</span>
+        <h2>Claude</h2>
+        <p>Projekty w claude.ai albo skille w Claude Code. Niewypróbowane w Claude.</p>
+        <div class="dl" data-pkg="claude" data-label="Pakiet Claude do rozpakowania" aria-live="polite">Ładowanie…</div>
+        <a class="btn plain" href="get/claude.pl.html">Kroki dla Claude</a>
+      </div></article>
+      <article class="card"><div class="strip" aria-hidden="true"></div><div class="body">
+        <span class="badge">Bez AI</span>
+        <h2>Szablony, protokoły, skrypty</h2>
+        <p>Pliki Word i Excel oraz skrypty Python. Działa z dowolnym asystentem albo bez niego.</p>
+        <div class="dl" data-pkg="any" data-label="ZIP do rozpakowania (bez AI)" aria-live="polite">Ładowanie…</div>
+        <a class="btn plain" href="1-start/first-contact.pl.html">Która droga pasuje?</a>
+      </div></article>
+    </div>
+  </section>
+
+  <details>
+    <summary>Co jest w środku</summary>
+    <div id="inside"><p>Ładowanie listy plików…</p></div>
+  </details>
+
+  <footer class="foot">
+    <span><b>KAIWA</b> · 26.01 · wersja 0.2.3 · <span id="release-stamp">wydanie jeszcze nieopublikowane</span></span>
+    <span>Treści własne na licencji CC BY-NC-SA 4.0, z wyjątkiem <code>method/</code> (CC BY-SA 4.0) i <code>design/fonts/</code> (OFL), zob. <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/LICENSE">LICENSE</a> · Użycie AI: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.pl.md">DISCLOSURE</a> · Uwagi: Denis Pokropski, 285421@student.uwr.edu.pl</span>
+  </footer>
+</div>
+<script src="get/pages.js"></script>
+</body>
+</html>

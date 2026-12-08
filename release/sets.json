@@ -1,5 +1,5 @@
 {
- "_hinweis": "Einzige Quelle fuer den Dateisatz der Release-ZIPs (tools/release.py) und der Paketseite. Aenderungen hier, nicht in index.html. Siehe release/README.md.",
+ "_hinweis": "Einzige Quelle fuer den Dateisatz der Release-ZIPs (tools/release.py) und der Dateiliste der Paketseite. Je Sprache ein ZIP, {lang} steht fuer en, pl, de. Siehe release/README.md.",
  "version_aus": "product.json",
  "immer": [
   "README.md",
@@ -24,299 +24,524 @@
   {
    "l": 1,
    "v": "gemini",
-   "t": "Dialog startowy / setup dialog",
+   "t": {
+    "en": "Setup dialog",
+    "pl": "Dialog startowy",
+    "de": "Startdialog"
+   },
    "p": "2-agents/gemini/setup-dialog.md",
-   "s": "nieprzetestowany w Gemini / untested in Gemini"
+   "s": {
+    "en": "untested in Gemini",
+    "pl": "nieprzetestowany w Gemini",
+    "de": "in Gemini ungetestet"
+   }
   },
   {
    "l": 1,
    "v": "any",
-   "t": "Szablony do wklejenia / paste templates",
+   "t": {
+    "en": "Paste templates",
+    "pl": "Szablony do wklejenia",
+    "de": "Vorlagen zum Einfügen"
+   },
    "p": "3-templates/",
    "dir": true
   },
   {
    "l": 2,
    "v": "copilot",
-   "t": "Konfiguracja PL / setup PL",
-   "p": "1-start/setup.pl.md"
+   "t": {
+    "en": "Setup",
+    "pl": "Konfiguracja",
+    "de": "Einrichtung"
+   },
+   "p": "1-start/setup.{lang}.md"
   },
   {
    "l": 2,
    "v": "copilot",
-   "t": "Konfiguracja EN (wszyscy agenci) / setup EN (all agents)",
-   "p": "1-start/setup.en.md"
-  },
-  {
-   "l": 2,
-   "v": "copilot",
-   "t": "Strumień świadomości / stream",
+   "t": {
+    "en": "Stream",
+    "pl": "Strumień świadomości",
+    "de": "Bewusstseinsstrom"
+   },
    "p": "2-agents/copilot/stream/",
    "dir": true,
-   "s": "pierwszy test bez protokołu / first test without a record"
+   "s": {
+    "en": "first test without a record",
+    "pl": "pierwszy test bez protokołu",
+    "de": "erster Test ohne Protokoll"
+   }
   },
   {
    "l": 2,
    "v": "copilot",
-   "t": "Mapa kontekstu / context map",
+   "t": {
+    "en": "Context map",
+    "pl": "Mapa kontekstu",
+    "de": "Kontextkarte"
+   },
    "p": "2-agents/copilot/map/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "copilot",
-   "t": "Analiza / analysis",
+   "t": {
+    "en": "Analysis",
+    "pl": "Analiza",
+    "de": "Analyse"
+   },
    "p": "2-agents/copilot/analysis/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "copilot",
-   "t": "Źródła / sources",
+   "t": {
+    "en": "Sources",
+    "pl": "Źródła",
+    "de": "Quellen"
+   },
    "p": "2-agents/copilot/sources/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "gemini",
-   "t": "Konfiguracja PL / setup PL",
-   "p": "2-agents/gemini/setup.pl.md"
+   "t": {
+    "en": "Setup",
+    "pl": "Konfiguracja",
+    "de": "Einrichtung"
+   },
+   "p": "2-agents/gemini/setup.{lang}.md"
   },
   {
    "l": 2,
    "v": "gemini",
-   "t": "Konfiguracja EN / setup EN",
-   "p": "2-agents/gemini/setup.en.md"
-  },
-  {
-   "l": 2,
-   "v": "gemini",
-   "t": "Skill pakietu / package skill",
+   "t": {
+    "en": "Package skill",
+    "pl": "Skill pakietu",
+    "de": "Skill des Pakets"
+   },
    "p": "2-agents/gemini/SKILL.md",
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "gemini",
-   "t": "Strumień świadomości / stream",
+   "t": {
+    "en": "Stream",
+    "pl": "Strumień świadomości",
+    "de": "Bewusstseinsstrom"
+   },
    "p": "2-agents/gemini/stream/",
    "dir": true,
-   "s": "sesja ruszyła w skillu, zakończenie niesprawdzone / session started in the skill, end not checked"
+   "s": {
+    "en": "session started in the skill, end not checked",
+    "pl": "sesja ruszyła w skillu, zakończenie niesprawdzone",
+    "de": "Sitzung im Skill gestartet, Abschluss nicht geprüft"
+   }
   },
   {
    "l": 2,
    "v": "gemini",
-   "t": "Mapa kontekstu / context map",
+   "t": {
+    "en": "Context map",
+    "pl": "Mapa kontekstu",
+    "de": "Kontextkarte"
+   },
    "p": "2-agents/gemini/map/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "gemini",
-   "t": "Analiza / analysis",
+   "t": {
+    "en": "Analysis",
+    "pl": "Analiza",
+    "de": "Analyse"
+   },
    "p": "2-agents/gemini/analysis/",
    "dir": true,
-   "s": "sprawdzono w skillu na pliku o tej samej strukturze / checked in the skill on a file of the same structure"
+   "s": {
+    "en": "tried in a skill of the same structure",
+    "pl": "wypróbowano w skillu o tej samej strukturze",
+    "de": "in einem Skill gleicher Struktur ausprobiert"
+   }
   },
   {
    "l": 2,
    "v": "gemini",
-   "t": "Źródła / sources",
+   "t": {
+    "en": "Sources",
+    "pl": "Źródła",
+    "de": "Quellen"
+   },
    "p": "2-agents/gemini/sources/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "chatgpt",
-   "t": "Konfiguracja PL / setup PL",
-   "p": "2-agents/chatgpt/setup.pl.md",
-   "s": "konto Go / Go account"
+   "t": {
+    "en": "Setup",
+    "pl": "Konfiguracja",
+    "de": "Einrichtung"
+   },
+   "p": "2-agents/chatgpt/setup.{lang}.md",
+   "s": {
+    "en": "Go account",
+    "pl": "konto Go",
+    "de": "Go-Konto"
+   }
   },
   {
    "l": 2,
    "v": "chatgpt",
-   "t": "Konfiguracja EN / setup EN",
-   "p": "2-agents/chatgpt/setup.en.md",
-   "s": "konto Go / Go account"
-  },
-  {
-   "l": 2,
-   "v": "chatgpt",
-   "t": "Strumień świadomości / stream",
+   "t": {
+    "en": "Stream",
+    "pl": "Strumień świadomości",
+    "de": "Bewusstseinsstrom"
+   },
    "p": "2-agents/chatgpt/stream/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "chatgpt",
-   "t": "Mapa kontekstu / context map",
+   "t": {
+    "en": "Context map",
+    "pl": "Mapa kontekstu",
+    "de": "Kontextkarte"
+   },
    "p": "2-agents/chatgpt/map/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "chatgpt",
-   "t": "Analiza / analysis",
+   "t": {
+    "en": "Analysis",
+    "pl": "Analiza",
+    "de": "Analyse"
+   },
    "p": "2-agents/chatgpt/analysis/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "chatgpt",
-   "t": "Źródła / sources",
+   "t": {
+    "en": "Sources",
+    "pl": "Źródła",
+    "de": "Quellen"
+   },
    "p": "2-agents/chatgpt/sources/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "claude",
-   "t": "Konfiguracja PL / setup PL",
-   "p": "2-agents/claude/setup.pl.md",
-   "s": "claude.ai i Claude Code"
+   "t": {
+    "en": "Setup",
+    "pl": "Konfiguracja",
+    "de": "Einrichtung"
+   },
+   "p": "2-agents/claude/setup.{lang}.md",
+   "s": {
+    "en": "claude.ai and Claude Code",
+    "pl": "claude.ai i Claude Code",
+    "de": "claude.ai und Claude Code"
+   }
   },
   {
    "l": 2,
    "v": "claude",
-   "t": "Konfiguracja EN / setup EN",
-   "p": "2-agents/claude/setup.en.md",
-   "s": "claude.ai i Claude Code"
-  },
-  {
-   "l": 2,
-   "v": "claude",
-   "t": "Strumień świadomości / stream",
+   "t": {
+    "en": "Stream",
+    "pl": "Strumień świadomości",
+    "de": "Bewusstseinsstrom"
+   },
    "p": "2-agents/claude/stream/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "claude",
-   "t": "Mapa kontekstu / context map",
+   "t": {
+    "en": "Context map",
+    "pl": "Mapa kontekstu",
+    "de": "Kontextkarte"
+   },
    "p": "2-agents/claude/map/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "claude",
-   "t": "Analiza / analysis",
+   "t": {
+    "en": "Analysis",
+    "pl": "Analiza",
+    "de": "Analyse"
+   },
    "p": "2-agents/claude/analysis/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "claude",
-   "t": "Źródła / sources",
+   "t": {
+    "en": "Sources",
+    "pl": "Źródła",
+    "de": "Quellen"
+   },
    "p": "2-agents/claude/sources/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 2,
    "v": "claude",
-   "t": "Skille dla Claude Code / Claude Code skills",
+   "t": {
+    "en": "Claude Code skills",
+    "pl": "Skille dla Claude Code",
+    "de": "Skills für Claude Code"
+   },
    "p": "2-agents/claude/code/",
    "dir": true,
-   "s": "nieprzetestowany / untested"
+   "s": {
+    "en": "untested",
+    "pl": "nieprzetestowany",
+    "de": "ungetestet"
+   }
   },
   {
    "l": 3,
    "v": "any",
-   "t": "Mapa kontekstu: metoda / context map method",
-   "p": "1-start/context.pl.md"
+   "t": {
+    "en": "Context map method",
+    "pl": "Mapa kontekstu: metoda",
+    "de": "Kontextkarte: Methode"
+   },
+   "p": "1-start/context.{lang}.md"
   },
   {
    "l": 3,
    "v": "any",
-   "t": "Protokoły metody / method protocols",
+   "t": {
+    "en": "Method protocols",
+    "pl": "Protokoły metody",
+    "de": "Protokolle der Methode"
+   },
    "p": "method/protocols/",
    "dir": true
   },
   {
    "l": 3,
    "v": "any",
-   "t": "Triaż i ramy analizy / triage and frameworks",
+   "t": {
+    "en": "Triage and frameworks",
+    "pl": "Triaż i ramy analizy",
+    "de": "Triage und Analyserahmen"
+   },
    "p": "method/prompts/",
    "dir": true,
-   "s": "triaż = wstępna ocena, które ramy pasują / triage = first sorting of frameworks"
+   "s": {
+    "en": "triage = first sorting of frameworks",
+    "pl": "triaż = wstępna ocena, które ramy pasują",
+    "de": "Triage = erste Einschätzung, welche Rahmen passen"
+   }
   },
   {
    "l": 3,
    "v": "any",
-   "t": "Karta problemu badawczego / research problem card",
-   "p": "3-templates/research-problem-card.pl.md"
+   "t": {
+    "en": "Research problem card",
+    "pl": "Karta problemu badawczego",
+    "de": "Karte des Forschungsproblems"
+   },
+   "p": "3-templates/research-problem-card.{lang}.md"
   },
   {
    "l": 3,
    "v": "any",
-   "t": "Po triażu / after triage",
-   "p": "3-templates/after-triage.pl.md"
+   "t": {
+    "en": "After triage",
+    "pl": "Po triażu",
+    "de": "Nach der Triage"
+   },
+   "p": "3-templates/after-triage.{lang}.md"
   },
   {
    "l": 3,
    "v": "any",
-   "t": "Kontrola kulturowa / cultural check",
-   "p": "3-templates/cultural-check.pl.md"
+   "t": {
+    "en": "Cultural check",
+    "pl": "Kontrola kulturowa",
+    "de": "Kulturkontrolle"
+   },
+   "p": "3-templates/cultural-check.{lang}.md"
   },
   {
    "l": 3,
    "v": "any",
-   "t": "Ujawnienie narzędzia / tool disclosure",
-   "p": "3-templates/tool-disclosure.pl.md"
+   "t": {
+    "en": "Tool disclosure",
+    "pl": "Ujawnienie narzędzia",
+    "de": "Offenlegung des Werkzeugs"
+   },
+   "p": "3-templates/tool-disclosure.{lang}.md"
   },
   {
    "l": 3,
    "v": "any",
-   "t": "Bez AI: instrukcja / without AI: guide",
-   "p": "4-without-ai/README.pl.md"
+   "t": {
+    "en": "Without AI: guide",
+    "pl": "Bez AI: instrukcja",
+    "de": "Ohne KI: Anleitung"
+   },
+   "p": "4-without-ai/README.md",
+   "v_sprache": true
   },
   {
    "l": 3,
    "v": "any",
-   "t": "Rejestry Excel / Excel registers",
-   "p": "4-without-ai/registers.xlsx"
+   "t": {
+    "en": "Excel registers",
+    "pl": "Rejestry Excel",
+    "de": "Excel-Register"
+   },
+   "p": "4-without-ai/registers.xlsx",
+   "v_sprache": true
   },
   {
    "l": 3,
    "v": "any",
-   "t": "Szablon Word / Word template",
-   "p": "4-without-ai/kaiwa-template.docx"
+   "t": {
+    "en": "Word template",
+    "pl": "Szablon Word",
+    "de": "Word-Vorlage"
+   },
+   "p": "4-without-ai/kaiwa-template.docx",
+   "v_sprache": true
   },
   {
    "l": 4,
    "v": "any",
-   "t": "Rejestr skrótów SHA-256 / hash ledger",
+   "t": {
+    "en": "Hash ledger",
+    "pl": "Rejestr skrótów SHA-256",
+    "de": "Hash-Register SHA-256"
+   },
    "p": "tools/dictation_ledger.py",
-   "s": "skrót = odcisk tekstu, zmiana tekstu zmienia skrót / hash = fingerprint of the text"
+   "s": {
+    "en": "hash = fingerprint of the text",
+    "pl": "skrót = odcisk tekstu, zmiana tekstu zmienia skrót",
+    "de": "Hash = Fingerabdruck des Textes"
+   }
   },
   {
    "l": 4,
    "v": "any",
-   "t": "Sprawdzenie mapy / map check",
+   "t": {
+    "en": "Map check",
+    "pl": "Sprawdzenie mapy",
+    "de": "Prüfung der Karte"
+   },
    "p": "tools/context.py",
-   "s": "wymaga openpyxl / needs openpyxl"
+   "s": {
+    "en": "needs openpyxl",
+    "pl": "wymaga openpyxl",
+    "de": "braucht openpyxl"
+   }
   },
   {
    "l": 4,
    "v": "any",
-   "t": "Szukanie w otwartym dostępie / open access search",
+   "t": {
+    "en": "Open access search",
+    "pl": "Szukanie w otwartym dostępie",
+    "de": "Suche im Open Access"
+   },
    "p": "tools/search.py"
   },
   {
    "l": 4,
    "v": "any",
-   "t": "Testy pakietu / package tests",
+   "t": {
+    "en": "Package tests",
+    "pl": "Testy pakietu",
+    "de": "Tests des Pakets"
+   },
    "p": "tools/test_package.py"
   }
  ],
@@ -858,6 +1083,10 @@
     [
      "registers.xlsx",
      "4-without-ai/registers.xlsx"
+    ],
+    [
+     "README.md",
+     "4-without-ai/README.md"
     ]
    ]
   },
@@ -1016,5 +1245,10 @@
     ]
    ]
   }
- }
+ },
+ "sprachen": [
+  "en",
+  "pl",
+  "de"
+ ]
 }

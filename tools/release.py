@@ -1,9 +1,12 @@
-"""Release-ZIPs fuer KAIWA SUITE: ein ZIP je Anbieter, dazu die Copilot-Pakete Skill und Plugin.
+"""Release-ZIPs fuer KAIWA SUITE: ein ZIP je Anbieter und Sprache, dazu die Pakete Skill, Plugin und Projekt-Set.
 
 Teil des Pakets KAIWA (Denis Pokropski, student, Uniwersytet Wroclawski, kontakt 285421@student.uwr.edu.pl). Wersja robocza, nie wydana.
 
 Der Dateisatz steht in release/sets.json (einzige Quelle, auch fuer die Paketseite). Gebaut wird aus dem Git-Baum eines
 Commits (Vorgabe HEAD), so nimmt ein Release nie unversionierte Dateien mit. Gleicher Commit ergibt gleiche Bytes.
+
+Sprachen (X1 08.12.2026): jedes Paket entsteht in en, pl und de. Die Sprache waehlt die Quelle, nicht den Namen im ZIP:
+gibt es X.<sprache>.<endung>, liegt dessen Inhalt auch als X.<endung> im ZIP. Dateien ohne Zusatz sind englisch.
 
 Aufruf (aus dem Repo, Python 3.8 oder neuer, nur Standardbibliothek):
   python -I tools/release.py bauen [--stand <Commit>] [--ausgabe dist/release]   baut ZIPs, SHA256SUMS.txt, release-manifest.json
@@ -15,6 +18,7 @@ import argparse
 import hashlib
 import io
 import json
+import re
 import subprocess
 import sys
 import time
@@ -23,6 +27,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ANBIETER = ("copilot", "gemini", "chatgpt", "claude", "any")
+PAKETE = ("copilot-skill", "copilot-plugin", "chatgpt-plugin", "chatgpt-project-kit", "gemini-skill")
+SPRACHEN = ("en", "pl", "de")
+# Diese polnischen Dateien laden die Anweisungen an die Assistenten beim Namen. Sie bleiben in jedem Sprachpaket.
+POLNISCH_IMMER = ("3-templates/", "1-start/context.pl.md", "4-without-ai/README.pl.md")
 FEST = 1767225600  # 2026-01-01 00:00:00 UTC, Zeitstempel im Arbeitsbaum-Modus
 PLATZHALTER = "⟨commit⟩"
 STUMM = ("__pycache__/", ".pyc")
@@ -81,36 +89,87 @@ def version(q):
     return json.loads(q.lies("product.json").decode("utf-8"))["version"]
 
 
+def teile(pfad):
+    """('a/setup.pl.md') -> ('a/setup.md', 'pl'), ohne Sprachzusatz -> (pfad, None)."""
+    m = re.match(r"^(.*)\.(en|pl|de)(\.[A-Za-z0-9]+)$", pfad)
+    return (m.group(1) + m.group(3), m.group(2)) if m else (pfad, None)
+
+
+def variante(pfad, sprache):
+    basis, punkt, endung = pfad.rpartition(".")
+    return "%s.%s.%s" % (basis, sprache, endung) if punkt else None
+
+
+def quelle_fuer(q, pfad, sprache):
+    v = variante(pfad, sprache)
+    return v if v in q.set else pfad
+
+
+def sprachsatz(q, pfade, sprache):
+    """Name im ZIP -> Quelldatei fuer eine Sprache."""
+    out = {}
+    for p in pfade:
+        basis, eigene = teile(p)
+        if eigene is None:
+            quelle = quelle_fuer(q, p, sprache)
+            out[p] = quelle
+            out[quelle] = quelle  # Verweise auf den Namen mit Sprachzusatz bleiben gueltig
+        elif (eigene == "pl" and p.startswith(POLNISCH_IMMER)) or (eigene == sprache and basis not in q.set):
+            out[p] = p
+    return dict(sorted(out.items()))
+
+
 def dateisatz(q, s, anbieter):
-    """Pfade eines Anbieter-ZIP: immer + Eintraege des Anbieters + Eintraege ohne Anbieter, ohne Ausschluss."""
+    """Pfade eines Anbieters ueber alle Sprachen: immer + Eintraege des Anbieters + Eintraege ohne Anbieter, ohne Ausschluss."""
     aus = set(s.get("ausschluss", []))
     out = set()
-    for a in s["immer"]:
-        if a.endswith("/"):
-            out.update(q.unter(a))
-        elif a in q.set:
-            out.add(a)
-    for e in s["eintraege"]:
-        if e["v"] in (anbieter, "any"):
-            if e.get("dir"):
-                out.update(q.unter(e["p"]))
-            elif e["p"] in q.set:
-                out.add(e["p"])
+    muster = list(s["immer"]) + [e["p"] for e in s["eintraege"] if e["v"] in (anbieter, "any")]
+    for m in muster:
+        for p in ([m.replace("{lang}", l) for l in SPRACHEN] if "{lang}" in m else [m]):
+            if p.endswith("/"):
+                out.update(q.unter(p))
+            elif p in q.set:
+                out.add(p)
+    out.update(v for p in list(out) for v in (variante(p, l) for l in SPRACHEN) if v in q.set)
     return sorted(out - aus)
 
 
-def contents(name, files, ver, stand, anbieter):
-    start = {"copilot": "1-start/setup.en.md", "any": "4-without-ai/README.pl.md"}.get(anbieter, "2-agents/%s/setup.en.md" % anbieter)
-    return "\n".join([
-        "# KAIWA SUITE: package for %s / pakiet %s" % (name, name), "",
-        "This ZIP holds only the files for %s, the files without vendor, the licences and the scripts. README.md describes the whole package, the folders of the other vendors are in the repository https://github.com/mentalpinG-Ops/KAIWA-SUITE." % name, "",
-        "Ten plik ZIP zawiera tylko pliki dla dostawcy %s, pliki bez dostawcy, licencje i skrypty. README.md opisuje caly pakiet, foldery innych dostawcow sa w repozytorium https://github.com/mentalpinG-Ops/KAIWA-SUITE." % name, "",
-        "Start with / zacznij od: %s (Polish / po polsku: setup.pl.md)." % start, "",
-        "Version / wersja: %s, commit %s." % (ver, stand), "",
-        "Tests / testy: python tools/test_package.py (skips parts not in this package / pomija czesci, ktorych nie ma w tym pakiecie).", "",
-        "tools/pdf.py and tools/logo_status.py need files from design/ that are only in the full package. / tools/pdf.py i tools/logo_status.py potrzebuja plikow z design/, ktore sa tylko w pelnym pakiecie.", "",
-        "Files without this file / liczba plikow bez tego pliku: %d" % len(files), "",
-        *["- `" + p + "`" for p in files], ""])
+INHALT = {
+    "en": ("# KAIWA SUITE: package for {name}",
+           "This ZIP holds only the files for {name}, the files without vendor, the licences and the scripts. README.md describes the whole package, the folders of the other vendors are in the repository {repo}.",
+           "Start with: {start}",
+           "Version: {ver}, commit {stand}.",
+           "Tests: python tools/test_package.py (skips parts not in this package).",
+           "tools/pdf.py and tools/logo_status.py need files from design/ that are only in the full package.",
+           "Files with .pl in the name that you did not expect are loaded by the instructions of the assistants, so they are part of every language package.",
+           "Files without this file: {zahl}"),
+    "pl": ("# KAIWA SUITE: pakiet dla {name}",
+           "Ten plik ZIP zawiera tylko pliki dla dostawcy {name}, pliki bez dostawcy, licencje i skrypty. README.md opisuje cały pakiet, foldery innych dostawców są w repozytorium {repo}.",
+           "Zacznij od: {start}",
+           "Wersja: {ver}, commit {stand}.",
+           "Testy: python tools/test_package.py (pomija części, których nie ma w tym pakiecie).",
+           "tools/pdf.py i tools/logo_status.py potrzebują plików z design/, które są tylko w pełnym pakiecie.",
+           "Pliki z .pl w nazwie ładują instrukcje asystentów, dlatego są w każdym pakiecie językowym.",
+           "Liczba plików bez tego pliku: {zahl}"),
+    "de": ("# KAIWA SUITE: Paket für {name}",
+           "Dieses ZIP enthält nur die Dateien für {name}, die Dateien ohne Anbieter, die Lizenzen und die Skripte. README.md beschreibt das ganze Paket, die Ordner der anderen Anbieter liegen im Repository {repo}.",
+           "Beginne mit: {start}",
+           "Version: {ver}, Commit {stand}.",
+           "Tests: python tools/test_package.py (überspringt Teile, die nicht in diesem Paket sind).",
+           "tools/pdf.py und tools/logo_status.py brauchen Dateien aus design/, die nur im vollständigen Paket liegen.",
+           "Dateien mit .pl im Namen laden die Anweisungen an die Assistenten, deshalb liegen sie in jedem Sprachpaket.",
+           "Zahl der Dateien ohne diese Datei: {zahl}"),
+}
+OHNE_ANBIETER = {"en": "no vendor", "pl": "bez dostawcy", "de": "ohne Anbieter"}
+
+
+def contents(anbieter, files, ver, stand, sprache):
+    start = {"copilot": "1-start/setup.%s.md" % sprache, "any": "4-without-ai/README.md"}.get(
+        anbieter, "2-agents/%s/setup.%s.md" % (anbieter, sprache))
+    name = {"copilot": "Microsoft 365 Copilot", "gemini": "Google Gemini", "chatgpt": "ChatGPT", "claude": "Claude",
+            "any": OHNE_ANBIETER[sprache]}[anbieter]
+    werte = dict(name=name, repo="https://github.com/mentalpinG-Ops/KAIWA-SUITE", start=start, ver=ver, stand=stand, zahl=len(files))
+    return "\n\n".join(z.format(**werte) for z in INHALT[sprache]) + "\n\n" + "".join("- `%s`\n" % p for p in files)
 
 
 def zip_bytes(eintraege, zeit):
@@ -155,22 +214,21 @@ def zip_bytes_mit_ordnern(eintraege, zeit):
     return buf.getvalue()
 
 
-def anbieter_zip(q, s, anbieter, ver):
-    files = dateisatz(q, s, anbieter)
+def anbieter_zip(q, s, anbieter, ver, sprache):
+    satz = sprachsatz(q, dateisatz(q, s, anbieter), sprache)
     wurzel = "KAIWA-SUITE-%s/" % anbieter
     eintr = []
-    for p in files:
-        data = q.lies(p)
-        if p == "1-start/first-contact.html" and PLATZHALTER.encode("utf-8") in data:
+    for ziel, quelle in satz.items():
+        data = q.lies(quelle)
+        if quelle.startswith("1-start/first-contact") and PLATZHALTER.encode("utf-8") in data:
             data = data.replace(PLATZHALTER.encode("utf-8"), q.hash.encode("utf-8"))
-        eintr.append((wurzel + p, data))
-    name = {"copilot": "Microsoft 365 Copilot", "gemini": "Google Gemini", "chatgpt": "ChatGPT", "claude": "Claude", "any": "bez dostawcy / any"}[anbieter]
-    eintr.append((wurzel + "ZIP-CONTENTS.md", contents(name, files, ver, q.hash, anbieter).encode("utf-8")))
+        eintr.append((wurzel + ziel, data))
+    eintr.append((wurzel + "ZIP-CONTENTS.md", contents(anbieter, list(satz), ver, q.hash, sprache).encode("utf-8")))
     eintr.sort(key=lambda e: e[0])
-    return zip_bytes(eintr, q.zeit), len(files) + 1
+    return zip_bytes(eintr, q.zeit), len(satz) + 1
 
 
-def paket_zip(q, paket):
+def paket_zip(q, paket, sprache):
     eintr = []
     for ziel, quelle in paket["dateien"]:
         if isinstance(quelle, dict):
@@ -179,7 +237,7 @@ def paket_zip(q, paket):
             text = "---\nname: %s\ndescription: %s\n---\n\n%s" % (kopf["name"], json.dumps(kopf["description"], ensure_ascii=False), body)
             data = text.encode("utf-8")
         else:
-            data = q.lies(quelle)
+            data = q.lies(quelle_fuer(q, quelle, sprache))
         eintr.append((ziel, data))
     if paket.get("form") == "mit-ordnern":
         return zip_bytes_mit_ordnern(eintr, q.zeit), len(eintr)
@@ -192,19 +250,20 @@ def baue(q, ausgabe):
     ver = version(q)
     ausgabe.mkdir(parents=True, exist_ok=True)
     dateien = []
-    for a in ANBIETER:
-        daten, n = anbieter_zip(q, s, a, ver)
-        dateien.append(("KAIWA-SUITE-%s" % a, daten, n))
-    for key in ("copilot-skill", "copilot-plugin", "chatgpt-plugin", "chatgpt-project-kit", "gemini-skill"):
-        daten, n = paket_zip(q, s["pakete"][key])
-        dateien.append((s["pakete"][key]["zip"], daten, n))
+    for sprache in SPRACHEN:
+        for a in ANBIETER:
+            daten, n = anbieter_zip(q, s, a, ver, sprache)
+            dateien.append(("KAIWA-SUITE-%s" % a, sprache, daten, n))
+        for key in PAKETE:
+            daten, n = paket_zip(q, s["pakete"][key], sprache)
+            dateien.append((s["pakete"][key]["zip"], sprache, daten, n))
     summen, manifest = [], []
-    for basis, daten, n in dateien:
-        for name in ("%s-%s.zip" % (basis, ver), "%s.zip" % basis):
+    for basis, sprache, daten, n in dateien:
+        for name in ("%s-%s-%s.zip" % (basis, sprache, ver), "%s-%s.zip" % (basis, sprache)):
             (ausgabe / name).write_bytes(daten)
             h = hashlib.sha256(daten).hexdigest()
             summen.append("%s  %s" % (h, name))
-            manifest.append({"name": name, "bytes": len(daten), "sha256": h, "dateien": n})
+            manifest.append({"name": name, "sprache": sprache, "bytes": len(daten), "sha256": h, "dateien": n})
     (ausgabe / "SHA256SUMS.txt").write_text("\n".join(summen) + "\n", encoding="utf-8", newline="\n")
     m = {"produkt": "KAIWA SUITE", "version": ver, "commit": q.hash, "stand": "robocza / draft", "dateien": manifest}
     (ausgabe / "release-manifest.json").write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -231,15 +290,18 @@ def pruefe(q, ausgabe):
             befunde.append(e["name"] + ": doppelter Eintrag")
         if z.testzip() is not None:
             befunde.append(e["name"] + ": beschaedigt")
-    for a in ANBIETER:
-        z = zipfile.ZipFile(ausgabe / ("KAIWA-SUITE-%s-%s.zip" % (a, ver)))
-        erwartet = set("KAIWA-SUITE-%s/%s" % (a, p) for p in dateisatz(q, s, a)) | {"KAIWA-SUITE-%s/ZIP-CONTENTS.md" % a}
-        if set(z.namelist()) != erwartet:
-            befunde.append("KAIWA-SUITE-%s: Dateimenge weicht vom Satz ab: %s" % (a, sorted(set(z.namelist()) ^ erwartet)[:5]))
-        for n in z.namelist():
-            p = n.split("/", 1)[1]
-            if p != "ZIP-CONTENTS.md" and p != "1-start/first-contact.html" and z.read(n) != q.lies(p):
-                befunde.append("%s: %s weicht von der Quelle ab" % (a, p))
+    for sprache in SPRACHEN:
+        for a in ANBIETER:
+            z = zipfile.ZipFile(ausgabe / ("KAIWA-SUITE-%s-%s-%s.zip" % (a, sprache, ver)))
+            satz = sprachsatz(q, dateisatz(q, s, a), sprache)
+            wurzel = "KAIWA-SUITE-%s/" % a
+            erwartet = set(wurzel + p for p in satz) | {wurzel + "ZIP-CONTENTS.md"}
+            if set(z.namelist()) != erwartet:
+                befunde.append("%s %s: Dateimenge weicht vom Satz ab: %s" % (a, sprache, sorted(set(z.namelist()) ^ erwartet)[:5]))
+                continue
+            for ziel, quelle in satz.items():
+                if not quelle.startswith("1-start/first-contact") and z.read(wurzel + ziel) != q.lies(quelle):
+                    befunde.append("%s %s: %s weicht von der Quelle ab" % (a, sprache, ziel))
     return befunde, m1
 
 

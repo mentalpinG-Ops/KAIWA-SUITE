@@ -24,8 +24,8 @@ from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
-DOKUMENTE = ["README.md", "1-start/*.md", "2-agents/copilot/*/AGENT.md", "2-agents/gemini/*.md",
-             "2-agents/gemini/*/SKILL.md", "2-agents/chatgpt/*.md", "2-agents/chatgpt/*/PROJECT.md", "3-templates/*.md", "DISCLOSURE.md", "4-without-ai/*.md", "design/video-prompt.*.md"]
+DOKUMENTE = ["README*.md", "1-start/*.md", "2-agents/copilot/*/AGENT*.md", "2-agents/gemini/*.md",
+             "2-agents/gemini/*/SKILL.md", "2-agents/chatgpt/*.md", "2-agents/chatgpt/*/PROJECT*.md", "3-templates/*.md", "DISCLOSURE*.md", "4-without-ai/*.md", "design/video-prompt.*.md"]
 BROWSER = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
            r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
            r"C:\Program Files\Google\Chrome\Application\chrome.exe",

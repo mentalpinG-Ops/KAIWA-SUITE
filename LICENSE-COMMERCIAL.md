@@ -1,10 +1,12 @@
-# Licencja komercyjna / Commercial Licence: KAIWA SUITE
+# Commercial Licence: KAIWA SUITE
 
-KAIWA SUITE 26.01, wersja 0.2.3 (robocza / draft), 07.12.2026.
+[Polski](https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/LICENSE-COMMERCIAL.pl.md) · [Deutsch](https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/LICENSE-COMMERCIAL.de.md)
 
-**Copyright © 2026 Denis Pokropski. Wszelkie prawa zastrzeżone poza zakresem licencji publicznej / all rights reserved outside the scope of the public licence.**
+KAIWA SUITE 26.01, version 0.2.3 (draft), 7 December 2026.
 
-Po polsku w skrócie: treść własna pakietu ma dwie licencje. Domyślnie jest dostępna na licencji CC BY-NC-SA 4.0 (plik [`LICENSE`](LICENSE)): do nauki, badań i innego użytku niekomercyjnego bez pytania, z podaniem autora i na tych samych warunkach. Użycie komercyjne treści własnej wymaga osobnej licencji komercyjnej. Udziela jej na piśmie mentalpinG-Ops w imieniu autora i za jego zgodą, po zapytaniu: mentalpingoperator@gmail.com. Foldery `method/prompts/`, `method/protocols/` i `design/fonts/` mają własne licencje i nie są objęte tym dokumentem. Skrót nie zastępuje tekstu poniżej.
+**Copyright © 2026 Denis Pokropski. All rights reserved outside the scope of the public licence.**
+
+The Polish and German versions are translations of this English text and do not replace it.
 
 ---
 

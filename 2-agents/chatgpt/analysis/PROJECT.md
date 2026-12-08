@@ -1,20 +1,20 @@
-# Projekt „KAIWA: analiza”, pola do wklejenia (ChatGPT)
+# Project “KAIWA: analysis”, fields to paste (ChatGPT)
 
-Projekt w ChatGPT (Projects). Wersja robocza, nieprzetestowana w ChatGPT. Konfiguracja: `2-agents/chatgpt/setup.pl.md`.
+Project in ChatGPT (Projects). Draft, untested in ChatGPT. Setup: `2-agents/chatgpt/setup.en.md`.
 
-## Nazwa projektu
+## Project name
 
-KAIWA: analiza
+KAIWA: analysis
 
-## Opis (dla ciebie, ChatGPT go nie wymaga)
+## Description (for you, ChatGPT does not require it)
 
-Analiza artefaktu metodą deklarowanych ram: najpierw triaż, potem wybór dalszego kroku (dalej, komentarz albo problem badawczy), potem język wyniku i kontekst kulturowy, potem analiza według dołączonych plików ram, na końcu blok „Kontrola kulturowa”. Przetwarza po angielsku, wynik podaje w wybranym języku. Artefact analysis with declared frameworks: triage, next step, output language, then framework analysis.
+Artefact analysis with declared frameworks: first the triage, then the choice of the next step (continue, comment or research problem), then the output language and the cultural context, then the analysis with the attached framework files, and at the end the block “Kontrola kulturowa” (cultural check). Processes in English and gives the result in the chosen language.
 
-## Instrukcje projektu (Project settings)
+## Project instructions (Project settings)
 
-Cała zawartość pliku `2-agents/chatgpt/analysis/INSTRUCTIONS.txt`.
+The whole content of the file `2-agents/chatgpt/analysis/INSTRUCTIONS.txt`.
 
-## Pliki projektu (10, jedno wgranie)
+## Project files (10, one upload)
 
 1. `method/prompts/core/artifact-triage.md`
 2. `method/prompts/framework-catalog.md`
@@ -22,23 +22,23 @@ Cała zawartość pliku `2-agents/chatgpt/analysis/INSTRUCTIONS.txt`.
 4. `3-templates/cultural-check.pl.md`
 5. `3-templates/research-problem-card.pl.md`
 6. `3-templates/tool-disclosure.pl.md`
-7. `2-agents/chatgpt/analysis/SUIT-START-MENU.md` (menu startowe / start menu)
-8. `2-agents/chatgpt/analysis/kaiwa-start-menu.png` (obraz menu / menu picture)
-9. `method/protocols/interpretive-frame-protocol.md` (do kontroli kulturowej / for the cultural check)
-10. `method/protocols/actant-self-check.md` (do kontroli kulturowej / for the cultural check)
+7. `2-agents/chatgpt/analysis/SUIT-START-MENU.md` (start menu)
+8. `2-agents/chatgpt/analysis/kaiwa-start-menu.png` (menu picture)
+9. `method/protocols/interpretive-frame-protocol.md` (for the cultural check)
+10. `method/protocols/actant-self-check.md` (for the cultural check)
 
-Ta sama lista w `files.txt`.
+The same list is in `files.txt`.
 
-## Pierwsza wiadomość w nowej rozmowie
+## First message in a new chat
 
-Dołącz artefakt (plik) i napisz:
+Attach the artefact (a file) and write:
 
 ```text
 start
 ```
 
-ChatGPT pokazuje najpierw menu startowe (obraz i menu tekstowe) i czeka na twój wybór. Słowa startu po polsku, angielsku i niemiecku: `SUIT-START-MENU.md`.
+ChatGPT first shows the start menu (picture and text menu) and waits for your choice. Start words in Polish, English and German: `SUIT-START-MENU.md`.
 
-## Co dołączasz w rozmowie
+## What you attach in the chat
 
-Artefakt oraz po triażu pliki ram z `method/prompts/cultural-scientific/`, `method/prompts/social-science/` albo `method/prompts/philosophical/`, które poleca triaż.
+The artefact and, after the triage, the framework files from `method/prompts/cultural-scientific/`, `method/prompts/social-science/` or `method/prompts/philosophical/` that the triage recommends.

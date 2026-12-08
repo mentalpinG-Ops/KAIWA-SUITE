@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl" data-theme="hell" data-mode="sw" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIWA SUITE · ChatGPT · Kroki</title>
+<link rel="icon" href="../design/logo/kaiwa-icon-32.png">
+<link rel="stylesheet" href="../design/fonts/fonts.css">
+<link rel="stylesheet" href="../design/design-system/tokens.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#steps">Przejdź do kroków</a>
+<div class="page">
+  <header class="doc-head">
+    <div class="band" aria-hidden="true"></div>
+    <img id="logo" src="../design/design-system/assets/Logos/kaiwa-icon-dunkel.svg" alt="KAIWA">
+    <div>
+      <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
+      <div class="meta">ChatGPT · pakiet 26.01 · wersja 0.2.3</div>
+    </div>
+    <div class="sticker">wersja beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Język</span><select id="lang">
+        <option value="chatgpt.html" lang="en">English</option>
+        <option value="chatgpt.pl.html" lang="pl" selected>Polski</option>
+        <option value="chatgpt.de.html" lang="de">Deutsch</option>
+      </select></label>
+      <label><span class="vh">Tryb logo</span><select id="mode">
+        <option value="sw">czarno-biały</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="chatgpt.html" lang="en">English</a> <a href="chatgpt.de.html" lang="de">Deutsch</a></noscript>
+    </div>
+  </header>
+  <p class="crumb"><a href="../index.pl.html">Wszyscy asystenci</a></p>
+
+  <section class="stack">
+    <h1>KAIWA SUITE w ChatGPT</h1>
+    <p>Od pobrania ZIP z wtyczką do pierwszego testu w ChatGPT. Wypróbowane tylko częściowo, zobacz <a href="#tst">stan testów</a>.</p>
+  </section>
+
+  <ol class="steps" id="steps">
+<li><h2>Pobierz</h2><p>Pobierz ZIP z wtyczką. To jedna wtyczka z czterema skillami: analiza, mapa kontekstu, źródła i strumień świadomości. Wersja wtyczki 0.2.3-chatgpt.1, 16 ram, bez skryptów i bez narzędzi MCP.</p><div class="dl" data-pkg="chatgpt-plugin" data-label="ZIP z wtyczką (każdy czat)" aria-live="polite">Ładowanie…</div></li>
+<li><h2>Nie rozpakowuj</h2><p>Nie rozpakowuj pliku. Wgrywasz ZIP taki, jaki jest. Ta strona jest napisana dla konta ChatGPT Go.</p></li>
+<li><h2>Zainstaluj</h2><p>Wybierz „Plugins” &gt; „Hinzufügen” (Dodaj) &gt; „Plugin-Archiv hochladen” (Prześlij archiwum wtyczki), potem wskaż ZIP. Nazwy pochodzą z niemieckiego interfejsu (listopad 2026), na twoim koncie mogą być inne.</p><p>Jeśli wtyczka „kaiwa-suite” z wyższym numerem wersji jest już zainstalowana, usuń ją najpierw, inaczej wgranie zostanie odrzucone. Wtyczka ma działać w każdym czacie konta, także w projekcie, i znajdziesz ją w menu plus.</p></li>
+<li><h2>Pierwszy test</h2><ol><li>Otwórz nowy czat, wybierz KAIWA Suite w menu plus, dołącz plik i napisz „start”. ChatGPT powinien najpierw pokazać menu startowe i niczego nie analizować przed twoim wyborem.</li><li>Dla strumienia otwórz kolejny nowy czat, wywołaj skill <code>stream-of-consciousness</code> po nazwie i napisz „start”. ChatGPT powinien uruchomić krótki kod w Pythonie i pokazać „OK”. Sprawdź plik po sesji, samo „OK” niczego nie dowodzi.</li><li>Wpisz dwa zdania testowe, potem „koniec”. Pobierz plik <code>dictation-RRRR-MM-DD-GGMM.xlsx</code> i sprawdź arkusze „entries”, „register” i „tool”.</li></ol></li>
+<li><h2>Znane ograniczenia</h2><ul><li>Wypróbowane tylko częściowo, zobacz <a href="#tst">stan testów</a>. Wszystko, czego tam nie wymieniono, jest nieprzetestowane w ChatGPT.</li><li>Używaj jednego modułu KAIWA na czat.</li><li>Wtyczka nie uruchamia skryptów pakietu. Pliki Excel i skróty pochodzą z kodu, który uruchamia sam ChatGPT, więc sprawdzaj pliki.</li><li>Pobieraj od razu pliki, które tworzy ChatGPT. Nie zakładaj, że zostaną po zakończeniu czatu (niesprawdzone).</li><li>Dla mapy kontekstu na początku sesji ustal, który plik mapy obowiązuje, i dołącz go do czatu.</li><li>Skrót pokazuje, że tekst w pliku nie zmienił się po zapisie. Nie pokazuje, że model przepisał dokładnie.</li><li>Wcześniejsze czaty nie dowodzą pochodzenia. Pochodzenie stoi tylko w kolumnach pliku mapy.</li></ul></li>
+<li><h2>Pomoc</h2><p>Pełna instrukcja: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/2-agents/chatgpt/setup.pl.md">2-agents/chatgpt/setup.pl.md</a>.</p><p>Instrukcja opisuje też dwie inne drogi, Projekt-Set dla projektów tematycznych i cztery osobne projekty.</p><p>Pytania i uwagi: Denis Pokropski, 285421@student.uwr.edu.pl. Udział narzędzi AI opisuje <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.pl.md">DISCLOSURE</a>.</p></li>
+  </ol>
+
+  <section class="stack" aria-labelledby="tst">
+    <h2 id="tst">Stan testów</h2>
+    <p>Wypróbowane (listopad 2026, konto ChatGPT Go): instalacja wtyczki i odnalezienie jej w menu plus z ikoną oraz analiza we wcześniejszej wersji. W tych przebiegach analiza nie trzymała się każdej zasady: brakowało obrazu menu, pominięto jeden krok, kontekst nie został wzięty słowo w słowo, jedną ramę zastosowano bez jej pełnego tekstu. Instrukcje później poprawiono i nie uruchomiono ich ponownie.</p>
+    <p>Niewypróbowane: strumień świadomości, mapa kontekstu, źródła, Projekt-Set, cztery projekty.</p>
+    <p>Uwaga: sprawdzaj każdy plik i każdy skrót, który tworzy ChatGPT.</p>
+  </section>
+
+  <footer class="foot">
+    <span><b>KAIWA</b> · 26.01 · wersja 0.2.3 · <span id="release-stamp">wydanie jeszcze nieopublikowane</span></span>
+    <span>Treści własne na licencji CC BY-NC-SA 4.0, z wyjątkiem <code>method/</code> (CC BY-SA 4.0) i <code>design/fonts/</code> (OFL), zob. <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/LICENSE">LICENSE</a> · Użycie AI: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.pl.md">DISCLOSURE</a> · Uwagi: Denis Pokropski, 285421@student.uwr.edu.pl</span>
+  </footer>
+</div>
+<script src="pages.js"></script>
+</body>
+</html>

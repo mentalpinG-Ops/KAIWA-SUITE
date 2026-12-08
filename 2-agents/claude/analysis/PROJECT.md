@@ -1,20 +1,20 @@
-# Projekt „KAIWA: analiza”, pola do wklejenia (Claude)
+# Project “KAIWA: analysis”, fields to paste (Claude)
 
-Projekt w Claude (Projects, claude.ai, aplikacja desktop niesprawdzona). Wersja robocza, nieprzetestowana w Claude. Konfiguracja: `2-agents/claude/setup.pl.md`.
+Project in Claude (Projects, claude.ai, desktop app unverified). Draft, untested in Claude. Setup: `2-agents/claude/setup.en.md`.
 
-## Nazwa projektu
+## Project name
 
-KAIWA: analiza
+KAIWA: analysis
 
-## Opis (dla ciebie, Claude go nie wymaga)
+## Description (for you, Claude does not require it)
 
-Analiza artefaktu metodą deklarowanych ram: najpierw triaż, potem wybór dalszego kroku (dalej, komentarz albo problem badawczy), potem język wyniku i kontekst kulturowy, potem analiza według dołączonych plików ram, na końcu blok „Kontrola kulturowa”. Przetwarza po angielsku, wynik podaje w wybranym języku. Artefact analysis with declared frameworks: triage, next step, output language, then framework analysis.
+Artefact analysis with declared frameworks: first the triage, then the choice of the next step (continue, comment or research problem), then the output language and the cultural context, then the analysis with the attached framework files, and at the end the block “Kontrola kulturowa” (cultural check). Processes in English and gives the result in the chosen language.
 
-## Instrukcje projektu (Set project instructions)
+## Project instructions (Set project instructions)
 
-Cała zawartość pliku `2-agents/claude/analysis/INSTRUCTIONS.txt`.
+The whole content of the file `2-agents/claude/analysis/INSTRUCTIONS.txt`.
 
-## Pliki projektu (8, wiedza projektu / project knowledge)
+## Project files (8, project knowledge)
 
 1. `method/prompts/core/artifact-triage.md`
 2. `method/prompts/framework-catalog.md`
@@ -22,17 +22,17 @@ Cała zawartość pliku `2-agents/claude/analysis/INSTRUCTIONS.txt`.
 4. `3-templates/cultural-check.pl.md`
 5. `3-templates/research-problem-card.pl.md`
 6. `3-templates/tool-disclosure.pl.md`
-7. `method/protocols/interpretive-frame-protocol.md` (do kontroli kulturowej / for the cultural check)
-8. `method/protocols/actant-self-check.md` (do kontroli kulturowej / for the cultural check)
+7. `method/protocols/interpretive-frame-protocol.md` (for the cultural check)
+8. `method/protocols/actant-self-check.md` (for the cultural check)
 
-Ta sama lista w `files.txt`.
+The same list is in `files.txt`.
 
-## Pierwsza wiadomość w nowej rozmowie
+## First message in a new chat
 
 ```text
-start. Dołączam artefakt: <plik albo tekst>.
+start. I attach the artefact: <file or text>.
 ```
 
-## Co dołączasz w rozmowie
+## What you attach in the chat
 
-Artefakt oraz po triażu pliki ram z `method/prompts/cultural-scientific/`, `method/prompts/social-science/` albo `method/prompts/philosophical/`, które poleca triaż.
+The artefact and, after the triage, the framework files from `method/prompts/cultural-scientific/`, `method/prompts/social-science/` or `method/prompts/philosophical/` that the triage recommends.

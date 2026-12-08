@@ -1,36 +1,36 @@
-# Agent „KAIWA: źródła“, pola do wklejenia
+# Agent “KAIWA: sources”, fields to paste
 
-Pola w Agent Builder w Microsoft 365 Copilot. Limity według Microsoft Learn (sprawdzone 22.11.2026): nazwa 30 znaków, opis 1000 znaków, instrukcje 8000 znaków, do czterech stron internetowych jako wiedza (bez parametrów w adresie, najwyżej dwa poziomy ścieżki). Ta część nie była jeszcze testowana w Copilot.
+Fields in Agent Builder in Microsoft 365 Copilot. Limits according to Microsoft Learn (checked 22 November 2026): name 30 characters, description 1000 characters, instructions 8000 characters, up to four websites as knowledge (no parameters in the address, at most two levels of path). This part has not been tested in Copilot yet.
 
-## Nazwa (Name)
+## Name
 
-KAIWA: źródła
+KAIWA: sources
 
-## Ikona (Icon)
+## Icon
 
-`design/logo/kaiwa-icon-192.png` (PNG, 192 × 192 pikseli, przezroczyste tło)
+`design/logo/kaiwa-icon-192.png` (PNG, 192 × 192 pixels, transparent background)
 
-## Opis (Description)
+## Description
 
-Szuka literatury naukowej w otwartym dostępie według protokołu źródeł: każde trafienie z poziomem weryfikacji, brak trafień zapisany jako brak w danym wyszukiwaniu, agent ma niczego nie wymyślać. Tabela pasuje do arkusza „zrodla” w Excel. Finds open access literature with a verification level for every hit.
+Searches for open access scholarly literature by the source protocol: every hit with a verification level, no hits recorded as none in that search, the agent is to invent nothing. The table fits the sheet “zrodla” in Excel.
 
-## Instrukcje (Instructions)
+## Instructions
 
-Cała zawartość pliku `INSTRUCTIONS.txt` w tym folderze.
+The whole content of the file `INSTRUCTIONS.txt` in this folder.
 
-## Wiedza (Knowledge)
+## Knowledge
 
-Strony internetowe (propozycja, do przetestowania):
+Websites (a proposal, to be tested):
 
 1. https://doaj.org
 2. https://bibliotekanauki.pl
 3. https://core.ac.uk
 4. https://zenodo.org
 
-Wyszukiwanie przez te strony korzysta z indeksu Bing, nie z ich własnych katalogów, więc może pomijać treści ładowane dynamicznie (wniosek, niesprawdzone). Administrator uczelni może wyłączyć wyszukiwanie w sieci, a agent nie dostaje wtedy komunikatu o błędzie. Dlatego instrukcje mają drogi zapasowe.
+Searching through these sites uses the Bing index, not their own catalogues, so it can miss content that is loaded dynamically (an inference, unverified). A university administrator can switch off web search, and the agent then gets no error message. That is why the instructions have fallback ways.
 
-## Podpowiedzi startowe (Starter prompts)
+## Starter prompts
 
-1. Tytuł: Szukaj. Tekst: szukam literatury do tematu
-2. Tytuł: Z karty. Tekst: szukaj do dołączonej karty problemu badawczego
-3. Tytuł: Do Excela. Tekst: zapisz tabelę jako plik Excel
+1. Title: Search. Text: I am looking for literature on a topic
+2. Title: From the card. Text: search for the attached research problem card
+3. Title: To Excel. Text: save the table as an Excel file

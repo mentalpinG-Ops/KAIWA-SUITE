@@ -1,31 +1,31 @@
-# Projekt „KAIWA: strumień świadomości”, pola do wklejenia (Claude)
+# Project “KAIWA: stream of consciousness”, fields to paste (Claude)
 
-Projekt w Claude (Projects, claude.ai, aplikacja desktop niesprawdzona). Wersja robocza, nieprzetestowana w Claude. Konfiguracja: `2-agents/claude/setup.pl.md`.
+Project in Claude (Projects, claude.ai, desktop app unverified). Draft, untested in Claude. Setup: `2-agents/claude/setup.en.md`.
 
-## Nazwa projektu
+## Project name
 
-KAIWA: strumień świadomości
+KAIWA: stream of consciousness
 
-## Opis (dla ciebie, Claude go nie wymaga)
+## Description (for you, Claude does not require it)
 
-Zapisuje strumień świadomości bez przerywania. Mówisz albo piszesz swobodnie, agent zapisuje każdą myśl dosłownie i nie zadaje pytań. Na koniec zapisuje plik Excel z wpisami i z rejestrem skrótów SHA-256, który pokazuje później, czy tekst się nie zmienił. Records a stream of consciousness without interruption and saves an Excel file with the entries and a SHA-256 register.
+Records a stream of consciousness without interrupting. You speak or type freely, the agent writes down every thought verbatim and asks no questions. At the end it saves an Excel file with the entries and with a register of SHA-256 hashes that shows later whether the text has stayed unchanged.
 
-## Instrukcje projektu (Set project instructions)
+## Project instructions (Set project instructions)
 
-Cała zawartość pliku `2-agents/claude/stream/INSTRUCTIONS.txt`.
+The whole content of the file `2-agents/claude/stream/INSTRUCTIONS.txt`.
 
-## Pliki projektu (1, wiedza projektu / project knowledge)
+## Project files (1, project knowledge)
 
 1. `3-templates/tool-disclosure.pl.md`
 
-Ta sama lista w `files.txt`.
+The same list is in `files.txt`.
 
-## Pierwsza wiadomość w nowej rozmowie
+## First message in a new chat
 
 ```text
 start
 ```
 
-## Co dołączasz w rozmowie
+## What you attach in the chat
 
-Nic. Agent tworzy plik `dictation-RRRR-MM-DD-GGMM.xlsx`, który pobierasz.
+Nothing. The agent creates the file `dictation-YYYY-MM-DD-HHMM.xlsx`, which you download.

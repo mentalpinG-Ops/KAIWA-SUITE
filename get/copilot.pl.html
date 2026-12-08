@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl" data-theme="hell" data-mode="sw" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIWA SUITE · Microsoft 365 Copilot · Kroki</title>
+<link rel="icon" href="../design/logo/kaiwa-icon-32.png">
+<link rel="stylesheet" href="../design/fonts/fonts.css">
+<link rel="stylesheet" href="../design/design-system/tokens.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#steps">Przejdź do kroków</a>
+<div class="page">
+  <header class="doc-head">
+    <div class="band" aria-hidden="true"></div>
+    <img id="logo" src="../design/design-system/assets/Logos/kaiwa-icon-dunkel.svg" alt="KAIWA">
+    <div>
+      <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
+      <div class="meta">Microsoft 365 Copilot · pakiet 26.01 · wersja 0.2.3</div>
+    </div>
+    <div class="sticker">wersja beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Język</span><select id="lang">
+        <option value="copilot.html" lang="en">English</option>
+        <option value="copilot.pl.html" lang="pl" selected>Polski</option>
+        <option value="copilot.de.html" lang="de">Deutsch</option>
+      </select></label>
+      <label><span class="vh">Tryb logo</span><select id="mode">
+        <option value="sw">czarno-biały</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="copilot.html" lang="en">English</a> <a href="copilot.de.html" lang="de">Deutsch</a></noscript>
+    </div>
+  </header>
+  <p class="crumb"><a href="../index.pl.html">Wszyscy asystenci</a></p>
+
+  <section class="stack">
+    <h1>KAIWA SUITE w Microsoft 365 Copilot</h1>
+    <p>Od pobrania do działającego agenta w Copilot Chat w sześciu krokach. Wersja robocza, w większości nieprzetestowana.</p>
+  </section>
+
+  <ol class="steps" id="steps">
+<li><h2>Pobierz</h2><p>To pakiet do rozpakowania. Jego teksty wklejasz do agenta w Copilot Chat.</p><div class="dl" data-pkg="copilot" data-label="Pakiet do rozpakowania (nie do wgrywania)" aria-live="polite">Ładowanie…</div></li>
+<li><h2>Rozpakuj</h2><p>Rozpakuj plik ZIP do wybranego folderu. Windows: prawy przycisk, „Wyodrębnij wszystko”. Mac: dwukrotne kliknięcie. Powstaje jeden folder <code>KAIWA-SUITE-copilot</code>. Wszystkie ścieżki na tej stronie zaczynają się w tym folderze.</p></li>
+<li><h2>Utwórz agenta</h2><div class="warn" role="note"><p><strong>Nie przeciągaj pliku ZIP do okna czatu.</strong> Copilot Chat nie przyjmuje ZIP jako załącznika („Format wird nicht unterstützt” w niemieckim interfejsie). Najpierw rozpakuj.</p></div><p>Potrzebujesz konta uczelnianego z dostępem do Microsoft 365 Copilot Chat. Licencja Copilot nie jest potrzebna. Nazwy przycisków zależą od języka interfejsu.</p><ol><li>Otwórz Copilot w przeglądarce, wybierz „Plug-Ins”, potem „Add” (Hinzufügen) i „New agent” (Neuer Agent). Pozycja „Agents” po lewej z „New agent” pochodzi z dokumentacji Microsoft (niesprawdzone).</li><li>Wybierz ręczną konfigurację („Configure”).</li><li>Otwórz <code>2-agents/copilot/stream/AGENT.md</code>. Wklej nazwę, opis i podpowiedzi startowe do ich pól.</li><li>Jako ikonę wgraj <code>design/logo/kaiwa-icon-192.png</code> (PNG, najwyżej 192 × 192 pikseli i 1 MB).</li><li>Wklej całą zawartość <code>2-agents/copilot/stream/INSTRUCTIONS.txt</code> do instrukcji. Plik jest po angielsku celowo, bo to prompt dla modelu.</li><li>Nie dodawaj nic w wiedzy. Zapisz agenta („Create”).</li><li>Zrób to samo dla trzech pozostałych agentów z folderów <code>map</code>, <code>analysis</code> i <code>sources</code> w <code>2-agents/copilot/</code>.</li></ol></li>
+<li><h2>Pierwszy test</h2><ol><li>Otwórz agenta. Zacznij rozmowę w polu z nazwą agenta. Jeśli pole mówi tylko „Copilot”, jesteś poza agentem i jego zasady nie działają.</li><li>Napisz „start”. Agent powinien pokazać krótki kod i wynik „OK”. To sugeruje, że uruchamia kod. Sprawdź plik po sesji, samo „OK” niczego nie dowodzi.</li><li>Powiedz lub wpisz dwa zdania, potem „end” (albo „koniec”). Agent pokazuje listę tematów i nazwę pliku Excel. Plik trafia do OneDrive, do folderu Copilot (Microsoft tego nie potwierdza).</li></ol></li>
+<li><h2>Znane ograniczenia</h2><ul><li>Wypróbowane tylko częściowo, zobacz <a href="#tst">stan testów</a>. Wszystko, czego tam nie wymieniono, jest nieprzetestowane w Copilot.</li><li>Sprawdzenie mapy w agencie nie jest pewne: agent może napisać własny kod albo go nie uruchomić i przeoczyć zmianę. Pewne jest tylko sprawdzenie na własnym komputerze: <code>python tools/context.py sprawdz &lt;plik mapy&gt;</code>.</li><li>Copilot pokazuje podpowiedzi pod odpowiedziami. Nie pochodzą z pakietu. Nie klikaj ich podczas zapisu, tekst zostałby wpisem.</li><li>Plik Excel z Copilot ma we właściwościach imię i nazwisko właściciela konta. Sprawdź to, zanim go komuś przekażesz.</li><li>Copilot Chat bez licencji ma limity użycia. Microsoft nie podaje liczb. Długa sesja jest mniej pewna: zakończ ją po dwudziestu wpisach.</li></ul></li>
+<li><h2>Pomoc</h2><p>Pełna instrukcja: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/1-start/setup.pl.md">1-start/setup.pl.md</a>.</p><p>Pytania i uwagi: Denis Pokropski, 285421@student.uwr.edu.pl. Udział narzędzi AI opisuje <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.pl.md">DISCLOSURE</a>.</p></li>
+  </ol>
+
+  <section class="stack" aria-labelledby="tst">
+    <h2 id="tst">Stan testów</h2>
+    <p>Wypróbowane (październik i listopad 2026, konto uczelniane): zbudowanie agenta i pierwszy test agenta strumienia, bez protokołu.</p>
+    <p>Niewypróbowane: mapa kontekstu, analiza i źródła w tej postaci.</p>
+    <p>Uwaga: dla mapy kontekstu pewne jest tylko sprawdzenie na własnym komputerze, a pliki Excel zawierają imię i nazwisko właściciela konta.</p>
+  </section>
+
+  <footer class="foot">
+    <span><b>KAIWA</b> · 26.01 · wersja 0.2.3 · <span id="release-stamp">wydanie jeszcze nieopublikowane</span></span>
+    <span>Treści własne na licencji CC BY-NC-SA 4.0, z wyjątkiem <code>method/</code> (CC BY-SA 4.0) i <code>design/fonts/</code> (OFL), zob. <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/LICENSE">LICENSE</a> · Użycie AI: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.pl.md">DISCLOSURE</a> · Uwagi: Denis Pokropski, 285421@student.uwr.edu.pl</span>
+  </footer>
+</div>
+<script src="pages.js"></script>
+</body>
+</html>

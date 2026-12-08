@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" data-theme="hell" data-mode="sw" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIWA SUITE · Google Gemini · Schritte</title>
+<link rel="icon" href="../design/logo/kaiwa-icon-32.png">
+<link rel="stylesheet" href="../design/fonts/fonts.css">
+<link rel="stylesheet" href="../design/design-system/tokens.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#steps">Zu den Schritten springen</a>
+<div class="page">
+  <header class="doc-head">
+    <div class="band" aria-hidden="true"></div>
+    <img id="logo" src="../design/design-system/assets/Logos/kaiwa-icon-dunkel.svg" alt="KAIWA">
+    <div>
+      <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
+      <div class="meta">Google Gemini · Paket 26.01 · Version 0.2.3</div>
+    </div>
+    <div class="sticker">beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Sprache</span><select id="lang">
+        <option value="gemini.html" lang="en">English</option>
+        <option value="gemini.pl.html" lang="pl">Polski</option>
+        <option value="gemini.de.html" lang="de" selected>Deutsch</option>
+      </select></label>
+      <label><span class="vh">Logo-Modus</span><select id="mode">
+        <option value="sw">schwarzweiß</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="gemini.html" lang="en">English</a> <a href="gemini.pl.html" lang="pl">Polski</a></noscript>
+    </div>
+  </header>
+  <p class="crumb"><a href="../index.de.html">Alle Assistenten</a></p>
+
+  <section class="stack">
+    <h1>KAIWA SUITE in Google Gemini</h1>
+    <p>Vom Herunterladen des Skill-ZIP bis zum ersten Test in Gemini. Nur teilweise erprobt, siehe <a href="#tst">Teststand</a>.</p>
+  </section>
+
+  <ol class="steps" id="steps">
+<li><h2>Herunterladen</h2><p>Lade das Skill-ZIP herunter. Das ist die Datei, die du bei Gemini hochlädst, siehe <a href="#skl">Skill zum Hochladen</a>.</p><div class="dl" data-pkg="gemini-skill" data-label="Skill-ZIP (für Skills &gt; Upload)" aria-live="polite">Wird geladen…</div></li>
+<li><h2>Nicht entpacken</h2><p>Entpacke die Datei nicht. Du lädst das ZIP so hoch, wie es ist. Du brauchst ein Google-Konto mit Zugang zu Gemini. Google nennt für Skills ein Alter ab 18 Jahren (Hilfeseite von Google zu Skills, gelesen am 26.11.2026).</p></li>
+<li><h2>Hochladen und aktivieren</h2><p>Öffne in der Gemini-Web-App „Skills“, dann „Erstellen“ und „Hochladen“, wähle das ZIP, dann „Öffnen“, „Hochladen“ und „Erstellen“. Prüfe, ob der Skill <code>kaiwa-suite</code> aktiv ist. Google nimmt eine Datei <code>SKILL.md</code>, einen Ordner oder ein ZIP mit <code>SKILL.md</code> im Hauptordner an, bis 100 MB (<a href="https://support.google.com/gemini/answer/17094296?hl=en">Hilfeseite von Google zu Skills</a>, gelesen am 26.11.2026). Die Menünamen sind die, die der Herausgeber gesehen hat, in deinem Konto können sie anders lauten.</p></li>
+<li><h2>Erster Test</h2><ol><li>Öffne einen neuen Chat, nutze den Skill und schreibe „start“. Die Anweisungen verlangen von Gemini, die vier Module zu zeigen und dir die Wahl zu lassen. Die Analyse führt keinen Code aus.</li><li>Für den Bewusstseinsstrom und die Karte verlangen die Anweisungen von Gemini, eine kurze Prüfung in Python auszuführen und „OK“ auszugeben. Gemini hat gemeldet, dass es im Chat mit dem Skill keinen Code ausführen kann (eine Aussage des Modells). Ohne Code muss es sagen, dass dieser Chat keine Hashes berechnet, darf kein „OK“ ausgeben und keinen Hash erfinden. Dein erster Test zeigt, was dein Konto tut.</li><li>Gib zwei Testsätze ein und schreibe „end“. Mit Code prüfst du die Themenliste, die Excel-Datei zum Herunterladen, die Zeile „Narzędzie“ und die Fußzeile mit der Version. Ohne Code gibt es keine Datei: Der Bewusstseinsstrom liefert eine Markdown-Tabelle mit den wörtlichen Texten und eine Zeile, dass weder Datei noch Hash existieren, die Karte speichert nichts.</li></ol></li>
+<li><h2>Bekannte Grenzen</h2><ul><li>Nur teilweise erprobt, siehe <a href="#tst">Teststand</a>. Alles, was dort nicht genannt ist, ist in Gemini nicht getestet.</li><li>Ohne Codeausführung entstehen durch Gemini weder Hashes noch eine Excel-Datei, prüfe also, was es behauptet.</li><li>In manchen Regionen (auch in Teilen des EWR) und in verwalteten Workspace-Mandanten können Skills, Drive-Erweiterungen oder die Codeausführung abgeschaltet sein (ungeprüft).</li><li>Dateien, die der Code-Interpreter erzeugt, musst du von Hand aus der Antwort im Chat herunterladen (ungeprüft).</li><li>Ein Hash zeigt, dass sich der Text in der Datei nach der Aufzeichnung nicht verändert hat. Er zeigt nicht, dass das Modell deine Worte genau übernommen hat. Lies die Datei nach jeder Sitzung einmal durch.</li><li>Beende eine Aufzeichnung nach zwanzig Einträgen.</li></ul></li>
+<li><h2>Hilfe</h2><p>Die vollständige Anleitung: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/2-agents/gemini/setup.de.md">2-agents/gemini/setup.de.md</a>.</p><p>Diese Seite bietet nur das Skill-ZIP an. Die Anleitung beschreibt auch andere Wege (Chat mit Anhang, Gem, Skripte auf deinem Rechner). Keiner davon wurde geprüft.</p><p>Fragen und Befunde: Denis Pokropski, 285421@student.uwr.edu.pl. Welche KI-Werkzeuge an dem Paket mitgewirkt haben, steht in <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.de.md">DISCLOSURE</a>.</p></li>
+  </ol>
+
+  <section class="stack" aria-labelledby="tst">
+    <h2 id="tst">Teststand</h2>
+    <p>Erprobt (November 2026): Hochladen, Aktivieren und die Analyse mit einem Skill gleicher Struktur sowie der Beginn einer Strom-Sitzung mit einer früheren Version.</p>
+    <p>Nicht erprobt: das Ende einer Strom-Sitzung, Kontextkarte, Quellen, der Weg über ein Gem.</p>
+    <p>Achtung: Gemini hat gemeldet, dass es im Chat mit dem Skill keinen Code ausführen kann (eine Aussage des Modells). Dann gibt es weder Hashes noch eine Excel-Datei. Verlass dich nicht auf die Behauptung, etwas sei gespeichert worden.</p>
+  </section>
+
+  <section class="stack" aria-labelledby="skl">
+    <h2 id="skl">Skill zum Hochladen</h2>
+    <p>Ein Skill mit den vier Modulen, den 16 Theorierahmen und den Protokollen. <code>SKILL.md</code> liegt im Hauptordner des ZIP, der Skill heißt <code>kaiwa-suite</code>. Das ZIP enthält Dateien mit <code>.md</code> und <code>.txt</code> sowie ein Symbol, <code>kaiwa-icon-192.png</code>, und keine Skripte.</p>
+    <p>Um den Skill später zu ändern, lade den ganzen Skill erneut hoch. Nicht im Skill: die Skripte des Pakets und <code>registers.xlsx</code>. Sie liegen im Repository, für deinen Rechner.</p>
+  </section>
+
+  <footer class="foot">
+    <span><b>KAIWA</b> · 26.01 · Version 0.2.3 · <span id="release-stamp">Release noch nicht veröffentlicht</span></span>
+    <span>Eigene Inhalte unter CC BY-NC-SA 4.0, ausgenommen <code>method/</code> (CC BY-SA 4.0) und <code>design/fonts/</code> (OFL), siehe <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/LICENSE">LICENSE</a> · KI-Einsatz: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.de.md">DISCLOSURE</a> · Rückmeldungen: Denis Pokropski, 285421@student.uwr.edu.pl</span>
+  </footer>
+</div>
+<script src="pages.js"></script>
+</body>
+</html>

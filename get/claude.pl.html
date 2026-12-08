@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl" data-theme="hell" data-mode="sw" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIWA SUITE · Claude · Kroki</title>
+<link rel="icon" href="../design/logo/kaiwa-icon-32.png">
+<link rel="stylesheet" href="../design/fonts/fonts.css">
+<link rel="stylesheet" href="../design/design-system/tokens.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#steps">Przejdź do kroków</a>
+<div class="page">
+  <header class="doc-head">
+    <div class="band" aria-hidden="true"></div>
+    <img id="logo" src="../design/design-system/assets/Logos/kaiwa-icon-dunkel.svg" alt="KAIWA">
+    <div>
+      <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
+      <div class="meta">Claude · pakiet 26.01 · wersja 0.2.3</div>
+    </div>
+    <div class="sticker">wersja beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Język</span><select id="lang">
+        <option value="claude.html" lang="en">English</option>
+        <option value="claude.pl.html" lang="pl" selected>Polski</option>
+        <option value="claude.de.html" lang="de">Deutsch</option>
+      </select></label>
+      <label><span class="vh">Tryb logo</span><select id="mode">
+        <option value="sw">czarno-biały</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="claude.html" lang="en">English</a> <a href="claude.de.html" lang="de">Deutsch</a></noscript>
+    </div>
+  </header>
+  <p class="crumb"><a href="../index.pl.html">Wszyscy asystenci</a></p>
+
+  <section class="stack">
+    <h1>KAIWA SUITE w Claude</h1>
+    <p>Od pobrania do projektów w claude.ai albo skilli w Claude Code. Wersja robocza, nieprzetestowana w Claude.</p>
+  </section>
+
+  <ol class="steps" id="steps">
+<li><h2>Pobierz</h2><p>To pakiet dla Claude: projekty dla claude.ai i skille dla Claude Code.</p><div class="dl" data-pkg="claude" data-label="Pakiet Claude do rozpakowania" aria-live="polite">Ładowanie…</div></li>
+<li><h2>Rozpakuj</h2><p>Rozpakuj plik ZIP do wybranego folderu. Windows: prawy przycisk, „Wyodrębnij wszystko”. Mac: dwukrotne kliknięcie. Powstaje jeden folder <code>KAIWA-SUITE-claude</code>. Wszystkie ścieżki na tej stronie zaczynają się w tym folderze.</p></li>
+<li><h2>Wybierz drogę i skonfiguruj</h2><p>Droga A wymaga tylko przeglądarki i pasuje większości osób. Droga B jest dla osób, które już używają Claude Code, programu uruchamiającego Claude w terminalu na twoim komputerze.</p><h3>Droga A: projekty w claude.ai</h3><p>Potrzebujesz konta Claude. Ustawienie „Code execution and file creation” musi być włączone (Settings, Capabilities), inaczej nie powstaną pliki Excel.</p><ol><li>W claude.ai utwórz nowy projekt i nadaj mu nazwę z <code>2-agents/claude/stream/PROJECT.md</code> (aplikacja desktop powinna oferować to samo, niesprawdzone).</li><li>Wybierz „Set project instructions” (nazwa niesprawdzona) i wklej całą zawartość <code>INSTRUCTIONS.txt</code> z tego samego folderu.</li><li>Dodaj pliki z <code>files.txt</code> do wiedzy projektu.</li><li>Rozpocznij nowy czat pierwszą wiadomością z <code>PROJECT.md</code>. Powtórz dla <code>map</code>, <code>analysis</code> i <code>sources</code>.</li></ol><h3>Droga B: skille w Claude Code</h3><ol><li>Otwórz terminal w rozpakowanym folderze (z <code>README.md</code>). Potrzebujesz też Pythona 3.8 lub nowszego i <code>pip install openpyxl</code>.</li><li>Skopiuj cztery foldery z <code>2-agents/claude/code/</code> do <code>.claude/skills/</code> tego folderu, tak aby istniał <code>.claude/skills/kaiwa-stream/SKILL.md</code>. Folder o nazwie zaczynającej się od kropki może być ukryty w menedżerze plików.</li><li>Uruchom Claude Code w tym folderze i napisz na przykład <code>/kaiwa-stream</code>.</li></ol></li>
+<li><h2>Pierwszy test</h2><ol><li>W module „strumień świadomości” napisz „start”. Claude powinien uruchomić krótki kod w Pythonie i pokazać „OK”. Sprawdź plik po sesji, samo „OK” niczego nie dowodzi.</li><li>Wpisz dwa zdania testowe, potem „koniec”. Sprawdź plik <code>dictation-RRRR-MM-DD-GGMM.xlsx</code> i jego arkusze „entries”, „register” i „tool”.</li></ol></li>
+<li><h2>Znane ograniczenia</h2><ul><li>Wszystkie moduły są robocze i nieprzetestowane w Claude. Skille są dla Claude Code, w claude.ai używaj projektów.</li><li>Pobieraj od razu pliki, które Claude tworzy w czacie (niesprawdzone, czy zostają).</li><li>Skrót pokazuje, że tekst w pliku nie zmienił się po zapisie. Nie pokazuje, że model przepisał dokładnie.</li><li>To, co Claude pamięta z wcześniejszych czatów, nie dowodzi pochodzenia.</li></ul></li>
+<li><h2>Pomoc</h2><p>Pełna instrukcja: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/2-agents/claude/setup.pl.md">2-agents/claude/setup.pl.md</a>.</p><p>Pytania i uwagi: Denis Pokropski, 285421@student.uwr.edu.pl. Udział narzędzi AI opisuje <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.pl.md">DISCLOSURE</a>.</p></li>
+  </ol>
+
+  <section class="stack" aria-labelledby="tst">
+    <h2 id="tst">Stan testów</h2>
+    <p>Niewypróbowane w Claude.</p>
+  </section>
+
+  <footer class="foot">
+    <span><b>KAIWA</b> · 26.01 · wersja 0.2.3 · <span id="release-stamp">wydanie jeszcze nieopublikowane</span></span>
+    <span>Treści własne na licencji CC BY-NC-SA 4.0, z wyjątkiem <code>method/</code> (CC BY-SA 4.0) i <code>design/fonts/</code> (OFL), zob. <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/LICENSE">LICENSE</a> · Użycie AI: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.pl.md">DISCLOSURE</a> · Uwagi: Denis Pokropski, 285421@student.uwr.edu.pl</span>
+  </footer>
+</div>
+<script src="pages.js"></script>
+</body>
+</html>

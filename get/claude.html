@@ -3,39 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KAIWA SUITE · Claude · Steps / Kroki</title>
+<title>KAIWA SUITE · Claude · Steps</title>
 <link rel="icon" href="../design/logo/kaiwa-icon-32.png">
 <link rel="stylesheet" href="../design/fonts/fonts.css">
 <link rel="stylesheet" href="../design/design-system/tokens.css">
 <link rel="stylesheet" href="pages.css">
 </head>
 <body>
-<a class="skip" href="#steps">Skip to the steps <span class="alt">/ przejdź do kroków</span></a>
+<a class="skip" href="#steps">Skip to the steps</a>
 <div class="page">
   <header class="doc-head">
     <div class="band" aria-hidden="true"></div>
     <img id="logo" src="../design/design-system/assets/Logos/kaiwa-icon-dunkel.svg" alt="KAIWA">
     <div>
       <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
-      <div class="meta">Claude · package 26.01 · version 0.2.3 <span class="alt">/ pakiet 26.01 · wersja 0.2.3</span></div>
+      <div class="meta">Claude · package 26.01 · version 0.2.3</div>
     </div>
-    <div class="sticker">beta / wersja beta</div>
+    <div class="sticker">beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Language</span><select id="lang">
+        <option value="claude.html" lang="en" selected>English</option>
+        <option value="claude.pl.html" lang="pl">Polski</option>
+        <option value="claude.de.html" lang="de">Deutsch</option>
+      </select></label>
+      <label><span class="vh">Logo mode</span><select id="mode">
+        <option value="sw">black &amp; white</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="claude.pl.html" lang="pl">Polski</a> <a href="claude.de.html" lang="de">Deutsch</a></noscript>
+    </div>
   </header>
-  <p class="crumb"><a href="../index.html">All assistants <span class="alt">/ wszyscy asystenci</span></a></p>
+  <p class="crumb"><a href="../index.html">All assistants</a></p>
 
   <section class="stack">
-    <h1>KAIWA SUITE in Claude <span class="alt">/ KAIWA SUITE w Claude</span></h1>
-    <p>From the download to projects in claude.ai or skills in Claude Code. Draft, untested in Claude. <span class="alt">Od pobrania do projektów w claude.ai albo skilli w Claude Code. Wersja robocza, nieprzetestowana w Claude.</span></p>
+    <h1>KAIWA SUITE in Claude</h1>
+    <p>From the download to projects in claude.ai or skills in Claude Code. Draft, untested in Claude.</p>
   </section>
 
   <ol class="steps" id="steps">
-<li><h2>Download <span class="alt">Pobierz</span></h2><p>This is the bundle for Claude: projects for claude.ai and skills for Claude Code. <span class="alt">To pakiet dla Claude: projekty dla claude.ai i skille dla Claude Code.</span></p><div class="dl" data-pkg="claude" aria-live="polite" data-nolang>Loading… / ładowanie…</div></li>
-<li><h2>Unpack <span class="alt">Rozpakuj</span></h2><p>Unpack the ZIP file into a folder of your choice. Windows: right-click the file, then “Extract all”. Mac: double-click the file. You get one folder named <code>KAIWA-SUITE-claude</code>. All paths on this page start in that folder. <span class="alt">Rozpakuj plik ZIP do wybranego folderu. Windows: prawy przycisk, „Wyodrębnij wszystko”. Mac: dwukrotne kliknięcie. Powstaje jeden folder <code>KAIWA-SUITE-claude</code>. Wszystkie ścieżki na tej stronie zaczynają się w tym folderze.</span></p></li>
-<li><h2>Choose a way and set it up <span class="alt">Wybierz drogę i skonfiguruj</span></h2><p>Way A needs only a browser and suits most people. Way B is for people who already use Claude Code, a program that runs Claude in a terminal on your computer. <span class="alt">Droga A wymaga tylko przeglądarki i pasuje większości osób. Droga B jest dla osób, które już używają Claude Code, programu uruchamiającego Claude w terminalu.</span></p><h3>Way A: projects in claude.ai <span class="alt">/ droga A: projekty w claude.ai</span></h3><p>You need a Claude account. The setting “Code execution and file creation” must be on (Settings, Capabilities), otherwise the Excel files cannot be created. <span class="alt">Potrzebujesz konta Claude. Ustawienie „Code execution and file creation” musi być włączone (Settings, Capabilities), inaczej nie powstaną pliki Excel.</span></p><ol><li>In claude.ai create a new project and give it the name from <code>2-agents/claude/stream/PROJECT.md</code> (the desktop app should offer the same, unverified). <span class="alt">W claude.ai utwórz nowy projekt i nadaj mu nazwę z <code>2-agents/claude/stream/PROJECT.md</code> (aplikacja desktop powinna oferować to samo, niesprawdzone).</span></li><li>Choose “Set project instructions” (button name unverified) and paste the whole content of <code>INSTRUCTIONS.txt</code> from the same folder. <span class="alt">Wybierz „Set project instructions” (nazwa niesprawdzona) i wklej całą zawartość <code>INSTRUCTIONS.txt</code> z tego samego folderu.</span></li><li>Add the files listed in <code>files.txt</code> to the project knowledge. <span class="alt">Dodaj pliki z <code>files.txt</code> do wiedzy projektu.</span></li><li>Start a new chat in the project with the first message from <code>PROJECT.md</code>. Repeat for <code>map</code>, <code>analysis</code> and <code>sources</code>. <span class="alt">Rozpocznij nowy czat pierwszą wiadomością z <code>PROJECT.md</code>. Powtórz dla <code>map</code>, <code>analysis</code> i <code>sources</code>.</span></li></ol><h3>Way B: skills in Claude Code <span class="alt">/ droga B: skille w Claude Code</span></h3><ol><li>Open a terminal in the unpacked folder (the one with <code>README.md</code>). You also need Python 3.8 or newer and <code>pip install openpyxl</code>. <span class="alt">Otwórz terminal w rozpakowanym folderze (z <code>README.md</code>). Potrzebujesz też Pythona 3.8 lub nowszego i <code>pip install openpyxl</code>.</span></li><li>Copy the four folders from <code>2-agents/claude/code/</code> into <code>.claude/skills/</code> of that folder, so that <code>.claude/skills/kaiwa-stream/SKILL.md</code> exists. A folder whose name starts with a dot may be hidden in your file manager. <span class="alt">Skopiuj cztery foldery z <code>2-agents/claude/code/</code> do <code>.claude/skills/</code> tego folderu, tak aby istniał <code>.claude/skills/kaiwa-stream/SKILL.md</code>.</span></li><li>Start Claude Code in that folder and write for example <code>/kaiwa-stream</code>. <span class="alt">Uruchom Claude Code w tym folderze i napisz na przykład <code>/kaiwa-stream</code>.</span></li></ol></li>
-<li><h2>First test <span class="alt">Pierwszy test</span></h2><ol><li>In the module “stream of consciousness” write “start”. Claude should run a short piece of Python code and show “OK”. Check the file after the session, the “OK” alone proves nothing. <span class="alt">W module „strumień świadomości” napisz „start”. Claude powinien uruchomić krótki kod w Pythonie i pokazać „OK”. Sprawdź plik po sesji.</span></li><li>Enter two test sentences, then write “koniec” (end). Check the file <code>dictation-YYYY-MM-DD-HHMM.xlsx</code> and its sheets “entries”, “register” and “tool”. <span class="alt">Wpisz dwa zdania testowe, potem „koniec”. Sprawdź plik <code>dictation-RRRR-MM-DD-GGMM.xlsx</code> i jego arkusze.</span></li></ol></li>
-<li><h2>Known limits <span class="alt">Znane ograniczenia</span></h2><ul><li>All modules are drafts and untested in Claude. The skills are written for Claude Code, in claude.ai use the projects. <span class="alt">Wszystkie moduły są robocze i nieprzetestowane w Claude. Skille są dla Claude Code, w claude.ai używaj projektów.</span></li><li>Download files that Claude creates in a chat right away (unverified that they stay). <span class="alt">Pobieraj pliki od razu (niesprawdzone, czy zostają).</span></li><li>A hash shows that the text in the file did not change after it was recorded. It does not show that the model copied your words exactly. <span class="alt">Skrót pokazuje, że tekst w pliku nie zmienił się po zapisie. Nie pokazuje, że model przepisał dokładnie.</span></li><li>What Claude remembers from earlier chats is no proof of provenance. <span class="alt">To, co Claude pamięta z wcześniejszych czatów, nie dowodzi pochodzenia.</span></li></ul></li>
-<li><h2>Help <span class="alt">Pomoc</span></h2><p>The full guide in English: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/2-agents/claude/setup.en.md">2-agents/claude/setup.en.md</a>. In Polish: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/2-agents/claude/setup.pl.md">2-agents/claude/setup.pl.md</a>. <span class="alt">Pełna instrukcja po angielsku i po polsku, linki wyżej.</span></p><p>Questions and findings: Denis Pokropski, 285421@student.uwr.edu.pl. What AI tools helped to make the package is listed in <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.md">DISCLOSURE</a>. <span class="alt">Pytania i uwagi: Denis Pokropski, 285421@student.uwr.edu.pl. Udział narzędzi AI opisuje DISCLOSURE.</span></p></li>
+<li><h2>Download</h2><p>This is the bundle for Claude: projects for claude.ai and skills for Claude Code.</p><div class="dl" data-pkg="claude" data-label="Claude bundle to unpack" aria-live="polite">Loading…</div></li>
+<li><h2>Unpack</h2><p>Unpack the ZIP file into a folder of your choice. Windows: right-click the file, then “Extract all”. Mac: double-click the file. You get one folder named <code>KAIWA-SUITE-claude</code>. All paths on this page start in that folder.</p></li>
+<li><h2>Choose a way and set it up</h2><p>Way A needs only a browser and suits most people. Way B is for people who already use Claude Code, a program that runs Claude in a terminal on your computer.</p><h3>Way A: projects in claude.ai</h3><p>You need a Claude account. The setting “Code execution and file creation” must be on (Settings, Capabilities), otherwise the Excel files cannot be created.</p><ol><li>In claude.ai create a new project and give it the name from <code>2-agents/claude/stream/PROJECT.md</code> (the desktop app should offer the same, unverified).</li><li>Choose “Set project instructions” (button name unverified) and paste the whole content of <code>INSTRUCTIONS.txt</code> from the same folder.</li><li>Add the files listed in <code>files.txt</code> to the project knowledge.</li><li>Start a new chat in the project with the first message from <code>PROJECT.md</code>. Repeat for <code>map</code>, <code>analysis</code> and <code>sources</code>.</li></ol><h3>Way B: skills in Claude Code</h3><ol><li>Open a terminal in the unpacked folder (the one with <code>README.md</code>). You also need Python 3.8 or newer and <code>pip install openpyxl</code>.</li><li>Copy the four folders from <code>2-agents/claude/code/</code> into <code>.claude/skills/</code> of that folder, so that <code>.claude/skills/kaiwa-stream/SKILL.md</code> exists. A folder whose name starts with a dot may be hidden in your file manager.</li><li>Start Claude Code in that folder and write for example <code>/kaiwa-stream</code>.</li></ol></li>
+<li><h2>First test</h2><ol><li>In the module “stream of consciousness” write “start”. Claude should run a short piece of Python code and show “OK”. Check the file after the session, the “OK” alone proves nothing.</li><li>Enter two test sentences, then write “koniec” (end). Check the file <code>dictation-YYYY-MM-DD-HHMM.xlsx</code> and its sheets “entries”, “register” and “tool”.</li></ol></li>
+<li><h2>Known limits</h2><ul><li>All modules are drafts and untested in Claude. The skills are written for Claude Code, in claude.ai use the projects.</li><li>Download files that Claude creates in a chat right away (unverified that they stay).</li><li>A hash shows that the text in the file did not change after it was recorded. It does not show that the model copied your words exactly.</li><li>What Claude remembers from earlier chats is no proof of provenance.</li></ul></li>
+<li><h2>Help</h2><p>The full guide: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/2-agents/claude/setup.en.md">2-agents/claude/setup.en.md</a>.</p><p>Questions and findings: Denis Pokropski, 285421@student.uwr.edu.pl. What AI tools helped to make the package is listed in <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.md">DISCLOSURE</a>.</p></li>
   </ol>
+
+  <section class="stack" aria-labelledby="tst">
+    <h2 id="tst">Tested state</h2>
+    <p>Not tried in Claude.</p>
+  </section>
 
   <footer class="foot">
     <span><b>KAIWA</b> · 26.01 · version 0.2.3 · <span id="release-stamp">release not published yet</span></span>

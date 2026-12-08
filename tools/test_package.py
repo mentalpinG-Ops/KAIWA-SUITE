@@ -37,6 +37,17 @@ def fehlt(name):
 def braucht(*pfade):
     weg = [p for p in pfade if fehlt(p)]
     return unittest.skipIf(bool(weg), "nie w tym pakiecie / not in this package: " + ", ".join(weg))
+def pruefe_verweis(test, vorlage):
+    """README und Setups verweisen auf die Vorlage in ihrer eigenen Sprache."""
+    for name, sprache in (("README.md", "en"), ("README.pl.md", "pl"), ("README.de.md", "de"),
+                          ("1-start/setup.en.md", "en"), ("1-start/setup.pl.md", "pl"), ("1-start/setup.de.md", "de")):
+        if fehlt(name):
+            continue
+        # in einem Sprachpaket traegt README.md die Sprache des Pakets
+        muster = r"%s\.(en|pl|de)\.md" % vorlage if TEILPAKET and name == "README.md" else r"%s\.%s\.md" % (vorlage, sprache)
+        test.assertRegex((ROOT / name).read_text(encoding="utf-8"), muster, name)
+
+
 CODE = re.compile(r"```python\n(.*?)```", re.S)
 VERB = ["Freiheit ist   die Bedingung der Kritik.", "Wolność jest warunkiem krytyki.", "Freiheit ist die Bedingung der Kritik."]
 
@@ -286,11 +297,17 @@ class AgentsTest(unittest.TestCase):
         for name in ("stream", "map", "analysis", "sources"):
             d = ROOT / "2-agents/copilot" / name
             self.assertLessEqual(len((d / "INSTRUCTIONS.txt").read_text(encoding="utf-8")), 8000, name)
-            agent = (d / "AGENT.md").read_text(encoding="utf-8")
-            title = re.search(r"## Nazwa \(Name\)\n\n(.+)\n", agent).group(1)
-            self.assertLessEqual(len(title), 30, name)
-            desc = re.search(r"## Opis \(Description\)\n\n(.+)\n", agent).group(1)
-            self.assertLessEqual(len(desc), 1000, name)
+            # die Feldgrenzen von Agent Builder gelten fuer jede Sprachfassung der Felder
+            for datei, nazwa, opis in (("AGENT.md", "Name", "Description"),
+                                       ("AGENT.pl.md", r"Nazwa \(Name\)", r"Opis \(Description\)"),
+                                       ("AGENT.de.md", "Name", r"Beschreibung \(Description\)")):
+                if fehlt("2-agents/copilot/%s/%s" % (name, datei)):
+                    continue
+                agent = (d / datei).read_text(encoding="utf-8")
+                title = re.search(r"## " + nazwa + r"\n\n(.+)\n", agent).group(1)
+                self.assertLessEqual(len(title), 30, name + "/" + datei)
+                desc = re.search(r"## " + opis + r"\n\n(.+)\n", agent).group(1)
+                self.assertLessEqual(len(desc), 1000, name + "/" + datei)
 
     def test_analiza_menu_and_language(self):
         t = (ROOT / "2-agents/copilot" / "analysis" / "INSTRUCTIONS.txt").read_text(encoding="utf-8")
@@ -352,8 +369,7 @@ class InterculturalTest(unittest.TestCase):
         z = (ROOT / "2-agents/copilot" / "sources" / "INSTRUCTIONS.txt").read_text(encoding="utf-8")
         self.assertIn("w języku artefaktu", z)
         self.assertIn("Kontrola kulturowa", (ROOT / "2-agents/copilot" / "analysis" / "AGENT.md").read_text(encoding="utf-8"))
-        for name in ("README.md", "1-start/setup.pl.md", "1-start/setup.en.md"):
-            self.assertIn("cultural-check.pl.md", (ROOT / name).read_text(encoding="utf-8"), name)
+        pruefe_verweis(self, "cultural-check")
         self.assertIn("cultural-check.pl.md", (ROOT / "3-templates" / "after-triage.pl.md").read_text(encoding="utf-8"))
 
 
@@ -421,8 +437,7 @@ class ToolDisclosureTest(unittest.TestCase):
         for s in ("Skąd nazwa modelu", "nieznane", "Granice", "Disclose tool use", "Never give a model name from your memory",
                   "nie ma skrótu SHA-256", "tokenów"):
             self.assertIn(s, tpl, s)
-        for name in ("README.md", "1-start/setup.pl.md", "1-start/setup.en.md"):
-            self.assertIn("tool-disclosure.pl.md", self.read(name), name)
+        pruefe_verweis(self, "tool-disclosure")
         self.assertIn("narzedzie", self.read("4-without-ai", "README.pl.md"))
 
 
@@ -431,7 +446,10 @@ class ProductIdentityTest(unittest.TestCase):
 
     KOEPFE = ["README.md", "1-start/setup.pl.md", "1-start/setup.en.md", "4-without-ai/README.pl.md",
               "3-templates/research-problem-card.pl.md", "3-templates/cultural-check.pl.md",
-              "3-templates/after-triage.pl.md", "3-templates/tool-disclosure.pl.md"]
+              "3-templates/after-triage.pl.md", "3-templates/tool-disclosure.pl.md",
+              "README.pl.md", "README.de.md", "1-start/setup.de.md", "4-without-ai/README.md", "4-without-ai/README.de.md"
+              ] + ["3-templates/%s.%s.md" % (n, s) for s in ("en", "de")
+                   for n in ("research-problem-card", "cultural-check", "after-triage", "tool-disclosure")]
 
     def test_product_file(self):
         data = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
@@ -461,7 +479,7 @@ class ProductIdentityTest(unittest.TestCase):
                   "November", "December")
         erlaubt = {tag.strftime("%d.%m.%Y"), "%d %s %d" % (tag.day, monate[tag.month - 1], tag.year)}
         datum = r"(\d{2}\.\d{2}\.\d{4}|\d{1,2} [A-Z][a-z]+ \d{4})"
-        koepfe = (re.compile(r"(?:version|wersja) (\d+\.\d+\.\d+) \([^()]{1,40}\), " + datum),
+        koepfe = (re.compile(r"(?:[Vv]ersion|wersja) (\d+\.\d+\.\d+) \([^()]{1,40}\), " + datum),
                   re.compile(r"[Ww]ersja [a-z]+ (\d+\.\d+\.\d+) \(" + datum + r"\)"))
         gefunden = 0
         for p in sorted(ROOT.rglob("*")):
@@ -481,7 +499,7 @@ class ProductIdentityTest(unittest.TestCase):
 
     def test_logo_present(self):
         self.assertTrue((ROOT / "design/logo" / "kaiwa-logo.svg").exists())
-        for name in ("README.md", "1-start/setup.pl.md", "1-start/setup.en.md"):
+        for name in ("README.md", "README.pl.md", "README.de.md", "1-start/setup.pl.md", "1-start/setup.en.md", "1-start/setup.de.md"):
             if fehlt(name):
                 continue
             with self.subTest(datei=name):
@@ -809,7 +827,7 @@ class ChatGPTPluginTest(unittest.TestCase):
         self.assertEqual(a["extensions"]["com.openai"]["interface"], b["interface"])
         self.assertTrue(a["version"].startswith(product["version"] + "-chatgpt."), a["version"])
         self.assertEqual(a["license"], "CC-BY-NC-SA-4.0")
-        self.assertIn("Użycie niekomercyjne", (ROOT / "LICENSE").read_text(encoding="utf-8"))
+        self.assertIn("Attribution-NonCommercial-ShareAlike", (ROOT / "LICENSE").read_text(encoding="utf-8"))
         self.assertEqual(b["skills"], "./skills")
         # X1 25.11.2026: unter "Website" im ChatGPT-Plugin steht die Organisation mentalpinG-Ops (Feld interface.websiteURL,
         # nach Drittquellen, die offizielle Seite von OpenAI wurde nicht gelesen)
@@ -911,8 +929,11 @@ class GeminiTest(unittest.TestCase):
                 self.assertIn(s, text, vendor + ": " + s)
 
     def test_chatgpt_setup_names_the_three_ways_and_the_tested_state(self):
-        for name, keys in (("setup.en.md", ("Three ways", "Tested state", "chatgpt-plugin", "project-kit", "websiteURL", "Never tried")),
-                           ("setup.pl.md", ("Trzy drogi", "Przetestowany stan", "chatgpt-plugin", "project-kit", "websiteURL", "Nigdy nie sprawdzono"))):
+        for name, keys in (("setup.en.md", ("Three ways", "Tested state", "chatgpt-plugin", "project-kit", "Not tried:")),
+                           ("setup.pl.md", ("Trzy drogi", "Przetestowany stan", "chatgpt-plugin", "project-kit", "Nie sprawdzono:")),
+                           ("setup.de.md", ("Drei Wege", "Erprobter Stand", "chatgpt-plugin", "project-kit", "Nicht erprobt:"))):
+            if fehlt("2-agents/chatgpt/" + name):
+                continue
             text = (ROOT / "2-agents/chatgpt" / name).read_text(encoding="utf-8")
             for s in keys:
                 self.assertIn(s, text, name + ": " + s)
@@ -931,6 +952,10 @@ class GeminiTest(unittest.TestCase):
             n["stream"], n["map"], n["analysis"], n["sources"], hoechst), en)
         self.assertIn("strumień %d, mapa %d, analiza %d i źródła %d znaków, najwyżej %d." % (
             n["stream"], n["map"], n["analysis"], n["sources"], hoechst), pl)
+        if not fehlt("2-agents/chatgpt/setup.de.md"):
+            de = (ROOT / "2-agents/chatgpt/setup.de.md").read_text(encoding="utf-8").replace("\u00a0", " ")
+            z = {m: "{:,}".format(v).replace(",", " ") for m, v in list(n.items()) + [("max", hoechst)]}
+            self.assertIn("Bewusstseinsstrom {stream}, Karte {map}, Analyse {analysis} und Quellen {sources} Zeichen, höchstens {max}.".format(**z), de)
 
 
 @braucht("2-agents/claude")
@@ -1008,7 +1033,11 @@ class ReleaseSetsTest(unittest.TestCase):
         for a in self.s["immer"]:
             self.assertTrue(a in self.q.set or self.q.unter(a), a)
         for e in self.s["eintraege"]:
-            self.assertTrue(e["p"] in self.q.set or self.q.unter(e["p"]), e["p"])
+            for sprache in self.REL.SPRACHEN:
+                pfad = e["p"].replace("{lang}", sprache)
+                if e.get("v_sprache") and sprache != "en":
+                    pfad = re.sub(r"(\.[^./]+)$", "." + sprache + r"\1", pfad)
+                self.assertTrue(pfad in self.q.set or self.q.unter(pfad), pfad)
         for name, paket in self.s["pakete"].items():
             for ziel, quelle in paket["dateien"]:
                 pfade = [quelle] if isinstance(quelle, str) else [quelle["kopf"], quelle["koerper"]]
@@ -1066,8 +1095,9 @@ class ReleaseBuildTest(unittest.TestCase):
         import hashlib
         namen = {e["name"] for e in self.m["dateien"]}
         for basis in ["KAIWA-SUITE-" + a for a in self.REL.ANBIETER] + ["KAIWA-SUITE-copilot-skill", "KAIWA-SUITE-copilot-plugin", "KAIWA-SUITE-chatgpt-plugin", "KAIWA-SUITE-chatgpt-project-kit", "KAIWA-SUITE-gemini-skill"]:
-            self.assertIn("%s-%s.zip" % (basis, self.ver), namen)
-            self.assertIn(basis + ".zip", namen)
+            for sprache in self.REL.SPRACHEN:
+                self.assertIn("%s-%s-%s.zip" % (basis, sprache, self.ver), namen)
+                self.assertIn("%s-%s.zip" % (basis, sprache), namen)
         zeilen = (self.out / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(zeilen), len(namen))
         for z in zeilen:
@@ -1076,13 +1106,41 @@ class ReleaseBuildTest(unittest.TestCase):
 
     def test_vendor_zip_has_one_root_folder_and_contents_file(self):
         for a in self.REL.ANBIETER:
-            z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-%s-%s.zip" % (a, self.ver)))
-            wurzeln = {n.split("/")[0] for n in z.namelist()}
-            self.assertEqual(wurzeln, {"KAIWA-SUITE-" + a}, a)
-            self.assertIn("KAIWA-SUITE-%s/ZIP-CONTENTS.md" % a, z.namelist())
+            for sprache in self.REL.SPRACHEN:
+                z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-%s-%s-%s.zip" % (a, sprache, self.ver)))
+                wurzeln = {n.split("/")[0] for n in z.namelist()}
+                self.assertEqual(wurzeln, {"KAIWA-SUITE-" + a}, a)
+                self.assertIn("KAIWA-SUITE-%s/ZIP-CONTENTS.md" % a, z.namelist())
+
+    def test_language_zip_takes_the_files_of_its_language(self):
+        """X1 08.12.2026: je Sprache ein ZIP. Anleitungen und Begleittexte nur in dieser Sprache, die Namen im ZIP wie
+        in jeder anderen Sprache. Die polnischen Dateien, die die Anweisungen beim Namen laden, bleiben ueberall."""
+        w = "KAIWA-SUITE-chatgpt/"
+        for sprache in self.REL.SPRACHEN:
+            z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-chatgpt-%s-%s.zip" % (sprache, self.ver)))
+            namen = set(z.namelist())
+            zusatz = "" if sprache == "en" else "." + sprache
+            self.assertIn(w + "2-agents/chatgpt/setup.%s.md" % sprache, namen)
+            for andere in set(self.REL.SPRACHEN) - {sprache}:
+                self.assertNotIn(w + "2-agents/chatgpt/setup.%s.md" % andere, namen)
+                if andere != "pl":
+                    self.assertNotIn(w + "3-templates/after-triage.%s.md" % andere, namen)
+                    self.assertNotIn(w + "README.%s.md" % andere, namen)
+            self.assertIn(w + "3-templates/after-triage.pl.md", namen)
+            for basis in ("README", "DISCLOSURE", "LICENSE-COMMERCIAL", "2-agents/chatgpt/stream/PROJECT"):
+                self.assertEqual(z.read(w + basis + ".md"), self.q.lies(basis + zusatz + ".md"), sprache + ": " + basis)
+            self.assertEqual(z.read(w + "4-without-ai/registers.xlsx"), self.q.lies("4-without-ai/registers%s.xlsx" % zusatz), sprache)
+            seite = z.read(w + "1-start/first-contact.html").decode("utf-8")
+            self.assertIn('<html lang="%s"' % sprache, seite)
+            self.assertNotIn(self.REL.PLATZHALTER, seite)
+
+    def test_gemini_skill_has_the_same_file_names_in_every_language(self):
+        namen = [zipfile.ZipFile(self.out / ("KAIWA-SUITE-gemini-skill-%s-%s.zip" % (s, self.ver))).namelist() for s in self.REL.SPRACHEN]
+        self.assertEqual(namen[0], namen[1])
+        self.assertEqual(namen[0], namen[2])
 
     def test_copilot_skill_zip_has_exactly_one_skill_md_in_the_root(self):
-        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-copilot-skill-%s.zip" % self.ver))
+        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-copilot-skill-en-%s.zip" % self.ver))
         namen = z.namelist()
         self.assertEqual([n for n in namen if n.endswith("SKILL.md")], ["SKILL.md"])
         self.assertLessEqual(len(namen), 100)
@@ -1093,7 +1151,7 @@ class ReleaseBuildTest(unittest.TestCase):
 
     def test_copilot_plugin_zip_follows_the_package_rules(self):
         import struct
-        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-copilot-plugin-%s.zip" % self.ver))
+        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-copilot-plugin-en-%s.zip" % self.ver))
         namen = z.namelist()
         for n in ("manifest.json", "color.png", "outline.png"):
             self.assertIn(n, namen)
@@ -1118,7 +1176,7 @@ class ReleaseBuildTest(unittest.TestCase):
         """X1 25.11.2026: das ChatGPT-Plugin steht auf der Downloadseite. Das Release-ZIP hat dieselben Dateien mit denselben
         Bytes wie tools/chatgpt_plugin.py."""
         import chatgpt_plugin as P
-        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-chatgpt-plugin-%s.zip" % self.ver))
+        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-chatgpt-plugin-en-%s.zip" % self.ver))
         gebaut = zipfile.ZipFile(io.BytesIO(P.build()))
         self.assertEqual(sorted(z.namelist()), sorted(gebaut.namelist()))
         for n in gebaut.namelist():
@@ -1130,7 +1188,7 @@ class ReleaseBuildTest(unittest.TestCase):
         """X1 25.11.2026: Projekt-Set fuer Themenprojekte. Das Release-ZIP hat dieselben Dateien mit denselben Bytes wie
         tools/chatgpt_plugin.py --kit und liegt flach, ohne Unterordner."""
         import chatgpt_plugin as P
-        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-chatgpt-project-kit-%s.zip" % self.ver))
+        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-chatgpt-project-kit-en-%s.zip" % self.ver))
         gebaut = zipfile.ZipFile(io.BytesIO(P.build(P.kit_entries())))
         self.assertEqual(sorted(z.namelist()), sorted(gebaut.namelist()))
         for n in gebaut.namelist():
@@ -1143,7 +1201,7 @@ class ReleaseBuildTest(unittest.TestCase):
         CSV, PY, TXT, MD, das Paket nimmt fuer Texte nur .md und .txt), hoechstens 100 MB, keine Skripte, keine versteckten Dateien,
         jede Datei, auf die SKILL.md und die Modulanweisungen verweisen, liegt im Skill. Seit 26.11.2026 liegt wie in
         der hochgeladenen Datei das Icon als einzige weitere Datei dabei."""
-        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-gemini-skill-%s.zip" % self.ver))
+        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-gemini-skill-en-%s.zip" % self.ver))
         namen = [n for n in z.namelist() if not n.endswith("/")]
         self.assertEqual([n for n in namen if n.lower().endswith("skill.md")], ["SKILL.md"])
         kopf = re.match(r"---\n(.*?)\n---\n", z.read("SKILL.md").decode("utf-8"), re.S)
@@ -1175,7 +1233,7 @@ class ReleaseBuildTest(unittest.TestCase):
         release/gemini-skill-struktur.json haelt Pfade, Reihenfolge und Kopfwerte, keine Inhalte."""
         import struct
         soll = json.loads((ROOT / "release/gemini-skill-struktur.json").read_text(encoding="utf-8"))
-        pfad = self.out / ("KAIWA-SUITE-gemini-skill-%s.zip" % self.ver)
+        pfad = self.out / ("KAIWA-SUITE-gemini-skill-en-%s.zip" % self.ver)
         roh = pfad.read_bytes()
         z = zipfile.ZipFile(pfad)
         eintraege = z.infolist()
@@ -1199,7 +1257,7 @@ class ReleaseBuildTest(unittest.TestCase):
         """X1 26.11.2026: im gemini-skill-Paket darf kein Prompt und kein Skill fehlen. Pflichtstuecke sind SKILL.md, die
         Modulanweisungen und jede .md unter method/. Jeder Datei- und Ordnerverweis in SKILL.md und in den
         Modulanweisungen zeigt auf eine Datei im ZIP. Ausgenommen ist nur, was SKILL.md als nicht enthalten nennt."""
-        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-gemini-skill-%s.zip" % self.ver))
+        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-gemini-skill-en-%s.zip" % self.ver))
         namen = set(z.namelist())
         module = ["%s/INSTRUCTIONS.txt" % p.parent.name for p in sorted((ROOT / "2-agents/gemini").glob("*/INSTRUCTIONS.txt"))]
         methode = [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "method").rglob("*.md"))]
@@ -1231,7 +1289,7 @@ class ReleaseBuildTest(unittest.TestCase):
         """X1 26.11.2026: ohne Code verspricht das gemini-skill-Paket weder ein Speichern noch eine Excel-Datei. Geprueft
         werden die festen Antworten ohne Code und jeder Satz, der eine Excel-Datei oder das Register zusagt. Das
         Einfuegefeld stream/SKILL.md steht nicht im ZIP und wird mitgeprueft."""
-        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-gemini-skill-%s.zip" % self.ver))
+        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-gemini-skill-en-%s.zip" % self.ver))
         antworten = {l[:2]: l for l in z.read("stream/INSTRUCTIONS.txt").decode("utf-8").splitlines() if re.match(r"R\d\. ", l)}
         self.assertEqual(sorted(antworten), ["R1", "R2", "R3", "R4"])
         mit, trenner, ohne = antworten["R3"].partition("After R2 (no code):")
@@ -1255,7 +1313,7 @@ class ReleaseBuildTest(unittest.TestCase):
         self.assertGreaterEqual(gefunden, 4)
 
     def test_plugin_skills_carry_the_module_text(self):
-        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-copilot-plugin-%s.zip" % self.ver))
+        z = zipfile.ZipFile(self.out / ("KAIWA-SUITE-copilot-plugin-en-%s.zip" % self.ver))
         for m in ("stream", "map", "analysis", "sources"):
             text = z.read("skills/kaiwa-%s/SKILL.md" % m).decode("utf-8")
             kopf = re.match(r'---\nname: (kaiwa-%s)\ndescription: (".*")\n---\n\n' % m, text)
@@ -1266,86 +1324,195 @@ class ReleaseBuildTest(unittest.TestCase):
 
 
 class _PageParser(__import__("html.parser", fromlist=["HTMLParser"]).HTMLParser):
-    """Sammelt aus einer Seite: Links, data-pkg, Absaetze ohne zweite Sprache, sichtbaren Text ohne Script und Style."""
-    TARGET = ("p", "h1", "h2", "h3", "li", "summary")
+    """Sammelt aus einer Seite: Links, data-pkg, Geruest und sichtbaren Text. "prosa" laesst code, die
+    Sprachauswahl und noscript weg, dort stehen Befehlswoerter und die Namen der anderen Sprachen."""
+    GERUEST = ("section", "h1", "h2", "h3", "p", "ol", "ul", "li", "table", "tr", "details", "button", "aside")
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links, self.pkgs, self.unpaired, self.text = [], [], [], []
-        self.stack, self.skip, self.steps_li = [], 0, 0
-        self.list_depth, self.steps_level = 0, 0
+        self.links, self.pkgs, self.labels, self.text, self.prosa, self.geruest = [], [], {}, [], [], []
+        self.stumm, self.fremd, self.lang = 0, [], None
+        self.list_depth, self.steps_level, self.steps_li = 0, 0, 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "html":
+            self.lang = a.get("lang")
         if tag in ("script", "style"):
-            self.skip += 1
+            self.stumm += 1
+        if tag in ("code", "noscript") or (tag == "select" and a.get("id") == "lang"):
+            self.fremd.append(tag)
         for k in ("href", "src"):
             if a.get(k):
                 self.links.append(a[k])
+        for k in ("aria-label", "alt", "data-label", "title"):
+            if a.get(k):
+                self.prosa.append(" " + a[k] + " ")
+                self.text.append(" " + a[k] + " ")
         if a.get("data-pkg"):
             self.pkgs.append(a["data-pkg"])
+            self.labels[a["data-pkg"]] = a.get("data-label") or ""
+        if tag in self.GERUEST:
+            self.geruest.append((tag, a.get("id")))
         if tag in ("ol", "ul"):
             self.list_depth += 1
             if tag == "ol" and "steps" in (a.get("class") or "").split():
                 self.steps_level = self.list_depth
         if tag == "li" and self.steps_level and self.list_depth == self.steps_level:
             self.steps_li += 1
-        if tag in self.TARGET:
-            self.stack.append({"tag": tag, "alt": False, "nolang": "data-nolang" in a, "text": ""})
-        if "alt" in (a.get("class") or "").split():
-            for s in self.stack:
-                s["alt"] = True
 
     def handle_endtag(self, tag):
         if tag in ("script", "style"):
-            self.skip -= 1
+            self.stumm -= 1
+        if self.fremd and self.fremd[-1] == tag:
+            self.fremd.pop()
         if tag in ("ol", "ul"):
             if self.list_depth == self.steps_level:
                 self.steps_level = 0
             self.list_depth -= 1
-        if tag in self.TARGET and self.stack and self.stack[-1]["tag"] == tag:
-            s = self.stack.pop()
-            if s["text"].strip() and not s["alt"] and not s["nolang"]:
-                self.unpaired.append(s["text"].strip()[:60])
 
     def handle_data(self, data):
-        if self.skip:
+        if self.stumm:
             return
         self.text.append(data)
-        for s in self.stack:
-            s["text"] += data
+        if not self.fremd:
+            self.prosa.append(data)
+
+
+SPRACHEN = ("en", "pl", "de")
+# Woerter und Zeichen, die in einem Text der anderen Sprachen nicht vorkommen duerfen. "nie" und "die" fehlen mit
+# Absicht, sie sind in zwei Sprachen Woerter. Der Test findet grobe Mischung, er ersetzt keine Durchsicht.
+FREMD = {
+    "en": re.compile(r"\b(the|and|with|your|this|from)\b", re.I),
+    "pl": re.compile(r"[ąćęłśźż]|\b(się|jest|oraz|dla|lub)\b", re.I),
+    "de": re.compile(r"[äß]|\b(und|nicht|oder|für|wird|eine)\b", re.I),
+}
+EIGENNAMEN = ("Uniwersytet Wrocławski", "Uniwersytetu Wrocławskiego", "Wrocław",
+              "Kolegium Międzydziedzinowych Studiów Indywidualnych", "Kit for Academic Inquiry With AI",
+              "Leiden Declaration")
+
+
+def fremdsprache(text, sprache):
+    """Fundstellen einer anderen Sprache. Zitate (fremde Oberflaechen, Meldungen), code, Adressen und Eigennamen
+    zaehlen nicht."""
+    text = re.sub(r"```.*?```", " ", text, flags=re.S)
+    text = re.sub(r"`[^`\n]*`", " ", text)
+    text = re.sub(r'\u201c[^\u201d\n]{0,200}\u201d|\u201e[^\u201c\u201d\n]{0,200}[\u201c\u201d]|"[^"\n]{0,200}"', " ", text)
+    text = re.sub(r"\]\([^)\s]*\)", "] ", text)
+    text = re.sub(r"https?://\S+|\S+@\S+|<[^>]+>|\S+\.(md|html|txt|xlsx|docx|py|json|png|svg|zip)\b", " ", text)
+    for name in EIGENNAMEN:
+        text = text.replace(name, " ")
+    funde = []
+    for andere in SPRACHEN:
+        if andere != sprache:
+            for m in FREMD[andere].finditer(text):
+                funde.append("%s: %s" % (andere, text[max(0, m.start() - 30):m.end() + 30].replace("\n", " ")))
+    return funde
+
+
+def seite(basis, sprache):
+    return basis + ("" if sprache == "en" else "." + sprache) + ".html"
+
+
+SEITEN = ("index", "get/copilot", "get/gemini", "get/chatgpt", "get/claude")
+ALLE_SEITEN = SEITEN + ("1-start/first-contact",)
+
+
+def _familien():
+    """Je Dokument die drei Dateien in der Reihenfolge en, pl, de."""
+    haupt = ["README", "DISCLOSURE", "LICENSE-COMMERCIAL", "release/release-notes", "4-without-ai/README",
+             "2-agents/chatgpt/plugin/README"]
+    for anbieter, name, module in (("chatgpt", "PROJECT", ("analysis", "map", "sources", "stream", "project-kit")),
+                                   ("claude", "PROJECT", ("analysis", "map", "sources", "stream")),
+                                   ("copilot", "AGENT", ("analysis", "map", "sources", "stream"))):
+        haupt += ["2-agents/%s/%s/%s" % (anbieter, m, name) for m in module]
+    benannt = ["1-start/setup", "2-agents/chatgpt/setup", "2-agents/claude/setup", "2-agents/gemini/setup",
+               "1-start/context", "3-templates/after-triage", "3-templates/cultural-check",
+               "3-templates/research-problem-card", "3-templates/tool-disclosure"]
+    return ([("%s.md" % b, "%s.pl.md" % b, "%s.de.md" % b) for b in haupt]
+            + [tuple("%s.%s.md" % (b, s) for s in SPRACHEN) for b in benannt])
+
+
+DOKUMENTE = _familien()
 
 
 @braucht("index.html", "get/pages.js")
 class PagesTest(unittest.TestCase):
-    """Paketseite und Anbieterseiten (F-0086 bis F-0095): kein JSZip, kein GitHub-API-Abruf, Englisch mit Polnisch, Links loesen sich auf."""
-    VENDOR_PAGES = ("get/copilot.html", "get/gemini.html", "get/chatgpt.html", "get/claude.html")
-    PAGES = ("index.html",) + VENDOR_PAGES
+    """Paketseite und Anbieterseiten, je Sprache eine eigene Seite (X1 08.12.2026), je Anbieter ein Paket."""
     PAGES_URL = "https://mentalping-ops.github.io/KAIWA-SUITE/"
     REPO_URL = "https://github.com/mentalpinG-Ops/KAIWA-SUITE/"
+    ANGEBOT = {"index": ["copilot", "gemini-skill", "chatgpt-plugin", "claude", "any"], "get/copilot": ["copilot"],
+               "get/gemini": ["gemini-skill"], "get/chatgpt": ["chatgpt-plugin"], "get/claude": ["claude"]}
 
     def parse(self, rel):
         p = _PageParser()
         p.feed((ROOT / rel).read_text(encoding="utf-8"))
         return p
 
+    def alle(self, basen=SEITEN):
+        return [(b, s, seite(b, s)) for b in basen for s in SPRACHEN]
+
     def test_no_jszip_no_github_api_no_placeholder(self):
-        for rel in self.PAGES + ("get/pages.js", "get/pages.css"):
+        for rel in [r for _, _, r in self.alle()] + ["get/pages.js", "get/pages.css"]:
             t = (ROOT / rel).read_text(encoding="utf-8").lower()
-            for w in ("jszip", "api.github.com", "⟨commit⟩"):
+            for w in ("jszip", "api.github.com", "\u27e8commit\u27e9", "archive/refs/heads/main.zip"):
                 self.assertNotIn(w, t, rel + ": " + w)
 
-    def test_every_text_block_has_both_languages(self):
-        for rel in self.PAGES:
-            self.assertEqual(self.parse(rel).unpaired, [], rel)
+    def test_every_language_version_is_in_its_language_only(self):
+        for _, sprache, rel in self.alle(ALLE_SEITEN):
+            with self.subTest(rel):
+                p = self.parse(rel)
+                self.assertEqual(p.lang, sprache)
+                self.assertEqual(fremdsprache("".join(p.prosa), sprache), [])
+                self.assertNotIn('class="alt"', (ROOT / rel).read_text(encoding="utf-8"))
+
+    def test_language_versions_have_the_same_sections(self):
+        for basis in ALLE_SEITEN:
+            en = self.parse(seite(basis, "en"))
+            for sprache in ("pl", "de"):
+                with self.subTest(seite(basis, sprache)):
+                    p = self.parse(seite(basis, sprache))
+                    self.assertEqual(p.geruest, en.geruest)
+                    self.assertEqual(p.pkgs, en.pkgs)
+
+    def test_header_has_language_and_logo_selection(self):
+        for basis, sprache, rel in self.alle(ALLE_SEITEN):
+            with self.subTest(rel):
+                t = (ROOT / rel).read_text(encoding="utf-8")
+                name = basis.split("/")[-1]
+                wahl = t[t.index('<select id="lang"'):]
+                wahl = wahl[:wahl.index("</select>")]
+                self.assertEqual(re.findall(r'<option value="([^"]+)"', wahl), [seite(name, s) for s in SPRACHEN])
+                self.assertRegex(wahl, r'<option value="%s"[^>]*selected' % re.escape(seite(name, sprache)))
+                self.assertEqual(re.findall(r'<option value="(sw|spectrum|shift)"', t), ["sw", "spectrum", "shift"])
+
+    def test_header_sticker_says_beta(self):
+        """X1: Aufkleber en "beta", pl "wersja beta", de "beta". product.json (stand) bleibt "robocza / draft"."""
+        for basis, sprache, rel in self.alle(ALLE_SEITEN):
+            klasse = "draft-sticker" if basis == "1-start/first-contact" else "sticker"
+            t = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertEqual(re.findall(r'<div class="%s">([^<]*)</div>' % klasse, t),
+                             ["wersja beta" if sprache == "pl" else "beta"], rel)
+        self.assertEqual(json.loads((ROOT / "product.json").read_text(encoding="utf-8"))["stand"], "robocza / draft")
+
+    def test_internal_links_stay_in_the_language(self):
+        for _, sprache, rel in self.alle(ALLE_SEITEN):
+            t = (ROOT / rel).read_text(encoding="utf-8")
+            ohne_wahl = re.sub(r'<select id="lang".*?</select>|<noscript>.*?</noscript>', "", t, flags=re.S)
+            for link in re.findall(r'href="([^"#]*)', ohne_wahl):
+                m = re.search(r"(?:^|/)(index|copilot|gemini|chatgpt|claude|first-contact)(\.pl|\.de)?\.html$", link)
+                if m:
+                    self.assertEqual((m.group(2) or ".en")[1:], sprache, rel + ": " + link)
+                m = re.search(r"setup\.(en|pl|de)\.md$", link)
+                if m:
+                    self.assertEqual(m.group(1), sprache, rel + ": " + link)
 
     def test_visible_text_has_no_semicolon_or_dash(self):
-        for rel in self.PAGES:
-            text = "".join(self.parse(rel).text)
-            self.assertEqual(re.findall(r"[;—–]", text), [], rel)
+        for _, _, rel in self.alle():
+            self.assertEqual(re.findall("[;\u2014\u2013]", "".join(self.parse(rel).text)), [], rel)
 
     def test_links_resolve(self):
-        for rel in self.PAGES + ("1-start/first-contact.html",):
+        for _, _, rel in self.alle(ALLE_SEITEN):
             for link in self.parse(rel).links:
                 if link.startswith(("#", "mailto:", "data:")):
                     continue
@@ -1357,156 +1524,92 @@ class PagesTest(unittest.TestCase):
                     for pre in ("blob/main/", "tree/main/"):
                         if rest.startswith(pre):
                             self.assertTrue((ROOT / rest[len(pre):]).exists(), rel + ": " + link)
-                elif link.startswith("http"):
-                    continue
-                else:
+                elif not link.startswith("http"):
                     ziel = (ROOT / rel).parent / link.split("#")[0].split("?")[0]
                     self.assertTrue(ziel.exists(), rel + ": " + link)
 
-    def test_download_boxes_name_real_packages(self):
-        import release as REL
-        gueltig = set(REL.ANBIETER) | {"copilot-skill", "copilot-plugin", "chatgpt-plugin", "chatgpt-project-kit", "gemini-skill"}
-        for rel in self.PAGES:
-            for pkg in self.parse(rel).pkgs:
-                self.assertIn(pkg, gueltig, rel)
-        for rel, v in zip(self.VENDOR_PAGES, ("copilot", "gemini-skill", "chatgpt", "claude")):
-            self.assertIn(v, self.parse(rel).pkgs, rel)
-        # X1 26.11.2026: fuer Gemini bietet die Seite nur das Skill-ZIP an, das Buendel "gemini" bleibt nur im Release
-        self.assertEqual({p for p in self.parse("index.html").pkgs},
-                         (set(REL.ANBIETER) - {"gemini"}) | {"chatgpt-plugin", "chatgpt-project-kit", "gemini-skill"})
+    def test_each_page_offers_one_package_per_vendor(self):
+        """X1 08.12.2026: "Je Anbieter eines", Copilot das Buendel, ChatGPT das Plugin."""
+        for basis, _, rel in self.alle():
+            self.assertEqual(sorted(set(self.parse(rel).pkgs)), sorted(self.ANGEBOT[basis]), rel)
 
-    def test_chatgpt_page_offers_the_plugin_zip(self):
-        t = (ROOT / "get/chatgpt.html").read_text(encoding="utf-8")
-        self.assertRegex(t, r'data-pkg="chatgpt-plugin" data-label="Plugin ZIP \(every chat\)"')
-        # X1 lud das Projektpaket in "Neue Version hochladen" (25.11.2026): der obere Knopf nennt seinen Zweck
-        self.assertIn('data-pkg="chatgpt" data-label="Bundle for four projects (not for plugin upload)"', t)
-        self.assertIn('href="#plg"', t)
-        for s in ("Plugin-Archiv hochladen", "Hinzufügen", "higher version number", "one KAIWA module per chat"):
-            self.assertIn(s.lower(), t.lower(), s)
-        import chatgpt_plugin as P
-        self.assertIn(json.loads((P.PLUGIN / "plugin.json").read_text(encoding="utf-8"))["version"], t)
+    def test_download_buttons_say_what_they_are_for(self):
+        # X1 lud am 25.11.2026 das Buendel im Dialog "Skill hochladen" hoch: der Knopf nennt seinen Zweck
+        for _, sprache, rel in self.alle():
+            for pkg, label in self.parse(rel).labels.items():
+                self.assertTrue(label.strip(), rel + ": " + pkg)
+        en = self.parse("index.html").labels
+        for pkg, wort in (("copilot", "unpack"), ("gemini-skill", "Skill ZIP"), ("chatgpt-plugin", "Plugin ZIP")):
+            self.assertIn(wort.lower(), en[pkg].lower(), pkg)
 
-    def test_gemini_page_offers_the_skill_zip(self):
-        t = (ROOT / "get/gemini.html").read_text(encoding="utf-8")
-        self.assertIn('data-pkg="gemini-skill" data-label="Skill ZIP (for Skills &gt; Upload)"', t)
-        self.assertEqual(self.parse("get/gemini.html").pkgs, ["gemini-skill"])
-        self.assertIn('href="#skl"', t)
+    def test_vendor_pages_have_the_six_steps_and_a_tested_state(self):
+        for _, _, rel in self.alle(SEITEN[1:]):
+            self.assertEqual(self.parse(rel).steps_li, 6, rel)
+            self.assertIn('id="tst"', (ROOT / rel).read_text(encoding="utf-8"), rel)
 
-    def test_chatgpt_page_states_the_tested_state_and_the_three_ways(self):
-        # Seitenauftrag 25.11.2026: getesteter Stand und bekannte Befunde, Quelle 2-agents/chatgpt/setup.en.md
-        t = (ROOT / "get/chatgpt.html").read_text(encoding="utf-8")
-        for s in ('id="tst"', 'href="#tst"', "Way 1, plugin", "Way 2, project kit", "Way 3, four projects", "never uploaded",
-                  "0.2.0-chatgpt.4", "menu picture was not shown", "step 2 was skipped", "not taken word for word",
-                  "without the full text of the framework", "not run live again", "<code>websiteURL</code>",
-                  "refused another one", "is not recorded", "Way 3: create the four projects"):
-            self.assertIn(s.lower(), t.lower(), s)
-        # X1 08.12.2026 (studium F-0213, F-0219): die Aussagen zu den ChatGPT-Tests stehen nur so weit da, wie das
-        # Testprotokoll vom 24. und 25.11.2026 sie belegt. Die zwei alten Wortlaute gingen darueber hinaus.
-        for s in ("a framework without a file in the package", "refused an earlier local build"):
-            self.assertNotIn(s.lower(), t.lower(), s)
-        self.assertNotIn("All four projects are drafts", t)
-        kopf = t[t.index('<section class="stack">'):t.index('<ol class="steps"')]
-        self.assertIn("Three ways", kopf)
-
-    def test_gemini_page_states_the_tested_state_and_the_missing_interpreter(self):
-        t = (ROOT / "get/gemini.html").read_text(encoding="utf-8")
-        for s in ('id="tst"', 'href="#tst"', "Google Pro account", "<code>kaiwa-suite</code>", "stream session started",
-                  "no Python interpreter", "a statement of the model, not checked independently", "pseudocode",
-                  "not tested again", "never tried", "file of the same structure", "upload, activation and the analysis module",
-                  "are not checked"):
-            self.assertIn(s.lower(), t.lower(), s)
-        # X1 07.12.2026: der Satz "This ZIP with the corrections has not been tested yet." steht nirgends mehr auf der
-        # Seite, auch nicht im Abschnitt "Tested state". Der Listenpunkt behaelt den zweiten Satz.
-        self.assertNotIn("has not been tested yet", t)
-        self.assertNotIn("nie był jeszcze testowany", t)
-        self.assertIn("<li>The end of a stream session and the context map are not checked.", t)
-        self.assertNotIn("All four modules are drafts", t)
-        # der Schritt "First test" darf den Python-Check nicht mehr als sicher voraussetzen
-        test = t[t.index("<h2>First test"):t.index("<h2>Known limits")]
-        self.assertIn("no Python interpreter", test)
-        self.assertIn("must not print", test)
+    def test_test_state_carries_no_details_of_the_work(self):
+        """X1 08.12.2026: allgemein formulieren, keine Details aus dem Arbeitsprozess, fuer alle Anbieter."""
+        dateien = [r for _, _, r in self.alle()]
+        dateien += [f for fam in DOKUMENTE for f in fam if re.search(r"setup\.(en|pl|de)\.md$", f)]
+        for rel in dateien:
+            t = (ROOT / rel).read_text(encoding="utf-8")
+            for w in ("0.2.0-chatgpt", "websiteURL", "pseudocode", "7 of 10", "7 z 10", "7 von 10", "test_zip_header"):
+                self.assertNotIn(w, t, rel + ": " + w)
 
     def test_pages_name_no_internal_test_numbers(self):
-        for rel in self.PAGES + ("get/pages.js",):
+        for rel in [r for _, _, r in self.alle()] + ["get/pages.js"]:
             t = (ROOT / rel).read_text(encoding="utf-8")
             self.assertIsNone(re.search(r"\bT[0-9]{2}\b", re.sub(r"<[^>]+>", " ", t)), rel)
 
-    def test_index_cards_for_plugin_kit_and_skill_say_what_they_are_for(self):
-        t = (ROOT / "index.html").read_text(encoding="utf-8")
-        for pkg, label in (("chatgpt", "Bundle for four projects (not for plugin upload)"),
-                           ("chatgpt-plugin", "Plugin ZIP (every chat)"),
-                           ("chatgpt-project-kit", "Project kit ZIP (for topic projects)"),
-                           ("gemini-skill", "Skill ZIP (for Skills &gt; Upload)")):
-            self.assertRegex(t, r'data-pkg="%s" data-label="%s"' % (re.escape(pkg), re.escape(label)))
-        for s in ("Never uploaded", "Gemini reported no Python interpreter", "Tried only in part",
-                  "file of the same structure"):
+    def test_script_reads_only_its_own_manifest_and_says_when_a_file_is_missing(self):
+        t = (ROOT / "get/pages.js").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"fetch\(([^)]*)\)", t),
+                         ['base + "release/manifest.json", { cache: "no-cache" }', 'base + "release/sets.json"'])
+        # je Sprache ein Satz fuer eine Datei, die erst das naechste Release traegt
+        for s in ("not in release", "w wydaniu", "im Release"):
             self.assertIn(s, t, s)
-        # X1 07.12.2026: der Satz "This ZIP with the corrections has not been tested yet." steht nicht mehr auf der Karte
-        self.assertNotIn("has not been tested yet", t)
-        self.assertNotIn("nie był jeszcze testowany", t)
-        self.assertNotIn('data-pkg="gemini"', t)
-        self.assertEqual(t.count('href="get/gemini.html"'), 1)
-
-    def test_script_says_when_a_file_is_not_in_the_release_yet(self):
-        # gemini-skill steht erst mit dem naechsten Tag im Manifest: die Karte zeigt dann Text statt eines toten Knopfs
-        t = (ROOT / "get/pages.js").read_text(encoding="utf-8")
-        self.assertIn("This file is not in release", t)
-        self.assertIn("Tego pliku nie ma w wydaniu", t)
-
-    def test_vendor_pages_have_the_six_steps(self):
-        for rel in self.VENDOR_PAGES:
-            self.assertEqual(self.parse(rel).steps_li, 6, rel)
-
-    def test_copilot_page_names_the_upload_ways_and_their_status(self):
-        t = (ROOT / "get/copilot.html").read_text(encoding="utf-8")
-        for s in ("Which upload goes where", "Hochladen", "copilot-skill", "“Plug-Ins” &gt; “Add” (Hinzufügen) &gt; “Upload” (Hochladen)",
-                  "Neue Fähigkeit", "not verified", "Form tested, this ZIP not uploaded", "lost 7 of 10 hits", "Format wird nicht unterstützt", "unverified in this account", "TAR", "Do not</strong> drag a ZIP",
-                  "The uploaded package must contain a 'SKILL.md' file.", "exactly one 'SKILL.md' file, but found 4"):
-            self.assertIn(s.lower(), t.lower(), s)
-
-    def test_copilot_download_buttons_say_what_they_are_for(self):
-        # X1 lud das Buendel im Dialog "Skill hochladen" hoch (25.11.2026): die Knoepfe nennen ihren Zweck
-        t = (ROOT / "get/copilot.html").read_text(encoding="utf-8")
-        for pkg, label in (("copilot", "Bundle to unpack (not for Upload)"), ("copilot-skill", "Skill ZIP (for Plug-Ins &gt; Upload)"),
-                           ("copilot-plugin", "Plugin ZIP (not verified)")):
-            self.assertRegex(t, r'data-pkg="%s" data-label="%s"' % (re.escape(pkg), re.escape(label)))
-        self.assertIn('data-pkg="copilot" data-label="Bundle to unpack (not for Upload)"', (ROOT / "index.html").read_text(encoding="utf-8"))
-        self.assertIn('data-label', (ROOT / "get/pages.js").read_text(encoding="utf-8"))
-
-    def test_script_reads_only_its_own_manifest_and_has_a_fallback(self):
-        t = (ROOT / "get/pages.js").read_text(encoding="utf-8")
-        self.assertIn("release/manifest.json", t)
-        self.assertIn("archive/refs/heads/main.zip", t)
-        self.assertEqual(re.findall(r"fetch\(([^)]*)\)", t), ['base + "release/manifest.json", { cache: "no-cache" }', 'base + "release/sets.json"'])
 
     def test_first_contact_links_the_vendor_pages(self):
-        t = (ROOT / "1-start/first-contact.html").read_text(encoding="utf-8")
-        for v in ("copilot", "gemini", "chatgpt", "claude"):
-            self.assertIn(self.PAGES_URL + "get/%s.html" % v, t)
-
-    def test_header_sticker_says_beta(self):
-        """X1 07.12.2026: der Aufkleber im Seitenkopf nennt "Beta" statt "Entwurf", und nur dort ("Nur im
-        Seitenkopf", Wortlaut "beta / wersja beta"). product.json (stand), die Kopfzeilen der Setups und die
-        Fusszeilen der Assistenten behalten "robocza / draft". Der Test haelt beides fest, damit keine Seite
-        zurueckfaellt und niemand den Rest des Pakets still mitzieht."""
-        for rel in self.PAGES:
-            if fehlt(rel):
-                continue
-            t = (ROOT / rel).read_text(encoding="utf-8")
-            self.assertEqual(re.findall(r'<div class="sticker">([^<]*)</div>', t), ["beta / wersja beta"], rel)
-        if not fehlt("1-start/first-contact.html"):
-            t = (ROOT / "1-start/first-contact.html").read_text(encoding="utf-8")
-            self.assertEqual(re.findall(r'<div class="draft-sticker">([^<]*)</div>', t), ["wersja beta / beta"])
-        self.assertEqual(json.loads((ROOT / "product.json").read_text(encoding="utf-8"))["stand"], "robocza / draft")
+        for sprache in SPRACHEN:
+            t = (ROOT / seite("1-start/first-contact", sprache)).read_text(encoding="utf-8")
+            for v in ("copilot", "gemini", "chatgpt", "claude"):
+                self.assertIn(self.PAGES_URL + seite("get/" + v, sprache), t)
 
     def test_contact_is_only_the_university_address(self):
-        for rel in self.PAGES:
+        for _, _, rel in self.alle():
             t = (ROOT / rel).read_text(encoding="utf-8").lower()
-            # Seit dem Umzug des Repos in die Organisation (X1 25.11.2026) steht der Organisationsname in den Adressen
-            # (github.com/mentalping-ops/..., mentalping-ops.github.io). Nur Adressen sind ausgenommen, nie Text oder Kontakt (F-0091).
+            # Der Organisationsname steht in den Adressen. Nur Adressen sind ausgenommen, nie Text oder Kontakt (F-0091).
             t = t.replace("github.com/mentalping-ops/", "").replace("mentalping-ops.github.io", "")
             self.assertNotIn("mentalping", t, rel)
             self.assertNotIn("gmail", t, rel)
+
+
+@unittest.skipIf(TEILPAKET, "ein Sprachpaket traegt nur seine Sprache")
+class LanguageDocumentsTest(unittest.TestCase):
+    """Begleittexte und Anleitungen: jede Sprachfassung vorhanden, gleiche Abschnitte, keine zweite Sprache."""
+
+    def test_every_version_exists_with_the_same_headings(self):
+        for familie in DOKUMENTE:
+            with self.subTest(familie[0]):
+                ebenen = []
+                for rel in familie:
+                    self.assertTrue((ROOT / rel).is_file(), rel)
+                    text = re.sub(r"```.*?```", "", (ROOT / rel).read_text(encoding="utf-8"), flags=re.S)
+                    ebenen.append([len(m) for m in re.findall(r"^(#{1,4}) ", text, flags=re.M)])
+                self.assertEqual(ebenen[1], ebenen[0], familie[1])
+                self.assertEqual(ebenen[2], ebenen[0], familie[2])
+
+    def test_no_second_language(self):
+        for familie in DOKUMENTE:
+            for sprache, rel in zip(SPRACHEN, familie):
+                if not (ROOT / rel).is_file():
+                    continue  # das Fehlen meldet der Test darueber
+                with self.subTest(rel):
+                    text = (ROOT / rel).read_text(encoding="utf-8")
+                    # die Zeile mit den Verweisen auf die anderen Sprachfassungen nennt deren Namen
+                    text = "\n".join(z for z in text.split("\n")
+                                     if not ("Polski" in z and ("English" in z or "Deutsch" in z)))
+                    self.assertEqual(fremdsprache(text, sprache), [])
 
 
 if __name__ == "__main__":

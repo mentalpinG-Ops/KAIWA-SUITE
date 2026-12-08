@@ -2,7 +2,7 @@
 
 <img src="../../design/logo/kaiwa-logo.svg" alt="KAIWA" width="96">
 
-**Languages / języki:** [English](setup.en.md) · [Polski](setup.pl.md)
+**Languages:** [English](setup.en.md) · [Polski](setup.pl.md) · [Deutsch](setup.de.md)
 
 Product 26.01, version 0.2.3 (draft), 7 December 2026. Not released. Publisher: Denis Pokropski, BA in philosophy (University of Wrocław, 2019), master's student, College of Interdisciplinary Individual Studies (Kolegium Międzydziedzinowych Studiów Indywidualnych, KMSI), University of Wrocław.
 
@@ -24,12 +24,12 @@ Which way fits you: way A needs only a browser and suits most users. Way B is fo
 
 | Module | Way A: project folder | Way B: skill | Project files | Status |
 |---|---|---|---|---|
-| KAIWA: stream of consciousness (`strumień świadomości`) | `2-agents/claude/stream/` | `2-agents/claude/code/kaiwa-stream/` | 1 | draft, untested in Claude |
-| KAIWA: context map (`mapa kontekstu`) | `2-agents/claude/map/` | `2-agents/claude/code/kaiwa-map/` | 3 | draft, untested in Claude |
-| KAIWA: analysis (`analiza`) | `2-agents/claude/analysis/` | `2-agents/claude/code/kaiwa-analysis/` | 8 | draft, untested in Claude |
-| KAIWA: sources (`źródła`) | `2-agents/claude/sources/` | `2-agents/claude/code/kaiwa-sources/` | 2 | draft, untested in Claude |
+| KAIWA: stream of consciousness | `2-agents/claude/stream/` | `2-agents/claude/code/kaiwa-stream/` | 1 | draft, untested in Claude |
+| KAIWA: context map | `2-agents/claude/map/` | `2-agents/claude/code/kaiwa-map/` | 3 | draft, untested in Claude |
+| KAIWA: analysis | `2-agents/claude/analysis/` | `2-agents/claude/code/kaiwa-analysis/` | 8 | draft, untested in Claude |
+| KAIWA: sources | `2-agents/claude/sources/` | `2-agents/claude/code/kaiwa-sources/` | 2 | draft, untested in Claude |
 
-Each project folder holds `PROJECT.md` (name, description, first message, in Polish), `INSTRUCTIONS.txt` (project instructions) and `files.txt` (project files). Each skill folder holds one `SKILL.md` with the same instructions and a short preface for Claude Code. A skill is a folder with instructions that Claude Code loads when you call it. The project knowledge of a claude.ai project is the set of files that Claude reads in every chat of that project.
+Each project folder holds `PROJECT.md` (name, description, first message), `INSTRUCTIONS.txt` (project instructions) and `files.txt` (project files). Each skill folder holds one `SKILL.md` with the same instructions and a short preface for Claude Code. A skill is a folder with instructions that Claude Code loads when you call it. The project knowledge of a claude.ai project is the set of files that Claude reads in every chat of that project.
 
 ## Way A: set up one project in claude.ai
 
@@ -89,4 +89,4 @@ Before using recorded texts in coursework, check the rules of your university an
 
 Contact: Denis Pokropski, 285421@student.uwr.edu.pl.
 
-KAIWA SUITE · 26.01 · wersja 0.2.3 · wersja robocza / draft
+KAIWA SUITE · 26.01 · version 0.2.3 · draft

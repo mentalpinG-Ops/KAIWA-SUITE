@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="de" data-theme="hell" data-mode="sw" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIWA SUITE · 26.01 · Erster Kontakt</title>
+<link rel="stylesheet" href="../design/fonts/fonts.css">
+<link rel="stylesheet" href="../design/design-system/tokens.css">
+<style>
+
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--flaeche, #f1efe9);
+  color: var(--text, #14171f);
+  font-family: var(--font-text, "Space Grotesk", system-ui, -apple-system, Arial, sans-serif);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-6, 24px) var(--space-6, 24px) var(--space-12, 48px);
+}
+
+/* Dokumentkopf */
+.doc-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: var(--space-6, 24px);
+  align-items: center;
+  background: var(--text, #14171f);
+  color: var(--flaeche, #f1efe9);
+  padding: var(--space-6, 24px);
+  border-radius: var(--radius-0, 0px);
+  box-shadow: var(--schatten-hart, 6px 6px 0 #14171f);
+  overflow: hidden;
+}
+.doc-head-band {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 38%;
+  background: repeating-linear-gradient(
+    -35deg,
+    var(--signal, #ffed00) 0 18px,
+    transparent 18px 44px
+  );
+  opacity: 0.92;
+  pointer-events: none;
+}
+.doc-head > *:not(.doc-head-band) {
+  position: relative;
+  z-index: 1;
+}
+#header-icon svg { display: block; width: 100%; height: auto; }
+.wordmark {
+  font-family: var(--font-kopf, "Space Grotesk", system-ui, Arial, sans-serif);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 40px;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.wordmark span {
+  display: block;
+}
+.draft-sticker {
+  background: var(--signal, #ffed00);
+  color: var(--tinte, #14171f);
+  border: 3px solid var(--tinte, #14171f);
+  padding: 6px 12px;
+  font-family: var(--font-kopf, "Space Grotesk", system-ui, Arial, sans-serif);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+/* Intro banner */
+.intro-stage {
+  margin-top: var(--space-6, 24px);
+  background: var(--flaeche-hinweis, #e6e2d4);
+  border: 3px solid var(--text, #14171f);
+  box-shadow: var(--schatten-hart, 6px 6px 0 #14171f);
+  padding: var(--space-6, 24px);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-6, 24px);
+  align-items: center;
+}
+@media (max-width: 820px) {
+  .intro-stage { grid-template-columns: 1fr; }
+  .doc-head { grid-template-columns: 64px 1fr; }
+  .draft-sticker { grid-column: 1 / -1; justify-self: start; }
+}
+
+.intro-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2, 8px);
+}
+.intro-title {
+  margin: 0 0 var(--space-3, 12px);
+  font-family: var(--font-kopf, "Space Grotesk", system-ui, Arial, sans-serif);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 34px;
+}
+.intro-sub {
+  margin: 0 0 var(--space-4, 16px);
+  color: var(--text, #14171f);
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  align-items: center;
+}
+.btn {
+  appearance: none;
+  border: 3px solid var(--text, #14171f);
+  background: var(--flaeche, #f1efe9);
+  color: var(--text, #14171f);
+  padding: 8px 14px;
+  font-family: var(--font-kopf, "Space Grotesk", system-ui, Arial, sans-serif);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--signal, #ffed00);
+  color: var(--tinte, #14171f);
+}
+.btn[aria-pressed="true"] {
+  background: var(--tinte, #14171f);
+  color: var(--papier, #f1efe9);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--text, #14171f);
+  outline-offset: 2px;
+}
+
+/* KAIWA mark beside the intro text, a still picture */
+.mark-box {
+  border: 3px solid var(--text, #14171f);
+  background: var(--tinte, #14171f);
+  padding: var(--space-3, 12px);
+}
+.mark-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Target-group selector */
+.section-head {
+  margin-top: var(--space-8, 32px);
+  border-bottom: 6px solid var(--text, #14171f);
+  padding-bottom: var(--space-2, 8px);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+}
+.section-head h2 {
+  margin: 0;
+  font-family: var(--font-kopf, "Space Grotesk", system-ui, Arial, sans-serif);
+  font-weight: 700;
+  font-size: 22px;
+}
+.section-head .muted {
+  color: var(--text-gedaempft, #4a4f5a);
+  font-size: 14px;
+}
+
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4, 16px);
+  margin-top: var(--space-4, 16px);
+}
+@media (max-width: 960px) {
+  .persona-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .persona-grid { grid-template-columns: 1fr; }
+}
+
+.persona-card {
+  text-align: left;
+  background: var(--flaeche, #f1efe9);
+  border: 3px solid var(--text, #14171f);
+  padding: var(--space-4, 16px);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+.persona-card.active {
+  background: var(--signal, #ffed00);
+  color: var(--tinte, #14171f);
+  box-shadow: var(--schatten-hart, 6px 6px 0 #14171f);
+}
+.persona-step {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.persona-name {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+}
+.persona-desc {
+  font-size: 14px;
+  line-height: 20px;
+}
+.persona-card.active .muted {
+  color: var(--tinte, #14171f);
+}
+.muted {
+  color: var(--text-gedaempft, #4a4f5a);
+}
+
+/* Recommended path box */
+.vendor-links { margin: 24px 0; }
+.vendor-links h2 { margin: 0 0 8px; }
+.vendor-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.vendor-row .btn { display: inline-block; text-decoration: none; color: inherit; }
+.recommendation-box {
+  margin-top: var(--space-6, 24px);
+  background: var(--flaeche-hinweis, #e6e2d4);
+  border: 3px solid var(--text, #14171f);
+  box-shadow: var(--schatten-hart, 6px 6px 0 #14171f);
+  padding: var(--space-6, 24px);
+}
+.rec-badge {
+  display: inline-block;
+  background: var(--signal, #ffed00);
+  color: var(--tinte, #14171f);
+  border: 2px solid var(--tinte, #14171f);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2, 8px);
+}
+.rec-list {
+  margin: var(--space-3, 12px) 0 0;
+  padding-left: 20px;
+}
+.rec-list li {
+  margin-bottom: 6px;
+}
+
+/* Hinweisfeld do sprawdzenia */
+.check-notice {
+  margin-top: var(--space-6, 24px);
+  background: var(--signal, #ffed00);
+  color: var(--tinte, #14171f);
+  border: 3px solid var(--tinte, #14171f);
+  box-shadow: var(--schatten-hart, 6px 6px 0 #14171f);
+  padding: var(--space-4, 16px);
+  font-size: 14px;
+  line-height: 20px;
+}
+.check-notice strong {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Fusszeile */
+.doc-foot {
+  margin-top: var(--space-8, 32px);
+  border-top: 6px solid var(--text, #14171f);
+  padding-top: var(--space-2, 8px);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4, 16px);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-gedaempft, #4a4f5a);
+  font-variant-numeric: tabular-nums;
+}
+.doc-foot b {
+  color: var(--text, #14171f);
+}
+.commit-ph {
+  background: var(--signal, #ffed00);
+  color: var(--tinte, #14171f);
+  border: 2px dashed var(--tinte, #14171f);
+  padding: 0 6px;
+}
+
+/* Language and logo mode, top right. Shown with get/pages.js only: the ZIP holds this page without get/. */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.head-controls { grid-column: 1 / -1; grid-row: 1; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; min-width: 0; }
+.head-controls label { display: none; }
+.js-pages .head-controls label { display: block; position: relative; }
+.head-controls select { font: inherit; font-size: 13px; line-height: 19px; max-width: 100%; padding: 3px 6px; border-radius: 0; border: 2px solid var(--tinte, #14171f); background: var(--papier, #f1efe9); color: var(--tinte, #14171f); }
+.head-controls #mode { font-size: 11px; line-height: 16px; padding: 2px 4px; }
+.head-controls select:focus-visible { outline: 2px solid var(--signal, #ffed00); outline-offset: 2px; }
+.head-controls noscript a { display: inline-block; padding: 2px 6px; background: var(--tinte, #14171f); color: var(--papier, #f1efe9); }
+[data-mode="spectrum"] .doc-head-band { background: repeating-linear-gradient(-35deg, #E40303 0 14px, #FF8C00 14px 28px, #FFED00 28px 42px, #008026 42px 56px, #24408E 56px 70px, #732982 70px 84px); }
+[data-mode="spectrum"] .draft-sticker { background: linear-gradient(90deg, #EB8582, #F7C280, #F7EE80, #85BD91, #95A0C0, #B896BB); }
+[data-mode="shift"] .doc-head-band { background: repeating-linear-gradient(-35deg, #5BCEFA 0 14px, #F5A9B8 14px 28px, #FFFFFF 28px 42px, #F5A9B8 42px 56px, #5BCEFA 56px 70px); }
+[data-mode="shift"] .draft-sticker { background: linear-gradient(90deg, #AEE0F1, #F3D0D3, #F7F6F3, #F3D0D3, #AEE0F1); }
+.page { overflow-wrap: break-word; }
+.persona-grid > *, .intro-stage > * { min-width: 0; }
+</style>
+</head>
+<body>
+<div class="page" id="app">
+  <header class="doc-head">
+    <div class="doc-head-band" aria-hidden="true"></div>
+    <div id="header-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="KAIWA"><title>KAIWA</title><rect width="320" height="320" rx="48" fill="#14171F"/><g transform="translate(-126.44 -52.76) scale(0.71111)"><path fill="#F1EFE9" d="M275 175H349V277L448 175H522L409 292L469 354V410H446L349 317V410H275Z"/><rect fill="#FFED00" x="488" y="353" width="57" height="57"/></g></svg></div>
+    <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
+    <div class="draft-sticker">beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Sprache</span><select id="lang">
+        <option value="first-contact.html" lang="en">English</option>
+        <option value="first-contact.pl.html" lang="pl">Polski</option>
+        <option value="first-contact.de.html" lang="de" selected>Deutsch</option>
+      </select></label>
+      <label><span class="vh">Logo-Modus</span><select id="mode">
+        <option value="sw">schwarzweiß</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="first-contact.html" lang="en">English</a> <a href="first-contact.pl.html" lang="pl">Polski</a></noscript>
+    </div>
+  </header>
+
+  <section class="intro-stage" aria-label="Erster Kontakt">
+    <div>
+      <div class="intro-kicker">Erster Kontakt · Produkt 26.01</div>
+      <h1 class="intro-title">Wähle den Weg nach deiner eigenen Arbeitsweise</h1>
+      <p class="intro-sub">
+        KAIWA verbindet das Diktatprotokoll mit SHA-256-Hash, eine Kontextkarte, die Analyse mit offengelegten Theorierahmen und die Suche im offenen Zugang. Wähle deine Starteinrichtung danach, wie du schon mit KI und Dateien arbeitest, kein bestimmtes Werkzeug oder Abonnement ist vorgeschrieben.
+      </p>
+      <div class="controls-row">
+        <button type="button" class="btn" id="btn-theme" aria-pressed="false">Farbschema: hell</button>
+      </div>
+    </div>
+
+    <div class="mark-box">
+      <svg class="mark-svg" viewBox="165 150 490 285" role="img" aria-label="KAIWA-Zeichen „K.“">
+        <rect x="165" y="150" width="490" height="285" fill="#14171f"/>
+        <path fill="#f1efe9" d="M275 175H349V277L448 175H522L409 292L469 354V410H446L349 317V410H275Z"/>
+        <rect fill="#ffed00" x="488" y="353" width="57" height="57"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>1. Stufen nach Zielgruppe</h2>
+    <span class="muted">Klicke eine Karte an, um das empfohlene Paket und die Schritte zu sehen</span>
+  </div>
+
+  <div class="persona-grid" role="group" aria-label="Auswahl der Zielgruppe">
+    <button type="button" class="persona-card active" data-tier="chat" aria-pressed="true">
+      <div>
+        <div class="persona-step">Stufe 1 · Ohne Einrichtung</div>
+        <div class="persona-name">Gespräch im Chat</div>
+        <div class="persona-desc">Für den Einstieg im Browser: Du hängst eine Datei an und legst sofort los. Ohne Einrichtung, in Gemini nicht getestet.</div>
+      </div>
+      <div class="muted">Paket: setup-dialog.md + Anweisungen des Moduls</div>
+    </button>
+
+    <button type="button" class="persona-card" data-tier="agent" aria-pressed="false">
+      <div>
+        <div class="persona-step">Stufe 2 · Festes Modul</div>
+        <div class="persona-name">Agent / Skill / Gem</div>
+        <div class="persona-desc">Für regelmäßige Arbeit in Copilot, Gemini (Skills/Gems) oder in Projekten mit fertigen Rollen. Dauerhafte Anweisungen je Aufgabe.</div>
+      </div>
+      <div class="muted">Paket: 2-agents/copilot/*, 2-agents/gemini/* und 2-agents/chatgpt/* (nur teilweise erprobt, siehe die Seite deines Assistenten)</div>
+    </button>
+
+    <button type="button" class="persona-card" data-tier="drive" aria-pressed="false">
+      <div>
+        <div class="persona-step">Stufe 3 · Dateien und Register</div>
+        <div class="persona-name">Laufwerk und Tabellen</div>
+        <div class="persona-desc">Für die Arbeit mit <code>.xlsx</code>-Tabellen, Diktaten, Kontextkarte und Protokollen in einem Ordner. Strukturierte Dateien und Herkunftsnachweise.</div>
+      </div>
+      <div class="muted">Paket: method/protocols/, method/prompts/, 3-templates/, 4-without-ai/</div>
+    </button>
+
+    <button type="button" class="persona-card" data-tier="cli" aria-pressed="false">
+      <div>
+        <div class="persona-step">Stufe 4 · Skripte und Tests</div>
+        <div class="persona-name">Lokales Python und CLI</div>
+        <div class="persona-desc">Zum Prüfen der SHA-256-Hashes, Validieren der Karte und Testen des Pakets im Terminal. Lokale Reproduzierbarkeit und Kontrollen.</div>
+      </div>
+      <div class="muted">Paket: tools/*.py + test_package.py</div>
+    </button>
+  </div>
+
+  <section class="recommendation-box" id="rec-box" aria-live="polite">
+    <div class="rec-badge" id="rec-badge">Gewählt: Stufe 1 · Chatten und anhängen</div>
+    <h3 id="rec-title" style="margin:0 0 8px;">Schnellstart ohne Einrichtung des Kontos</h3>
+    <p id="rec-summary" style="margin:0;">Geeignet für den Anfang oder wenn ein Konto keinen Zugang zu eigenen Agenten, Skills oder Gems hat.</p>
+    <ol class="rec-list" id="rec-steps"><li>Hänge eine Startdatei aus dem Paket an (zum Beispiel 2-agents/gemini/setup-dialog.md oder eine passende Vorlage aus 3-templates/).</li><li>Schreibe „start“ und wähle ein Modul: Bewusstseinsstrom, Kontextkarte, Analyse oder Quellen (für Gemini führt der Setup-Dialog durch die Wahl, für Copilot, ChatGPT und Claude siehe deren Anleitungen).</li><li>Lade nach der Sitzung die erzeugte .xlsx-Datei herunter und speichere sie in deinem Arbeitsordner.</li></ol>
+  </section>
+
+  <section class="vendor-links" aria-labelledby="vendors-h">
+    <h2 id="vendors-h">2. Schritte für deinen Assistenten</h2>
+    <p>Eine Seite je Assistent, vom Herunterladen bis zum ersten Test.</p>
+    <div class="vendor-row">
+      <a class="btn" href="https://mentalping-ops.github.io/KAIWA-SUITE/get/copilot.de.html">Microsoft 365 Copilot</a>
+      <a class="btn" href="https://mentalping-ops.github.io/KAIWA-SUITE/get/gemini.de.html">Google Gemini</a>
+      <a class="btn" href="https://mentalping-ops.github.io/KAIWA-SUITE/get/chatgpt.de.html">ChatGPT</a>
+      <a class="btn" href="https://mentalping-ops.github.io/KAIWA-SUITE/get/claude.de.html">Claude</a>
+    </div>
+  </section>
+
+  <aside class="check-notice" role="note">
+    <strong>Zu prüfen:</strong> Welche Funktionen ein bestimmtes Konto hat (zum Beispiel Codeausführung, Skills, Gems oder Drive-Erweiterungen), hängt von der Region und den Einstellungen der Administration ab. Der SHA-256-Hash bestätigt die Unversehrtheit der Aufzeichnung, er ersetzt weder die eigene Lektüre der Datei noch eine inhaltliche Beurteilung.
+  </aside>
+
+  <footer class="doc-foot">
+    <span><b>KAIWA</b> · 26.01 · Version 0.2.3 · commit <span class="commit-ph">⟨commit⟩</span></span>
+    <span>Seite 1 von 1</span>
+  </footer>
+</div>
+
+<script>
+const TIERS = {
+  "chat": {
+    "badge": "Gewählt: Stufe 1 · Chatten und anhängen",
+    "title": "Start in einem Gespräch, ohne dauerhafte Agenten anzulegen",
+    "summary": "Geeignet für den Anfang oder wenn ein Konto keinen Zugang zu eigenen Agenten, Skills oder Gems hat.",
+    "steps": [
+      "Hänge eine Startdatei aus dem Paket an (zum Beispiel 2-agents/gemini/setup-dialog.md oder eine passende Vorlage aus 3-templates/).",
+      "Schreibe „start“ und wähle ein Modul: Bewusstseinsstrom, Kontextkarte, Analyse oder Quellen (für Gemini führt der Setup-Dialog durch die Wahl, für Copilot, ChatGPT und Claude siehe deren Anleitungen).",
+      "Lade nach der Sitzung die erzeugte .xlsx-Datei herunter und speichere sie in deinem Arbeitsordner."
+    ]
+  },
+  "agent": {
+    "badge": "Gewählt: Stufe 2 · Agent / Skill / Gem",
+    "title": "Eine dauerhafte Einrichtung der Module für das gewählte KI-Produkt",
+    "summary": "Geeignet, wenn du die vier Module (Bewusstseinsstrom, Karte, Analyse, Quellen) bereit haben willst, ohne die Regeln in jeden Chat einzufügen.",
+    "steps": [
+      "Wähle den Ordner des Zielpakets (zum Beispiel 2-agents/copilot/* für Microsoft 365 Copilot oder 2-agents/gemini/* für Google Gemini, 2-agents/chatgpt/* für ChatGPT-Projekte).",
+      "Kopiere die Felder für Name und Beschreibung sowie die vollständigen Anweisungen des gewählten Moduls.",
+      "Teste mit dem Befehl „start“ und prüfe, ob der nötige Code-Interpreter in deinem Konto funktioniert."
+    ]
+  },
+  "drive": {
+    "badge": "Gewählt: Stufe 3 · Laufwerk und Register",
+    "title": "Arbeit mit Diktatdateien, Kontextkarte und Protokollen",
+    "summary": "Geeignet, um Notizen, Ziele, die Herkunft von Aussagen und die Kontrolle vor der Veröffentlichung systematisch zu führen.",
+    "steps": [
+      "Halte Diktatdateien (dictation-*.xlsx), die Karte (mapa-*.xlsx) und die Register (4-without-ai/registers.xlsx) in einem geordneten Ordner.",
+      "Trenne eigene Notizen von den Vorschlägen des Assistenten und halte Lücken als Fragen zum eigenen Nachdenken fest.",
+      "Gehe vor der Abgabe oder Veröffentlichung die Kontrollschritte aus method/protocols/ und 3-templates/ durch."
+    ]
+  },
+  "cli": {
+    "badge": "Gewählt: Stufe 4 · Lokales Python und CLI",
+    "title": "Lokale Prüfung der Hashes, Validierung der Karte und Tests des Pakets",
+    "summary": "Geeignet für Menschen, die lokal im Terminal arbeiten und die Dateien und die Integrität des Pakets unabhängig prüfen wollen.",
+    "steps": [
+      "Führe die Skripte in tools/ (dictation_ledger.py, context.py, search.py, office.py) in einer lokalen Python-Umgebung aus.",
+      "Prüfe vor einem geplanten Release des Pakets die SHA-256-Hashes und die Übereinstimmung der Struktur.",
+      "Halte beim Abgleich mit der Cloud von Hand Ordnung und veröffentliche nichts ohne eigene Prüfung."
+    ]
+  }
+};
+
+function renderTier(key) {
+  const t = TIERS[key];
+  document.getElementById("rec-badge").textContent = t.badge;
+  document.getElementById("rec-title").textContent = t.title;
+  document.getElementById("rec-summary").textContent = t.summary;
+  const ol = document.getElementById("rec-steps");
+  ol.innerHTML = "";
+  t.steps.forEach((s) => {
+    const li = document.createElement("li");
+    li.textContent = s;
+    ol.appendChild(li);
+  });
+  document.querySelectorAll(".persona-card").forEach((btn) => {
+    const active = btn.dataset.tier === key;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
+document.querySelectorAll(".persona-card").forEach((btn) => {
+  btn.addEventListener("click", () => renderTier(btn.dataset.tier));
+});
+
+document.getElementById("btn-theme").addEventListener("click", (e) => {
+  const root = document.documentElement;
+  const isDark = root.getAttribute("data-theme") === "dunkel";
+  const nextTheme = isDark ? "hell" : "dunkel";
+  root.setAttribute("data-theme", nextTheme);
+  e.currentTarget.setAttribute("aria-pressed", String(!isDark));
+  e.currentTarget.textContent = !isDark ? "Farbschema: dunkel" : "Farbschema: hell";
+});
+
+renderTier("chat");
+</script>
+<script src="../get/pages.js"></script>
+</body>
+</html>

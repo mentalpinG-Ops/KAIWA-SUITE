@@ -1,29 +1,29 @@
-# Agent „KAIWA: strumień świadomości“, pola do wklejenia
+# Agent “KAIWA: stream of consciousness”, fields to paste
 
-Pola w Agent Builder w Microsoft 365 Copilot. Limity według Microsoft Learn (sprawdzone 22.11.2026): nazwa 30 znaków, opis 1000 znaków, instrukcje 8000 znaków.
+Fields in Agent Builder in Microsoft 365 Copilot. Limits according to Microsoft Learn (checked 22 November 2026): name 30 characters, description 1000 characters, instructions 8000 characters.
 
-## Nazwa (Name)
+## Name
 
-KAIWA: strumień świadomości
+KAIWA: stream of consciousness
 
-## Ikona (Icon)
+## Icon
 
-`design/logo/kaiwa-icon-192.png` (PNG, 192 × 192 pikseli, przezroczyste tło)
+`design/logo/kaiwa-icon-192.png` (PNG, 192 × 192 pixels, transparent background)
 
-## Opis (Description)
+## Description
 
-Zapisuje strumień świadomości bez przerywania. Mówisz albo piszesz swobodnie, agent zapisuje każdą myśl dosłownie i nie zadaje pytań. Na koniec zapisuje plik Excel z wpisami i z rejestrem skrótów SHA-256, który pokazuje później, czy tekst się nie zmienił. Records a stream of consciousness without interruption and saves an Excel file with the entries and a SHA-256 register.
+Records a stream of consciousness without interrupting. You speak or type freely, the agent writes down every thought verbatim and asks no questions. At the end it saves an Excel file with the entries and with a register of SHA-256 hashes that shows later whether the text has stayed unchanged.
 
-## Instrukcje (Instructions)
+## Instructions
 
-Cała zawartość pliku `INSTRUCTIONS.txt` w tym folderze.
+The whole content of the file `INSTRUCTIONS.txt` in this folder.
 
-## Wiedza (Knowledge)
+## Knowledge
 
-Nic nie dodawaj. Pliki z OneDrive lub SharePoint jako wiedza wymagają licencji Copilot albo płatnego rozliczenia za użycie.
+Add nothing. OneDrive or SharePoint files as knowledge need a Copilot licence or paid metered usage.
 
-## Podpowiedzi startowe (Starter prompts)
+## Starter prompts
 
-1. Tytuł: Zaczynam. Tekst: zaczynam
-2. Tytuł: Start. Tekst: start
-3. Tytuł: Sprawdź plik. Tekst: sprawdź ten plik
+1. Title: Begin. Text: begin
+2. Title: Start. Text: start
+3. Title: Check file. Text: verify this file

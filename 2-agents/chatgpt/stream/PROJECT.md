@@ -1,31 +1,31 @@
-# Projekt „KAIWA: strumień świadomości”, pola do wklejenia (ChatGPT)
+# Project “KAIWA: stream of consciousness”, fields to paste (ChatGPT)
 
-Projekt w ChatGPT (Projects). Wersja robocza, nieprzetestowana w ChatGPT. Konfiguracja: `2-agents/chatgpt/setup.pl.md`.
+Project in ChatGPT (Projects). Draft, untested in ChatGPT. Setup: `2-agents/chatgpt/setup.en.md`.
 
-## Nazwa projektu
+## Project name
 
-KAIWA: strumień świadomości
+KAIWA: stream of consciousness
 
-## Opis (dla ciebie, ChatGPT go nie wymaga)
+## Description (for you, ChatGPT does not require it)
 
-Zapisuje strumień świadomości bez przerywania. Mówisz albo piszesz swobodnie, agent zapisuje każdą myśl dosłownie i nie zadaje pytań. Na koniec zapisuje plik Excel z wpisami i z rejestrem skrótów SHA-256, który pokazuje później, czy tekst się nie zmienił. Records a stream of consciousness without interruption and saves an Excel file with the entries and a SHA-256 register.
+Records a stream of consciousness without interrupting. You speak or type freely, the agent writes down every thought verbatim and asks no questions. At the end it saves an Excel file with the entries and with a register of SHA-256 hashes that shows later whether the text has stayed unchanged.
 
-## Instrukcje projektu (Project settings)
+## Project instructions (Project settings)
 
-Cała zawartość pliku `2-agents/chatgpt/stream/INSTRUCTIONS.txt`.
+The whole content of the file `2-agents/chatgpt/stream/INSTRUCTIONS.txt`.
 
-## Pliki projektu (1, jedno wgranie)
+## Project files (1, one upload)
 
 1. `3-templates/tool-disclosure.pl.md`
 
-Ta sama lista w `files.txt`.
+The same list is in `files.txt`.
 
-## Pierwsza wiadomość w nowej rozmowie
+## First message in a new chat
 
 ```text
 start
 ```
 
-## Co dołączasz w rozmowie
+## What you attach in the chat
 
-Nic. Agent tworzy plik `dictation-RRRR-MM-DD-GGMM.xlsx`, który pobierasz.
+Nothing. The agent creates the file `dictation-YYYY-MM-DD-HHMM.xlsx`, which you download.

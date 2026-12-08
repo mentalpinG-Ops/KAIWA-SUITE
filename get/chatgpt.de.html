@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de" data-theme="hell" data-mode="sw" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIWA SUITE · ChatGPT · Schritte</title>
+<link rel="icon" href="../design/logo/kaiwa-icon-32.png">
+<link rel="stylesheet" href="../design/fonts/fonts.css">
+<link rel="stylesheet" href="../design/design-system/tokens.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#steps">Zu den Schritten springen</a>
+<div class="page">
+  <header class="doc-head">
+    <div class="band" aria-hidden="true"></div>
+    <img id="logo" src="../design/design-system/assets/Logos/kaiwa-icon-dunkel.svg" alt="KAIWA">
+    <div>
+      <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
+      <div class="meta">ChatGPT · Paket 26.01 · Version 0.2.3</div>
+    </div>
+    <div class="sticker">beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Sprache</span><select id="lang">
+        <option value="chatgpt.html" lang="en">English</option>
+        <option value="chatgpt.pl.html" lang="pl">Polski</option>
+        <option value="chatgpt.de.html" lang="de" selected>Deutsch</option>
+      </select></label>
+      <label><span class="vh">Logo-Modus</span><select id="mode">
+        <option value="sw">schwarzweiß</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="chatgpt.html" lang="en">English</a> <a href="chatgpt.pl.html" lang="pl">Polski</a></noscript>
+    </div>
+  </header>
+  <p class="crumb"><a href="../index.de.html">Alle Assistenten</a></p>
+
+  <section class="stack">
+    <h1>KAIWA SUITE in ChatGPT</h1>
+    <p>Vom Herunterladen des Plugin-ZIP bis zum ersten Test in ChatGPT. Nur teilweise erprobt, siehe <a href="#tst">Teststand</a>.</p>
+  </section>
+
+  <ol class="steps" id="steps">
+<li><h2>Herunterladen</h2><p>Lade das Plugin-ZIP herunter. Es enthält ein Plugin mit vier Skills: Analyse, Kontextkarte, Quellen und Bewusstseinsstrom. Plugin-Version 0.2.3-chatgpt.1, 16 Theorierahmen, keine Skripte, keine MCP-Werkzeuge.</p><div class="dl" data-pkg="chatgpt-plugin" data-label="Plugin-ZIP (jeder Chat)" aria-live="polite">Wird geladen…</div></li>
+<li><h2>Nicht entpacken</h2><p>Entpacke die Datei nicht. Du lädst das ZIP so hoch, wie es ist. Diese Seite ist für ein ChatGPT-Go-Konto geschrieben.</p></li>
+<li><h2>Installieren</h2><p>Wähle „Plugins“ &gt; „Hinzufügen“ &gt; „Plugin-Archiv hochladen“ und dann das ZIP. Die Bezeichnungen stammen aus der deutschen Oberfläche (November 2026), in deinem Konto können sie anders lauten.</p><p>Ist schon ein Plugin „kaiwa-suite“ mit höherer Versionsnummer installiert, lösche es zuerst, sonst wird das Hochladen abgelehnt. Das Plugin ist für jeden Chat des Kontos gedacht, auch innerhalb eines Projekts, und du findest es im Plus-Menü.</p></li>
+<li><h2>Erster Test</h2><ol><li>Öffne einen neuen Chat, wähle KAIWA Suite im Plus-Menü, hänge eine Datei an und schreibe „start“. ChatGPT soll zuerst ein Startmenü zeigen und vor deiner Wahl nichts analysieren.</li><li>Für den Bewusstseinsstrom öffne einen weiteren neuen Chat, rufe den Skill <code>stream-of-consciousness</code> beim Namen auf und schreibe „start“. ChatGPT soll ein kurzes Stück Python-Code ausführen und „OK“ zeigen. Prüfe die Datei nach der Sitzung, das „OK“ allein beweist nichts.</li><li>Gib zwei Testsätze ein und schreibe dann „koniec“ (Ende). Lade die Datei <code>dictation-JJJJ-MM-TT-HHMM.xlsx</code> herunter und prüfe die Blätter „entries“, „register“ und „tool“.</li></ol></li>
+<li><h2>Bekannte Grenzen</h2><ul><li>Nur teilweise erprobt, siehe <a href="#tst">Teststand</a>. Alles, was dort nicht genannt ist, ist in ChatGPT nicht getestet.</li><li>Nutze pro Chat nur ein KAIWA-Modul.</li><li>Das Plugin führt keine Skripte des Pakets aus. Excel-Dateien und Hashes stammen aus Code, den ChatGPT selbst ausführt, prüfe also die Dateien.</li><li>Lade die Dateien, die ChatGPT erzeugt, sofort herunter. Gehe nicht davon aus, dass sie nach dem Ende des Chats verfügbar bleiben (ungeprüft).</li><li>Lege für die Kontextkarte zu Beginn jeder Sitzung fest, welche Kartendatei gilt, und hänge sie an den Chat an.</li><li>Ein Hash zeigt, dass sich der Text in der Datei nach der Aufzeichnung nicht verändert hat. Er zeigt nicht, dass das Modell deine Worte genau übernommen hat.</li><li>Frühere Chats sind kein Nachweis der Herkunft. Die Herkunft steht nur in den Spalten der Kartendatei.</li></ul></li>
+<li><h2>Hilfe</h2><p>Die vollständige Anleitung: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/2-agents/chatgpt/setup.de.md">2-agents/chatgpt/setup.de.md</a>.</p><p>Die Anleitung beschreibt auch zwei andere Wege, ein Projekt-Set für Themenprojekte und vier getrennte Projekte.</p><p>Fragen und Befunde: Denis Pokropski, 285421@student.uwr.edu.pl. Welche KI-Werkzeuge an dem Paket mitgewirkt haben, steht in <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.de.md">DISCLOSURE</a>.</p></li>
+  </ol>
+
+  <section class="stack" aria-labelledby="tst">
+    <h2 id="tst">Teststand</h2>
+    <p>Erprobt (November 2026, ChatGPT-Go-Konto): das Installieren des Plugins und sein Auffinden im Plus-Menü mit seinem Symbol sowie die Analyse in einer früheren Version. In diesen Läufen hielt die Analyse nicht jede Regel ein: Das Menübild fehlte, ein Schritt wurde übersprungen, der Kontext wurde nicht wortwörtlich übernommen, ein Theorierahmen wurde ohne seinen vollen Text angewandt. Die Anweisungen wurden danach korrigiert und nicht erneut ausgeführt.</p>
+    <p>Nicht erprobt: Bewusstseinsstrom, Kontextkarte, Quellen, das Projekt-Set, die vier Projekte.</p>
+    <p>Achtung: Prüfe jede Datei und jeden Hash, den ChatGPT erzeugt.</p>
+  </section>
+
+  <footer class="foot">
+    <span><b>KAIWA</b> · 26.01 · Version 0.2.3 · <span id="release-stamp">Release noch nicht veröffentlicht</span></span>
+    <span>Eigene Inhalte unter CC BY-NC-SA 4.0, ausgenommen <code>method/</code> (CC BY-SA 4.0) und <code>design/fonts/</code> (OFL), siehe <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/LICENSE">LICENSE</a> · KI-Einsatz: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.de.md">DISCLOSURE</a> · Rückmeldungen: Denis Pokropski, 285421@student.uwr.edu.pl</span>
+  </footer>
+</div>
+<script src="pages.js"></script>
+</body>
+</html>

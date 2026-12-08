@@ -1,32 +1,32 @@
-# Projekt „KAIWA: źródła”, pola do wklejenia (ChatGPT)
+# Project “KAIWA: sources”, fields to paste (ChatGPT)
 
-Projekt w ChatGPT (Projects). Wersja robocza, nieprzetestowana w ChatGPT. Konfiguracja: `2-agents/chatgpt/setup.pl.md`.
+Project in ChatGPT (Projects). Draft, untested in ChatGPT. Setup: `2-agents/chatgpt/setup.en.md`.
 
-## Nazwa projektu
+## Project name
 
-KAIWA: źródła
+KAIWA: sources
 
-## Opis (dla ciebie, ChatGPT go nie wymaga)
+## Description (for you, ChatGPT does not require it)
 
-Szuka literatury naukowej w otwartym dostępie według protokołu źródeł: każde trafienie z poziomem weryfikacji, brak trafień zapisany jako brak w danym wyszukiwaniu, agent ma niczego nie wymyślać. Tabela pasuje do arkusza „zrodla” w Excel. Finds open access literature with a verification level for every hit.
+Searches for open access scholarly literature by the source protocol: every hit with a verification level, no hits recorded as none in that search, the agent is to invent nothing. The table fits the sheet “zrodla” in Excel.
 
-## Instrukcje projektu (Project settings)
+## Project instructions (Project settings)
 
-Cała zawartość pliku `2-agents/chatgpt/sources/INSTRUCTIONS.txt`.
+The whole content of the file `2-agents/chatgpt/sources/INSTRUCTIONS.txt`.
 
-## Pliki projektu (2, jedno wgranie)
+## Project files (2, one upload)
 
 1. `method/protocols/source-protocol.md`
 2. `3-templates/tool-disclosure.pl.md`
 
-Ta sama lista w `files.txt`.
+The same list is in `files.txt`.
 
-## Pierwsza wiadomość w nowej rozmowie
+## First message in a new chat
 
 ```text
-start. Temat poszukiwań: <temat w jednym zdaniu>.
+start. Topic of the search: <topic in one sentence>.
 ```
 
-## Co dołączasz w rozmowie
+## What you attach in the chat
 
-Nic na stałe. Tabelę trafień możesz przenieść do arkusza „zrodla” w `4-without-ai/registers.xlsx`.
+Nothing permanent. You can move the table of hits into the sheet “zrodla” in `4-without-ai/registers.xlsx`.

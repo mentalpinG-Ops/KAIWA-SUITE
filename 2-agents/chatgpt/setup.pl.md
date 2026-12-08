@@ -2,7 +2,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../../design/logo/kaiwa-logo-hell.svg"><img src="../../design/logo/kaiwa-logo.svg" alt="KAIWA" width="240"></picture>
 
-**Languages / języki:** [English](setup.en.md) · [Polski](setup.pl.md)
+**Języki:** [English](setup.en.md) · [Polski](setup.pl.md) · [Deutsch](setup.de.md)
 
 Produkt 26.01, wersja 0.2.3 (robocza), 07.12.2026. Nie wydana. Wydawca: Denis Pokropski, lic. filozofii (Uniwersytet Wrocławski, 2019), student studiów II stopnia, Kolegium Międzydziedzinowych Studiów Indywidualnych (KMSI), Uniwersytet Wrocławski, kierunek wiodący komunikacja wizerunkowa, druga dyscyplina kulturoznawstwo, kontakt: 285421@student.uwr.edu.pl. Pakiet przenosi metodę KAIWA do ChatGPT. Każdy z czterech agentów to osobny projekt (Projects), czyli folder w ChatGPT z własnymi instrukcjami, plikami i rozmowami.
 
@@ -10,7 +10,7 @@ Stan: wersja robocza. Część „Przetestowany stan” poniżej mówi, co spraw
 
 ## Pobranie pakietu
 
-Otwórz stronę pakietu https://mentalping-ops.github.io/KAIWA-SUITE/, wybierz dostawcę „ChatGPT” i naciśnij przycisk pobierania. Rozpakuj plik ZIP do wybranego folderu. Wszystkie ścieżki w tej instrukcji zaczynają się w tym folderze.
+Otwórz stronę pakietu https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html, naciśnij przycisk pobierania na karcie „ChatGPT” i nie rozpakowuj pliku ZIP. To jest wtyczka (droga 1), strona pakietu daje dla ChatGPT tylko ten plik. Dwie pozostałe drogi potrzebują plików pakietu: pobierz `KAIWA-SUITE-chatgpt-pl-<wersja>.zip` z wydań pod adresem https://github.com/mentalpinG-Ops/KAIWA-SUITE/releases i rozpakuj do wybranego folderu. Wszystkie ścieżki w tej instrukcji zaczynają się w tym folderze.
 
 ## Czego potrzebujesz
 
@@ -20,17 +20,17 @@ Otwórz stronę pakietu https://mentalping-ops.github.io/KAIWA-SUITE/, wybierz d
 
 ## Trzy drogi
 
-1. **Wtyczka dla całego konta.** Wtyczka KAIWA Suite niesie cztery moduły jako skille i działa w każdym czacie konta, także w projekcie. ZIP `KAIWA-SUITE-chatgpt-plugin-<wersja>.zip` ze strony pakietu (sekcja „Plugin for every chat”), instalacja przez Plugins, dodaj, prześlij archiwum wtyczki. Źródła w `2-agents/chatgpt/plugin/`, budowa przez `tools/chatgpt_plugin.py`.
-2. **Projekt-Set do każdego projektu tematycznego.** To, czego wtyczka nie niesie, trafia do projektu: `2-agents/chatgpt/project-kit/` zawiera instrukcje projektu (`INSTRUCTIONS.txt`), rejestry `registers.xlsx`, szablon Word i instrukcję bez AI. Każdy projekt tematyczny dostaje te same pliki i ma własny stan. Kroki w `project-kit/PROJECT.md`. ZIP `KAIWA-SUITE-chatgpt-project-kit-<wersja>.zip`.
+1. **Wtyczka dla całego konta.** Wtyczka KAIWA Suite niesie cztery moduły jako skille i działa w każdym czacie konta, także w projekcie. ZIP `KAIWA-SUITE-chatgpt-plugin-pl-<wersja>.zip` ze strony pakietu, instalacja przez Plugins, dodaj, prześlij archiwum wtyczki. Źródła w `2-agents/chatgpt/plugin/`, budowa przez `tools/chatgpt_plugin.py`.
+2. **Projekt-Set do każdego projektu tematycznego.** To, czego wtyczka nie niesie, trafia do projektu: `2-agents/chatgpt/project-kit/` zawiera instrukcje projektu (`INSTRUCTIONS.txt`), rejestry `registers.xlsx`, szablon Word i instrukcję bez AI. Każdy projekt tematyczny dostaje te same pliki i ma własny stan. Kroki w `project-kit/PROJECT.md`. ZIP `KAIWA-SUITE-chatgpt-project-kit-pl-<wersja>.zip` z wydań.
 3. **Cztery projekty (pierwsza droga tej instrukcji).** Jeden projekt na moduł, sekcje poniżej.
 
-## Przetestowany stan (25.11.2026)
+## Przetestowany stan
 
-Sprawdzone przez wydawcę na koncie ChatGPT Go 24 i 25.11.2026, reszta jest nieprzetestowana w ChatGPT:
+Sprawdzono (listopad 2026, konto ChatGPT Go): instalację wtyczki i jej obecność w menu plus wraz z ikoną oraz analizę we wcześniejszej wersji. W tych przebiegach analiza nie trzymała się wszystkich reguł: brakowało obrazu menu, pominięto krok, kontekst nie został wzięty słowo w słowo, ramę zastosowano bez jej pełnego tekstu. Instrukcje potem poprawiono i nie uruchomiono ich ponownie.
 
-1. Wtyczka: pierwszą wtyczkę ChatGPT utworzył sam z wgranego ZIP. Wtyczkę z tego pakietu wgrano potem przez „Nowa wersja”. Jest widoczna w menu plus czatu w projekcie oraz jako element w czacie poza projektem, ikona się wyświetla. „Nowa wersja” przyjęła jeden ZIP wtyczki i odrzuciła inny, nie potwierdzono, które to były pliki ani dlaczego (`tools/chatgpt_plugin.py` pisze teraz nagłówek Unix, `test_zip_header_says_unix`). Odrzuciła też ZIP pakietu projektów, który nie ma `plugin.json`.
-2. Analiza we wtyczce: uruchomiona na żywo 24 i 25 listopada 2026. Wersji wtyczki w tych przebiegach nie zapisano, 25 listopada zainstalowana była wersja 0.2.0-chatgpt.4. Ustalenia: nie pokazano obrazu menu (we wtyczce, którą ChatGPT utworzył sam), pominięto krok 2, kontekst nie został wzięty słowo w słowo, hermeneutykę zastosowano bez pełnego tekstu ramy i oznaczono jako mniej wierną. Poprawki są w `plugin/skills/artifact-analysis/SKILL.md` (punkty 7 do 13) i w `analysis/INSTRUCTIONS.txt`. Nie uruchomiono ich ponownie na żywo.
-3. Nigdy nie sprawdzono: strumienia świadomości, mapy kontekstu i źródeł we wtyczce, skrótów i plików `.xlsx` tworzonych przez ChatGPT, Projekt-Setu (nigdy nie wgrany), pola `websiteURL` wtyczki ani porównania wyeksportowanej wtyczki z repozytorium (`python tools/chatgpt_plugin.py --check`).
+Nie sprawdzono: strumienia świadomości, mapy kontekstu, źródeł, Projekt-Setu, czterech projektów.
+
+Uwaga: sprawdzaj każdy plik i każdy skrót, który tworzy ChatGPT.
 
 ## Cztery projekty
 
@@ -94,4 +94,4 @@ Zanim użyjesz zapisanych tekstów w pracy zaliczeniowej, sprawdź zasady swojej
 
 Kontakt do zgłaszania uwag: Denis Pokropski, 285421@student.uwr.edu.pl.
 
-KAIWA SUITE · 26.01 · wersja 0.2.3 · wersja robocza / draft
+KAIWA SUITE · 26.01 · wersja 0.2.3 · wersja robocza

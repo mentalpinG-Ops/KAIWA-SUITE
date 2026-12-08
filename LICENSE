@@ -1,46 +1,40 @@
-KAIWA SUITE 26.01, wersja 0.2.3 (robocza / draft)
-Licencja i zakres / licence and scope
-
-Treść własna pakietu jest udostępniona na licencji Creative Commons
-Uznanie autorstwa, Użycie niekomercyjne, Na tych samych warunkach 4.0
-Międzynarodowe (CC BY-NC-SA 4.0). Licencję na użycie komercyjne można
-uzyskać na zapytanie: mentalpingoperator@gmail.com.
-Warunki: LICENSE-COMMERCIAL.md.
+KAIWA SUITE 26.01, version 0.2.3 (working draft)
+Licence and scope
 
 The package's own content is licensed under Creative Commons
 Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
 A commercial licence is available on request: mentalpingoperator@gmail.com.
 Terms: LICENSE-COMMERCIAL.md.
 
-Zakres według folderów / scope by folder
+Scope by folder
 
-  README.md, DISCLOSURE.md, product.json, index.html, 1-start/, 2-agents/,
-  3-templates/, 4-without-ai/, design/ (poza design/fonts/), tools/
-      CC BY-NC-SA 4.0, licencjodawca / licensor: Denis Pokropski.
-      Licencja komercyjna na zapytanie, udziela jej mentalpinG-Ops /
-      commercial licence on request, granted by mentalpinG-Ops.
+  README.md, README.pl.md, README.de.md, DISCLOSURE.md, DISCLOSURE.pl.md,
+  DISCLOSURE.de.md, product.json, index.html, index.pl.html, index.de.html,
+  1-start/, 2-agents/, 3-templates/, 4-without-ai/,
+  design/ (except design/fonts/), tools/
+      CC BY-NC-SA 4.0, licensor: Denis Pokropski.
+      Commercial licence on request, granted by mentalpinG-Ops.
 
   method/prompts/
-      CC BY-SA 4.0, licencjodawca / licensor: mentalpinG-Ops
-      (repozytorium prompt-library). Szczegóły / details:
-      method/prompts/LICENSE.md. Ten folder nie podlega CC BY-NC-SA.
+      CC BY-SA 4.0, licensor: mentalpinG-Ops (repository prompt-library).
+      Details: method/prompts/LICENSE.md. This folder is not under
+      CC BY-NC-SA.
 
   method/protocols/
-      CC BY-SA 4.0, autor / author: Denis Pokropski (repozytorium
-      humanities-ai-methodology). Szczegóły / details:
-      method/protocols/LICENSE.md. Ten folder nie podlega CC BY-NC-SA.
+      CC BY-SA 4.0, author: Denis Pokropski (repository
+      humanities-ai-methodology). Details: method/protocols/LICENSE.md.
+      This folder is not under CC BY-NC-SA.
 
   design/fonts/
-      Space Grotesk, SIL Open Font License 1.1. Tekst / text:
+      Space Grotesk, SIL Open Font License 1.1. Text:
       design/fonts/OFL.txt.
 
-Poniżej pełny tekst licencji CC BY-NC-SA 4.0 bez zmian, pobrany
-22.11.2026 z / below the full unchanged text of CC BY-NC-SA 4.0,
-retrieved 22 November 2026 from:
+Below is the full unchanged text of CC BY-NC-SA 4.0, retrieved
+22 November 2026 from:
 https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt
 (SHA-256 e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd)
-Wersja do czytania / human-readable summary:
-https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pl
+Human-readable summary:
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en
 
 =======================================================================
 

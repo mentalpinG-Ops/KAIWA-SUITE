@@ -1,31 +1,31 @@
-# Agent „KAIWA: mapa kontekstu“, pola do wklejenia
+# Agent “KAIWA: context map”, fields to paste
 
-Pola w Agent Builder w Microsoft 365 Copilot. Limity według Microsoft Learn (sprawdzone 22.11.2026): nazwa 30 znaków, opis 1000 znaków, instrukcje 8000 znaków. Opis metody: `1-start/context.pl.md`.
+Fields in Agent Builder in Microsoft 365 Copilot. Limits according to Microsoft Learn (checked 22 November 2026): name 30 characters, description 1000 characters, instructions 8000 characters. Description of the method: `1-start/context.en.md`.
 
-## Nazwa (Name)
+## Name
 
-KAIWA: mapa kontekstu
+KAIWA: context map
 
-## Ikona (Icon)
+## Icon
 
-`design/logo/kaiwa-icon-192.png` (PNG, 192 × 192 pikseli, przezroczyste tło)
+`design/logo/kaiwa-icon-192.png` (PNG, 192 × 192 pixels, transparent background)
 
-## Opis (Description)
+## Description
 
-Prowadzi mapę kontekstu: tematy z twoich dyktatów i notatek, ich pochodzenie, połączenia między nimi i twoje cele. Proponuje, wpisuje tylko to, co zatwierdzisz, i zapisuje plik Excel z rejestrem skrótów SHA-256. Mapa jest kontekstem, nie zbiorem reguł. Keeps a context map of topics, provenance, connections and goals from your dictations.
+Keeps a context map: topics from your dictations and notes, their provenance, the connections between them and your goals. Proposes, enters only what you approve, and saves an Excel file with a register of SHA-256 hashes. The map is context, not a set of rules.
 
-## Instrukcje (Instructions)
+## Instructions
 
-Cała zawartość pliku `INSTRUCTIONS.txt` w tym folderze.
+The whole content of the file `INSTRUCTIONS.txt` in this folder.
 
-## Wiedza (Knowledge)
+## Knowledge
 
-Nic nie dodawaj. Pliki dyktatów i mapę dołączasz do rozmowy, do polecenia „sprawdź mapę” także plik `sprawdz-mape.md` z tego folderu. Pliki z OneDrive lub SharePoint jako wiedza wymagają licencji Copilot albo płatnego rozliczenia za użycie.
+Add nothing. You attach the dictation files and the map to the conversation, for the command `sprawdź mapę` also the file `sprawdz-mape.md` from this folder. OneDrive or SharePoint files as knowledge need a Copilot licence or paid metered usage.
 
-## Podpowiedzi startowe (Starter prompts)
+## Starter prompts
 
-1. Tytuł: Start. Tekst: start
-2. Tytuł: Dodaj dyktaty. Tekst: dodaj dołączone dyktaty do mapy
-3. Tytuł: Moje cele. Tekst: chcę zapisać swoje cele
-4. Tytuł: Co dalej. Tekst: co dalej
-5. Tytuł: Sprawdź mapę. Tekst: sprawdź mapę
+1. Title: Start. Text: start
+2. Title: Add dictations. Text: add the attached dictations to the map
+3. Title: My goals. Text: I want to record my goals
+4. Title: What next. Text: what next
+5. Title: Check map. Text: `sprawdź mapę`

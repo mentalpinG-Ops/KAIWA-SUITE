@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de" data-theme="hell" data-mode="sw" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIWA SUITE · Microsoft 365 Copilot · Schritte</title>
+<link rel="icon" href="../design/logo/kaiwa-icon-32.png">
+<link rel="stylesheet" href="../design/fonts/fonts.css">
+<link rel="stylesheet" href="../design/design-system/tokens.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#steps">Zu den Schritten springen</a>
+<div class="page">
+  <header class="doc-head">
+    <div class="band" aria-hidden="true"></div>
+    <img id="logo" src="../design/design-system/assets/Logos/kaiwa-icon-dunkel.svg" alt="KAIWA">
+    <div>
+      <div class="wordmark"><span>KAIWA</span><span>SUITE</span></div>
+      <div class="meta">Microsoft 365 Copilot · Paket 26.01 · Version 0.2.3</div>
+    </div>
+    <div class="sticker">beta</div>
+    <div class="head-controls">
+      <label><span class="vh">Sprache</span><select id="lang">
+        <option value="copilot.html" lang="en">English</option>
+        <option value="copilot.pl.html" lang="pl">Polski</option>
+        <option value="copilot.de.html" lang="de" selected>Deutsch</option>
+      </select></label>
+      <label><span class="vh">Logo-Modus</span><select id="mode">
+        <option value="sw">schwarzweiß</option>
+        <option value="spectrum">spectrum</option>
+        <option value="shift">SHIFT</option>
+      </select></label>
+      <noscript><a href="copilot.html" lang="en">English</a> <a href="copilot.pl.html" lang="pl">Polski</a></noscript>
+    </div>
+  </header>
+  <p class="crumb"><a href="../index.de.html">Alle Assistenten</a></p>
+
+  <section class="stack">
+    <h1>KAIWA SUITE in Microsoft 365 Copilot</h1>
+    <p>Vom Herunterladen bis zum laufenden Agenten in Copilot Chat in sechs Schritten. Entwurf, größtenteils nicht getestet.</p>
+  </section>
+
+  <ol class="steps" id="steps">
+<li><h2>Herunterladen</h2><p>Dies ist das Paket zum Entpacken. Seine Texte fügst du in einen Agenten in Copilot Chat ein.</p><div class="dl" data-pkg="copilot" data-label="Paket zum Entpacken (nicht für Upload)" aria-live="polite">Wird geladen…</div></li>
+<li><h2>Entpacken</h2><p>Entpacke die ZIP-Datei in einen Ordner deiner Wahl. Windows: Rechtsklick auf die Datei, dann „Alle extrahieren“. Mac: Doppelklick auf die Datei. Du erhältst einen Ordner mit dem Namen <code>KAIWA-SUITE-copilot</code>. Alle Pfade auf dieser Seite beginnen in diesem Ordner.</p></li>
+<li><h2>Agenten anlegen</h2><div class="warn" role="note"><p><strong>Ziehe die ZIP-Datei nicht in das Chatfenster.</strong> Copilot Chat nimmt eine ZIP-Datei nicht als Anhang an („Format wird nicht unterstützt“). Entpacke sie zuerst.</p></div><p>Du brauchst ein Universitätskonto mit Zugang zu Microsoft 365 Copilot Chat. Eine Copilot-Lizenz ist nicht nötig. Die Namen der Schaltflächen hängen von der Sprache der Oberfläche ab.</p><ol><li>Öffne Copilot im Browser, wähle „Plug-Ins“, dann „Hinzufügen“ (Add) und „Neuer Agent“ (New agent). Der Eintrag „Agents“ links mit „New agent“ stammt aus der Dokumentation von Microsoft (ungeprüft).</li><li>Wähle die manuelle Einrichtung („Configure“).</li><li>Öffne <code>2-agents/copilot/stream/AGENT.md</code>. Füge Name, Beschreibung und Startvorschläge in ihre Felder ein.</li><li>Lade als Symbol <code>design/logo/kaiwa-icon-192.png</code> hoch (PNG, höchstens 192 × 192 Pixel und 1 MB).</li><li>Füge den ganzen Inhalt von <code>2-agents/copilot/stream/INSTRUCTIONS.txt</code> in die Anweisungen ein. Die Datei ist absichtlich auf Englisch, weil sie ein Prompt für das Modell ist.</li><li>Füge unter Wissen nichts hinzu. Speichere den Agenten („Create“).</li><li>Mache dasselbe für die drei anderen Agenten aus den Ordnern <code>map</code>, <code>analysis</code> und <code>sources</code> in <code>2-agents/copilot/</code>.</li></ol></li>
+<li><h2>Erster Test</h2><ol><li>Öffne den Agenten. Beginne das Gespräch in dem Feld, das den Namen des Agenten trägt. Steht dort nur „Copilot“, bist du außerhalb des Agenten und seine Regeln gelten nicht.</li><li>Schreibe „start“. Der Agent soll ein kurzes Stück Code und das Ergebnis „OK“ zeigen. Das deutet darauf hin, dass er Code ausführt. Prüfe die Datei nach der Sitzung, das „OK“ allein beweist nichts.</li><li>Sprich oder tippe zwei Sätze, dann „end“ (oder „koniec“). Der Agent zeigt eine Liste der Themen und den Namen der Excel-Datei. Die Datei landet in deinem OneDrive im Ordner Copilot (von Microsoft nicht bestätigt).</li></ol></li>
+<li><h2>Bekannte Grenzen</h2><ul><li>Nur teilweise erprobt, siehe <a href="#tst">Teststand</a>. Alles, was dort nicht genannt ist, ist in Copilot nicht getestet.</li><li>Die Prüfung einer Kontextkarte im Agenten ist nicht verlässlich: Der Agent schreibt vielleicht eigenen Code oder führt keinen aus und übersieht dann eine geänderte Karte. Verlässlich ist nur die Prüfung auf deinem eigenen Rechner: <code>python tools/context.py sprawdz &lt;Kartendatei&gt;</code>.</li><li>Copilot zeigt unter seinen Antworten Vorschläge. Sie stammen nicht aus dem Paket. Klicke sie während einer Aufzeichnung nicht an, der Text würde als dein Eintrag zählen.</li><li>Eine Excel-Datei aus Copilot trägt in ihren Eigenschaften den vollen Namen der Person, der das Konto gehört (Autor, zuletzt geändert von). Prüfe das, bevor du die Datei weitergibst.</li><li>Copilot Chat ohne Lizenz hat Nutzungsgrenzen. Microsoft nennt keine Zahlen. Eine lange Sitzung ist weniger verlässlich: Beende sie nach zwanzig Einträgen.</li></ul></li>
+<li><h2>Hilfe</h2><p>Die vollständige Anleitung: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/1-start/setup.de.md">1-start/setup.de.md</a>.</p><p>Fragen und Befunde: Denis Pokropski, 285421@student.uwr.edu.pl. Welche KI-Werkzeuge an dem Paket mitgewirkt haben, steht in <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.de.md">DISCLOSURE</a>.</p></li>
+  </ol>
+
+  <section class="stack" aria-labelledby="tst">
+    <h2 id="tst">Teststand</h2>
+    <p>Erprobt (Oktober und November 2026, Universitätskonto): das Anlegen eines Agenten und ein erster Test des Strom-Agenten ohne Protokoll.</p>
+    <p>Nicht erprobt: Kontextkarte, Analyse und Quellen in dieser Form.</p>
+    <p>Achtung: Für eine Kontextkarte ist nur die Prüfung auf dem eigenen Rechner verlässlich, und Excel-Dateien tragen den Namen der Person, der das Konto gehört.</p>
+  </section>
+
+  <footer class="foot">
+    <span><b>KAIWA</b> · 26.01 · Version 0.2.3 · <span id="release-stamp">Release noch nicht veröffentlicht</span></span>
+    <span>Eigene Inhalte unter CC BY-NC-SA 4.0, ausgenommen <code>method/</code> (CC BY-SA 4.0) und <code>design/fonts/</code> (OFL), siehe <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/LICENSE">LICENSE</a> · KI-Einsatz: <a href="https://github.com/mentalpinG-Ops/KAIWA-SUITE/blob/main/DISCLOSURE.de.md">DISCLOSURE</a> · Rückmeldungen: Denis Pokropski, 285421@student.uwr.edu.pl</span>
+  </footer>
+</div>
+<script src="pages.js"></script>
+</body>
+</html>

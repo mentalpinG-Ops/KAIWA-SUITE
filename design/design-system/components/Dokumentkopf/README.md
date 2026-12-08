@@ -12,7 +12,7 @@ Name, Nummer, Version und Stand aus `produkt.json`. Der Kopf übernimmt sie unve
 
 ## Regeln
 
-- Die Marke im Kopf nennt den Stand als Wort: „wersja robocza / draft“ für einen Entwurf, „beta / wersja beta“ für eine Beta (auf den Seiten der KAIWA SUITE ab Version 0.2.3). Sie steht, solange das Produkt auf `0.x` ist oder das Dokument ungeprüft, und fällt erst weg, wenn der Test dokumentiert ist, auf den die Version verweist. Der Stand in `product.json` und in den Köpfen der Textdateien folgt der Marke nicht von selbst.
+- Die Marke im Kopf nennt den Stand als Wort: „wersja robocza / draft“ für einen Entwurf, „beta“ (englische und deutsche Seiten) oder „wersja beta“ (polnische Seiten) für eine Beta (auf den Seiten der KAIWA SUITE ab Version 0.2.3). Sie steht, solange das Produkt auf `0.x` ist oder das Dokument ungeprüft, und fällt erst weg, wenn der Test dokumentiert ist, auf den die Version verweist. Der Stand in `product.json` und in den Köpfen der Textdateien folgt der Marke nicht von selbst.
 - Die Marke trägt immer das Wort. Die Farbe allein sagt nichts.
 - Der Kopf nennt keine Herkunft von Textanteilen. Das gehört ins `Begleitblatt`.
 - Ziffern in Tabellenbreite (`font-variant-numeric: tabular-nums`), damit Nummern untereinander fluchten.

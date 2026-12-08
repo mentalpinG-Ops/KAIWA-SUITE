@@ -1,116 +1,428 @@
 {
  "produkt": "KAIWA SUITE",
- "version": "0.2.2",
- "commit": "2c3322d",
+ "version": "0.2.3",
+ "commit": "c63025f",
  "stand": "robocza / draft",
  "dateien": [
   {
-   "name": "KAIWA-SUITE-copilot-0.2.2.zip",
-   "bytes": 423236,
-   "sha256": "7cfcfa1bfc6d24084b1f2f6ccc12bdb325e93fce3200c23584b0d0c7ecd272ca",
-   "dateien": 66
+   "name": "KAIWA-SUITE-copilot-en-0.2.3.zip",
+   "sprache": "en",
+   "bytes": 482285,
+   "sha256": "68fdd09a74a30f48c10cd5d8f6a5ddaf3a7dce08e3901b02e88ac94382ee72e4",
+   "dateien": 77
   },
   {
-   "name": "KAIWA-SUITE-copilot.zip",
-   "bytes": 423236,
-   "sha256": "7cfcfa1bfc6d24084b1f2f6ccc12bdb325e93fce3200c23584b0d0c7ecd272ca",
-   "dateien": 66
+   "name": "KAIWA-SUITE-copilot-en.zip",
+   "sprache": "en",
+   "bytes": 482285,
+   "sha256": "68fdd09a74a30f48c10cd5d8f6a5ddaf3a7dce08e3901b02e88ac94382ee72e4",
+   "dateien": 77
   },
   {
-   "name": "KAIWA-SUITE-gemini-0.2.2.zip",
-   "bytes": 422803,
-   "sha256": "5746173f856ab8dacb903fbf06dd8f50cb6f0717531f1fb589e6e07da5d6f6cd",
+   "name": "KAIWA-SUITE-gemini-en-0.2.3.zip",
+   "sprache": "en",
+   "bytes": 485005,
+   "sha256": "48fed46d37ee33492bfdc179eb593aaec953caba5eec50e73977c204ece706c2",
+   "dateien": 78
+  },
+  {
+   "name": "KAIWA-SUITE-gemini-en.zip",
+   "sprache": "en",
+   "bytes": 485005,
+   "sha256": "48fed46d37ee33492bfdc179eb593aaec953caba5eec50e73977c204ece706c2",
+   "dateien": 78
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-en-0.2.3.zip",
+   "sprache": "en",
+   "bytes": 628992,
+   "sha256": "b66e6bcdbbd5f6bc31a50be345c6c100226f660f2ad1c3a2b5c13c2ed1cf5ac2",
+   "dateien": 84
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-en.zip",
+   "sprache": "en",
+   "bytes": 628992,
+   "sha256": "b66e6bcdbbd5f6bc31a50be345c6c100226f660f2ad1c3a2b5c13c2ed1cf5ac2",
+   "dateien": 84
+  },
+  {
+   "name": "KAIWA-SUITE-claude-en-0.2.3.zip",
+   "sprache": "en",
+   "bytes": 497197,
+   "sha256": "153aa546948156faa8077d8eb59a24ac587e80333fe2b5df9aac24a2b7ff4183",
+   "dateien": 85
+  },
+  {
+   "name": "KAIWA-SUITE-claude-en.zip",
+   "sprache": "en",
+   "bytes": 497197,
+   "sha256": "153aa546948156faa8077d8eb59a24ac587e80333fe2b5df9aac24a2b7ff4183",
+   "dateien": 85
+  },
+  {
+   "name": "KAIWA-SUITE-any-en-0.2.3.zip",
+   "sprache": "en",
+   "bytes": 460009,
+   "sha256": "ffd79b089d0465cf26d31c453d29b7a2df31615bdf8e7e30cda45540ed7ce1d9",
    "dateien": 67
   },
   {
-   "name": "KAIWA-SUITE-gemini.zip",
-   "bytes": 422803,
-   "sha256": "5746173f856ab8dacb903fbf06dd8f50cb6f0717531f1fb589e6e07da5d6f6cd",
+   "name": "KAIWA-SUITE-any-en.zip",
+   "sprache": "en",
+   "bytes": 460009,
+   "sha256": "ffd79b089d0465cf26d31c453d29b7a2df31615bdf8e7e30cda45540ed7ce1d9",
    "dateien": 67
   },
   {
-   "name": "KAIWA-SUITE-chatgpt-0.2.2.zip",
-   "bytes": 567767,
-   "sha256": "7ad23c37ea413a245d99b8ba7c3b716f3ed97c328b2ecb738f13fb418f0ced9a",
-   "dateien": 73
+   "name": "KAIWA-SUITE-copilot-skill-en-0.2.3.zip",
+   "sprache": "en",
+   "bytes": 186304,
+   "sha256": "f256872180b7ef1238f12077e854950b67e56d01f0e57603e14cb9c29c4969ba",
+   "dateien": 28
   },
   {
-   "name": "KAIWA-SUITE-chatgpt.zip",
-   "bytes": 567767,
-   "sha256": "7ad23c37ea413a245d99b8ba7c3b716f3ed97c328b2ecb738f13fb418f0ced9a",
-   "dateien": 73
+   "name": "KAIWA-SUITE-copilot-skill-en.zip",
+   "sprache": "en",
+   "bytes": 186304,
+   "sha256": "f256872180b7ef1238f12077e854950b67e56d01f0e57603e14cb9c29c4969ba",
+   "dateien": 28
   },
   {
-   "name": "KAIWA-SUITE-claude-0.2.2.zip",
-   "bytes": 437086,
-   "sha256": "d09f75d59aa5ca49e5f5f0c81956c14ccd06c07e55f2a83518a617c3651f176b",
+   "name": "KAIWA-SUITE-copilot-plugin-en-0.2.3.zip",
+   "sprache": "en",
+   "bytes": 213048,
+   "sha256": "ea5cf2b3aec5d0998c52b59869368cce3cbaafdcd87c9d7261168d953052f66c",
+   "dateien": 33
+  },
+  {
+   "name": "KAIWA-SUITE-copilot-plugin-en.zip",
+   "sprache": "en",
+   "bytes": 213048,
+   "sha256": "ea5cf2b3aec5d0998c52b59869368cce3cbaafdcd87c9d7261168d953052f66c",
+   "dateien": 33
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-plugin-en-0.2.3.zip",
+   "sprache": "en",
+   "bytes": 451106,
+   "sha256": "85e34fde5828110c1d98a6de5ecfc2c479ebb412c69e924b9ec7536a6baf956d",
+   "dateien": 56
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-plugin-en.zip",
+   "sprache": "en",
+   "bytes": 451106,
+   "sha256": "85e34fde5828110c1d98a6de5ecfc2c479ebb412c69e924b9ec7536a6baf956d",
+   "dateien": 56
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-project-kit-en-0.2.3.zip",
+   "sprache": "en",
+   "bytes": 65681,
+   "sha256": "f85324144752549542517f6312f58f473deecb4680e74652325fb0f64c9ddd60",
+   "dateien": 9
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-project-kit-en.zip",
+   "sprache": "en",
+   "bytes": 65681,
+   "sha256": "f85324144752549542517f6312f58f473deecb4680e74652325fb0f64c9ddd60",
+   "dateien": 9
+  },
+  {
+   "name": "KAIWA-SUITE-gemini-skill-en-0.2.3.zip",
+   "sprache": "en",
+   "bytes": 684876,
+   "sha256": "0d9987322a6f2747e952e913c3976fb5b47a2303ff91c90a2244e10dcca0c3eb",
+   "dateien": 37
+  },
+  {
+   "name": "KAIWA-SUITE-gemini-skill-en.zip",
+   "sprache": "en",
+   "bytes": 684876,
+   "sha256": "0d9987322a6f2747e952e913c3976fb5b47a2303ff91c90a2244e10dcca0c3eb",
+   "dateien": 37
+  },
+  {
+   "name": "KAIWA-SUITE-copilot-pl-0.2.3.zip",
+   "sprache": "pl",
+   "bytes": 543191,
+   "sha256": "1e2d5a9acff88645e3a248ee34ff3b4f0d01fea517f72c9d057383ca965b4ec5",
+   "dateien": 82
+  },
+  {
+   "name": "KAIWA-SUITE-copilot-pl.zip",
+   "sprache": "pl",
+   "bytes": 543191,
+   "sha256": "1e2d5a9acff88645e3a248ee34ff3b4f0d01fea517f72c9d057383ca965b4ec5",
+   "dateien": 82
+  },
+  {
+   "name": "KAIWA-SUITE-gemini-pl-0.2.3.zip",
+   "sprache": "pl",
+   "bytes": 541839,
+   "sha256": "f2ea835666c02c7ed33fa4f1a7496824b71215ca7a6c61fe870d7105657ae16c",
+   "dateien": 79
+  },
+  {
+   "name": "KAIWA-SUITE-gemini-pl.zip",
+   "sprache": "pl",
+   "bytes": 541839,
+   "sha256": "f2ea835666c02c7ed33fa4f1a7496824b71215ca7a6c61fe870d7105657ae16c",
+   "dateien": 79
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-pl-0.2.3.zip",
+   "sprache": "pl",
+   "bytes": 689504,
+   "sha256": "139008dc4177902228b6b1e2151d73dffd3fb944ddde645b0024b21e9fbb3af9",
+   "dateien": 89
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-pl.zip",
+   "sprache": "pl",
+   "bytes": 689504,
+   "sha256": "139008dc4177902228b6b1e2151d73dffd3fb944ddde645b0024b21e9fbb3af9",
+   "dateien": 89
+  },
+  {
+   "name": "KAIWA-SUITE-claude-pl-0.2.3.zip",
+   "sprache": "pl",
+   "bytes": 557715,
+   "sha256": "20e76acfa5db62dd830318a4041ef64db291ba73de0d6b798c0c18b05a5a9d42",
+   "dateien": 90
+  },
+  {
+   "name": "KAIWA-SUITE-claude-pl.zip",
+   "sprache": "pl",
+   "bytes": 557715,
+   "sha256": "20e76acfa5db62dd830318a4041ef64db291ba73de0d6b798c0c18b05a5a9d42",
+   "dateien": 90
+  },
+  {
+   "name": "KAIWA-SUITE-any-pl-0.2.3.zip",
+   "sprache": "pl",
+   "bytes": 516336,
+   "sha256": "883c122519f487ac061578ada48c44c462f9f7df64a5827f8955ede09815e2f2",
+   "dateien": 68
+  },
+  {
+   "name": "KAIWA-SUITE-any-pl.zip",
+   "sprache": "pl",
+   "bytes": 516336,
+   "sha256": "883c122519f487ac061578ada48c44c462f9f7df64a5827f8955ede09815e2f2",
+   "dateien": 68
+  },
+  {
+   "name": "KAIWA-SUITE-copilot-skill-pl-0.2.3.zip",
+   "sprache": "pl",
+   "bytes": 186304,
+   "sha256": "f256872180b7ef1238f12077e854950b67e56d01f0e57603e14cb9c29c4969ba",
+   "dateien": 28
+  },
+  {
+   "name": "KAIWA-SUITE-copilot-skill-pl.zip",
+   "sprache": "pl",
+   "bytes": 186304,
+   "sha256": "f256872180b7ef1238f12077e854950b67e56d01f0e57603e14cb9c29c4969ba",
+   "dateien": 28
+  },
+  {
+   "name": "KAIWA-SUITE-copilot-plugin-pl-0.2.3.zip",
+   "sprache": "pl",
+   "bytes": 213048,
+   "sha256": "ea5cf2b3aec5d0998c52b59869368cce3cbaafdcd87c9d7261168d953052f66c",
+   "dateien": 33
+  },
+  {
+   "name": "KAIWA-SUITE-copilot-plugin-pl.zip",
+   "sprache": "pl",
+   "bytes": 213048,
+   "sha256": "ea5cf2b3aec5d0998c52b59869368cce3cbaafdcd87c9d7261168d953052f66c",
+   "dateien": 33
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-plugin-pl-0.2.3.zip",
+   "sprache": "pl",
+   "bytes": 451770,
+   "sha256": "c1fd415f9850dfc81d0a82bce67c1fba5680a89c7be2a6ca47cb93f107e9e296",
+   "dateien": 56
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-plugin-pl.zip",
+   "sprache": "pl",
+   "bytes": 451770,
+   "sha256": "c1fd415f9850dfc81d0a82bce67c1fba5680a89c7be2a6ca47cb93f107e9e296",
+   "dateien": 56
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-project-kit-pl-0.2.3.zip",
+   "sprache": "pl",
+   "bytes": 66842,
+   "sha256": "8e1a0ee72104d9b27273acc84137bcdc463045fb9032bf43f5749b849da7411b",
+   "dateien": 9
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-project-kit-pl.zip",
+   "sprache": "pl",
+   "bytes": 66842,
+   "sha256": "8e1a0ee72104d9b27273acc84137bcdc463045fb9032bf43f5749b849da7411b",
+   "dateien": 9
+  },
+  {
+   "name": "KAIWA-SUITE-gemini-skill-pl-0.2.3.zip",
+   "sprache": "pl",
+   "bytes": 685839,
+   "sha256": "38a9e71e4fa5db5126ada7ef5d13749b63e5a526d7ad61ac14f75614cfc4ccea",
+   "dateien": 37
+  },
+  {
+   "name": "KAIWA-SUITE-gemini-skill-pl.zip",
+   "sprache": "pl",
+   "bytes": 685839,
+   "sha256": "38a9e71e4fa5db5126ada7ef5d13749b63e5a526d7ad61ac14f75614cfc4ccea",
+   "dateien": 37
+  },
+  {
+   "name": "KAIWA-SUITE-copilot-de-0.2.3.zip",
+   "sprache": "de",
+   "bytes": 557483,
+   "sha256": "e15b8586c12b3c2ed7f37d04f47484dbab472081086cfd49eb3eb4ae38d76cc7",
+   "dateien": 88
+  },
+  {
+   "name": "KAIWA-SUITE-copilot-de.zip",
+   "sprache": "de",
+   "bytes": 557483,
+   "sha256": "e15b8586c12b3c2ed7f37d04f47484dbab472081086cfd49eb3eb4ae38d76cc7",
+   "dateien": 88
+  },
+  {
+   "name": "KAIWA-SUITE-gemini-de-0.2.3.zip",
+   "sprache": "de",
+   "bytes": 555670,
+   "sha256": "456037953b20740a1ce47cac7260aea82598f879b1a9138cab560c5d8401142a",
+   "dateien": 85
+  },
+  {
+   "name": "KAIWA-SUITE-gemini-de.zip",
+   "sprache": "de",
+   "bytes": 555670,
+   "sha256": "456037953b20740a1ce47cac7260aea82598f879b1a9138cab560c5d8401142a",
+   "dateien": 85
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-de-0.2.3.zip",
+   "sprache": "de",
+   "bytes": 703633,
+   "sha256": "98c961b5357c0f724f74a5c610bbbe2e468228e88b902387a4fe58f456826a3a",
+   "dateien": 95
+  },
+  {
+   "name": "KAIWA-SUITE-chatgpt-de.zip",
+   "sprache": "de",
+   "bytes": 703633,
+   "sha256": "98c961b5357c0f724f74a5c610bbbe2e468228e88b902387a4fe58f456826a3a",
+   "dateien": 95
+  },
+  {
+   "name": "KAIWA-SUITE-claude-de-0.2.3.zip",
+   "sprache": "de",
+   "bytes": 571892,
+   "sha256": "9ddf7e3b38423063ed740d191bb1e045f30822079176ce81c59bee5fc3ed0a0d",
+   "dateien": 96
+  },
+  {
+   "name": "KAIWA-SUITE-claude-de.zip",
+   "sprache": "de",
+   "bytes": 571892,
+   "sha256": "9ddf7e3b38423063ed740d191bb1e045f30822079176ce81c59bee5fc3ed0a0d",
+   "dateien": 96
+  },
+  {
+   "name": "KAIWA-SUITE-any-de-0.2.3.zip",
+   "sprache": "de",
+   "bytes": 530139,
+   "sha256": "7a71f272bad796699499733f324a5082915a85b420de1854a9bdd2563eb01e0e",
    "dateien": 74
   },
   {
-   "name": "KAIWA-SUITE-claude.zip",
-   "bytes": 437086,
-   "sha256": "d09f75d59aa5ca49e5f5f0c81956c14ccd06c07e55f2a83518a617c3651f176b",
+   "name": "KAIWA-SUITE-any-de.zip",
+   "sprache": "de",
+   "bytes": 530139,
+   "sha256": "7a71f272bad796699499733f324a5082915a85b420de1854a9bdd2563eb01e0e",
    "dateien": 74
   },
   {
-   "name": "KAIWA-SUITE-any-0.2.2.zip",
-   "bytes": 395706,
-   "sha256": "c2bfe7afa2f0bd517a5d1eaac66c15bbeb079c87a91730b1470fd4a15bbfe363",
-   "dateien": 55
+   "name": "KAIWA-SUITE-copilot-skill-de-0.2.3.zip",
+   "sprache": "de",
+   "bytes": 186304,
+   "sha256": "f256872180b7ef1238f12077e854950b67e56d01f0e57603e14cb9c29c4969ba",
+   "dateien": 28
   },
   {
-   "name": "KAIWA-SUITE-any.zip",
-   "bytes": 395706,
-   "sha256": "c2bfe7afa2f0bd517a5d1eaac66c15bbeb079c87a91730b1470fd4a15bbfe363",
-   "dateien": 55
+   "name": "KAIWA-SUITE-copilot-skill-de.zip",
+   "sprache": "de",
+   "bytes": 186304,
+   "sha256": "f256872180b7ef1238f12077e854950b67e56d01f0e57603e14cb9c29c4969ba",
+   "dateien": 28
   },
   {
-   "name": "KAIWA-SUITE-copilot-skill-0.2.2.zip",
-   "bytes": 145197,
-   "sha256": "1579851f4500e613de6c53b6710ac73a7c016c57f5f53e1490c6b11cf330ac65",
-   "dateien": 22
+   "name": "KAIWA-SUITE-copilot-plugin-de-0.2.3.zip",
+   "sprache": "de",
+   "bytes": 213048,
+   "sha256": "ea5cf2b3aec5d0998c52b59869368cce3cbaafdcd87c9d7261168d953052f66c",
+   "dateien": 33
   },
   {
-   "name": "KAIWA-SUITE-copilot-skill.zip",
-   "bytes": 145197,
-   "sha256": "1579851f4500e613de6c53b6710ac73a7c016c57f5f53e1490c6b11cf330ac65",
-   "dateien": 22
+   "name": "KAIWA-SUITE-copilot-plugin-de.zip",
+   "sprache": "de",
+   "bytes": 213048,
+   "sha256": "ea5cf2b3aec5d0998c52b59869368cce3cbaafdcd87c9d7261168d953052f66c",
+   "dateien": 33
   },
   {
-   "name": "KAIWA-SUITE-copilot-plugin-0.2.2.zip",
-   "bytes": 172543,
-   "sha256": "dd828d369505042e7dd27881a8346fbbc44ba7756a4ee94a892416d4a56bd739",
-   "dateien": 27
+   "name": "KAIWA-SUITE-chatgpt-plugin-de-0.2.3.zip",
+   "sprache": "de",
+   "bytes": 451962,
+   "sha256": "b070e0e0a560c7a49c55a1d301332a744d40456daf404e1720c2fe1013c9345f",
+   "dateien": 56
   },
   {
-   "name": "KAIWA-SUITE-copilot-plugin.zip",
-   "bytes": 172543,
-   "sha256": "dd828d369505042e7dd27881a8346fbbc44ba7756a4ee94a892416d4a56bd739",
-   "dateien": 27
+   "name": "KAIWA-SUITE-chatgpt-plugin-de.zip",
+   "sprache": "de",
+   "bytes": 451962,
+   "sha256": "b070e0e0a560c7a49c55a1d301332a744d40456daf404e1720c2fe1013c9345f",
+   "dateien": 56
   },
   {
-   "name": "KAIWA-SUITE-chatgpt-plugin-0.2.2.zip",
-   "bytes": 411315,
-   "sha256": "1116cfc5001a79ada82996445acdc97e3b5fe60efae746c629207d477dd245af",
-   "dateien": 50
+   "name": "KAIWA-SUITE-chatgpt-project-kit-de-0.2.3.zip",
+   "sprache": "de",
+   "bytes": 67227,
+   "sha256": "b5c2dc289738667224751c555e888e01e51a69bbb675eb1449d8f2cf36265f31",
+   "dateien": 9
   },
   {
-   "name": "KAIWA-SUITE-chatgpt-plugin.zip",
-   "bytes": 411315,
-   "sha256": "1116cfc5001a79ada82996445acdc97e3b5fe60efae746c629207d477dd245af",
-   "dateien": 50
+   "name": "KAIWA-SUITE-chatgpt-project-kit-de.zip",
+   "sprache": "de",
+   "bytes": 67227,
+   "sha256": "b5c2dc289738667224751c555e888e01e51a69bbb675eb1449d8f2cf36265f31",
+   "dateien": 9
   },
   {
-   "name": "KAIWA-SUITE-chatgpt-project-kit-0.2.2.zip",
-   "bytes": 64976,
-   "sha256": "94d31538101e08af9cf986d086a987bbbeea706429961bdef9e30349dc0bb355",
-   "dateien": 8
+   "name": "KAIWA-SUITE-gemini-skill-de-0.2.3.zip",
+   "sprache": "de",
+   "bytes": 687191,
+   "sha256": "160fd1c16e87a15f8613844c4746b1379be204baefeae4427cd35f4e8a9ac1b7",
+   "dateien": 37
   },
   {
-   "name": "KAIWA-SUITE-chatgpt-project-kit.zip",
-   "bytes": 64976,
-   "sha256": "94d31538101e08af9cf986d086a987bbbeea706429961bdef9e30349dc0bb355",
-   "dateien": 8
+   "name": "KAIWA-SUITE-gemini-skill-de.zip",
+   "sprache": "de",
+   "bytes": 687191,
+   "sha256": "160fd1c16e87a15f8613844c4746b1379be204baefeae4427cd35f4e8a9ac1b7",
+   "dateien": 37
   }
  ]
 }

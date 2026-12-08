@@ -1397,9 +1397,13 @@ class PagesTest(unittest.TestCase):
         t = (ROOT / "get/chatgpt.html").read_text(encoding="utf-8")
         for s in ('id="tst"', 'href="#tst"', "Way 1, plugin", "Way 2, project kit", "Way 3, four projects", "never uploaded",
                   "0.2.0-chatgpt.4", "menu picture was not shown", "step 2 was skipped", "not taken word for word",
-                  "a framework without a file in the package", "not run live again", "<code>websiteURL</code>",
-                  "refused an earlier local build", "Way 3: create the four projects"):
+                  "without the full text of the framework", "not run live again", "<code>websiteURL</code>",
+                  "refused another one", "is not recorded", "Way 3: create the four projects"):
             self.assertIn(s.lower(), t.lower(), s)
+        # X1 08.12.2026 (studium F-0213, F-0219): die Aussagen zu den ChatGPT-Tests stehen nur so weit da, wie das
+        # Testprotokoll vom 24. und 25.11.2026 sie belegt. Die zwei alten Wortlaute gingen darueber hinaus.
+        for s in ("a framework without a file in the package", "refused an earlier local build"):
+            self.assertNotIn(s.lower(), t.lower(), s)
         self.assertNotIn("All four projects are drafts", t)
         kopf = t[t.index('<section class="stack">'):t.index('<ol class="steps"')]
         self.assertIn("Three ways", kopf)

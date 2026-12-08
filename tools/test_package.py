@@ -297,16 +297,15 @@ class AgentsTest(unittest.TestCase):
         for name in ("stream", "map", "analysis", "sources"):
             d = ROOT / "2-agents/copilot" / name
             self.assertLessEqual(len((d / "INSTRUCTIONS.txt").read_text(encoding="utf-8")), 8000, name)
-            # die Feldgrenzen von Agent Builder gelten fuer jede Sprachfassung der Felder
-            for datei, nazwa, opis in (("AGENT.md", "Name", "Description"),
-                                       ("AGENT.pl.md", r"Nazwa \(Name\)", r"Opis \(Description\)"),
-                                       ("AGENT.de.md", "Name", r"Beschreibung \(Description\)")):
+            # die Feldgrenzen von Agent Builder gelten fuer jede Sprachfassung der Felder. Im Sprachpaket traegt
+            # AGENT.md die Sprache des Pakets, deshalb passt jede Datei zu jeder der drei Ueberschriften.
+            for datei in ("AGENT.md", "AGENT.pl.md", "AGENT.de.md"):
                 if fehlt("2-agents/copilot/%s/%s" % (name, datei)):
                     continue
                 agent = (d / datei).read_text(encoding="utf-8")
-                title = re.search(r"## " + nazwa + r"\n\n(.+)\n", agent).group(1)
+                title = re.search(r"## (?:Name|Nazwa \(Name\))\n\n(.+)\n", agent).group(1)
                 self.assertLessEqual(len(title), 30, name + "/" + datei)
-                desc = re.search(r"## " + opis + r"\n\n(.+)\n", agent).group(1)
+                desc = re.search(r"## (?:Description|Opis \(Description\)|Beschreibung \(Description\))\n\n(.+)\n", agent).group(1)
                 self.assertLessEqual(len(desc), 1000, name + "/" + datei)
 
     def test_analiza_menu_and_language(self):
@@ -900,10 +899,14 @@ class GeminiTest(unittest.TestCase):
     def test_setup_does_not_promise_code_and_names_the_finding(self):
         for name, key, alt in (("setup.en.md", "no interpreter", "| yes (for SHA-256 hashes and `.xlsx`) |"),
                                ("setup.pl.md", "brak interpretera", "| tak (do skrótów SHA-256 i pliku `.xlsx`) |")):
+            if fehlt("2-agents/gemini/" + name):
+                continue
             text = (self.BASE / name).read_text(encoding="utf-8")
             self.assertIn(key, text, name)
             self.assertNotIn(alt, text, name)
             self.assertIn("25", text)
+        if fehlt("2-agents/gemini/setup.en.md"):
+            return
         en = (self.BASE / "setup.en.md").read_text(encoding="utf-8")
         for s in ("a statement of the model, not checked independently", "No interpreter reported, behaviour of the skill", "must not invent a hash"):
             self.assertIn(s, en, s)
@@ -923,12 +926,16 @@ class GeminiTest(unittest.TestCase):
 
     def test_analysis_carries_the_rules_of_the_plugin_test(self):
         for vendor in ("chatgpt", "gemini"):
+            if fehlt("2-agents/" + vendor):
+                continue
             text = (ROOT / "2-agents" / vendor / "analysis/INSTRUCTIONS.txt").read_text(encoding="utf-8")
             for s in ("Takiej ramy nie stosuj", "Jedno pole na wiadomość", "nie zastępuje pytania z kroku 2",
                       "Nie wnioskuj o stanowisku użytkownika", "liczby bez cytatu nie podawaj", "także kroki bez wymaganego pliku"):
                 self.assertIn(s, text, vendor + ": " + s)
 
     def test_chatgpt_setup_names_the_three_ways_and_the_tested_state(self):
+        if fehlt("2-agents/chatgpt"):
+            self.skipTest("not in this package")
         for name, keys in (("setup.en.md", ("Three ways", "Tested state", "chatgpt-plugin", "project-kit", "Not tried:")),
                            ("setup.pl.md", ("Trzy drogi", "Przetestowany stan", "chatgpt-plugin", "project-kit", "Nie sprawdzono:")),
                            ("setup.de.md", ("Drei Wege", "Erprobter Stand", "chatgpt-plugin", "project-kit", "Nicht erprobt:"))):
@@ -943,15 +950,19 @@ class GeminiTest(unittest.TestCase):
     def test_chatgpt_setup_states_the_real_lengths_of_the_instructions(self):
         """Teil-Gate 08.12.2026: die Setups nannten 7 481 Zeichen fuer die Analyse-Anweisung, die Datei hatte seit den
         16 Rahmen 7 483. Die Zahlen im Setup kommen aus den Dateien, dieser Test haelt sie zusammen."""
+        if fehlt("2-agents/chatgpt"):
+            self.skipTest("not in this package")
         n = {m: len((ROOT / "2-agents/chatgpt" / m / "INSTRUCTIONS.txt").read_text(encoding="utf-8"))
              for m in ("stream", "map", "analysis", "sources")}
         hoechst = max(n.values())
-        en = (ROOT / "2-agents/chatgpt/setup.en.md").read_text(encoding="utf-8")
-        pl = (ROOT / "2-agents/chatgpt/setup.pl.md").read_text(encoding="utf-8")
-        self.assertIn("stream {:,}, map {:,}, analysis {:,} and sources {:,} characters, at most {:,}.".format(
-            n["stream"], n["map"], n["analysis"], n["sources"], hoechst), en)
-        self.assertIn("strumień %d, mapa %d, analiza %d i źródła %d znaków, najwyżej %d." % (
-            n["stream"], n["map"], n["analysis"], n["sources"], hoechst), pl)
+        if not fehlt("2-agents/chatgpt/setup.en.md"):
+            en = (ROOT / "2-agents/chatgpt/setup.en.md").read_text(encoding="utf-8")
+            self.assertIn("stream {:,}, map {:,}, analysis {:,} and sources {:,} characters, at most {:,}.".format(
+                n["stream"], n["map"], n["analysis"], n["sources"], hoechst), en)
+        if not fehlt("2-agents/chatgpt/setup.pl.md"):
+            pl = (ROOT / "2-agents/chatgpt/setup.pl.md").read_text(encoding="utf-8")
+            self.assertIn("strumień %d, mapa %d, analiza %d i źródła %d znaków, najwyżej %d." % (
+                n["stream"], n["map"], n["analysis"], n["sources"], hoechst), pl)
         if not fehlt("2-agents/chatgpt/setup.de.md"):
             de = (ROOT / "2-agents/chatgpt/setup.de.md").read_text(encoding="utf-8").replace("\u00a0", " ")
             z = {m: "{:,}".format(v).replace(",", " ") for m, v in list(n.items()) + [("max", hoechst)]}

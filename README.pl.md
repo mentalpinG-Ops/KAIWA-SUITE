@@ -89,6 +89,10 @@ Instrukcje asystentów ładują niektóre polskie pliki po nazwie, dlatego te pl
 
 Każdy agent ma w instrukcjach drogi zapasowe. Kolejność: agenci Copilot, potem dowolny asystent AI z plikami pakietu, potem Word i Excel bez AI (`4-without-ai/README.pl.md`).
 
+## Uwagi
+
+Uwagi są mile widziane: który asystent, co działało, a co nie. Napisz na adres **mentalpingoperator@gmail.com** z tematem „KAIWA feedback”.
+
 ## Licencje
 
 Treść własna pakietu jest na licencji CC BY-NC-SA 4.0 (Creative Commons Uznanie autorstwa, Użycie niekomercyjne, Na tych samych warunkach). Treść własna ma dwie licencje (dual licence): licencja komercyjna na zapytanie, mentalpingoperator@gmail.com, warunki w [`LICENSE-COMMERCIAL.pl.md`](LICENSE-COMMERCIAL.pl.md). `method/prompts/` i `method/protocols/` pozostają na licencji CC BY-SA 4.0, czcionka w `design/fonts/` na licencji SIL Open Font License 1.1. Zakres według folderów i pełny tekst: `LICENSE`.

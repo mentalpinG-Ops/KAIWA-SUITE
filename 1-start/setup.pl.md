@@ -100,4 +100,4 @@ Odczytane 22.11.2026 w dokumentacji Microsoft Learn przez asystenta AI (autor ni
 
 ## Uwagi do testu
 
-Kontakt do zgłaszania uwag: Denis Pokropski, zob. [stronę pakietu](https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html).
+Uwagi są mile widziane: który asystent, co działało, a co nie. Napisz na adres **mentalpingoperator@gmail.com** z tematem „KAIWA feedback”.

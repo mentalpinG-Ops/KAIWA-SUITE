@@ -44,4 +44,4 @@ The same files without the version in the name are the stable links.
 
 ## Licence
 
-Own content CC BY-NC-SA 4.0, copies in `method/` CC BY-SA 4.0, font under OFL. Commercial use needs a separate licence, see `LICENSE-COMMERCIAL.md`. AI involvement is listed in `DISCLOSURE.md`. Feedback: Denis Pokropski, see the [package page](https://mentalping-ops.github.io/KAIWA-SUITE/).
+Own content CC BY-NC-SA 4.0, copies in `method/` CC BY-SA 4.0, font under OFL. Commercial use needs a separate licence, see `LICENSE-COMMERCIAL.md`. AI involvement is listed in `DISCLOSURE.md`. Your feedback is welcome: which assistant you used, what worked and what did not. Write to **mentalpingoperator@gmail.com** with the subject “KAIWA feedback”.

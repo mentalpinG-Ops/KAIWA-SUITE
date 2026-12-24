@@ -92,6 +92,6 @@ Bevor du aufgenommene Texte in Studienarbeiten verwendest, prüfe die Regeln dei
 
 ## Rückmeldung
 
-Kontakt: Denis Pokropski, siehe die [Paketseite](https://mentalping-ops.github.io/KAIWA-SUITE/index.de.html).
+Rückmeldungen sind willkommen: welcher Assistent, was funktioniert hat und was nicht. Schreib an **mentalpingoperator@gmail.com** mit dem Betreff „KAIWA feedback“.
 
 KAIWA SUITE · 26.01 · Version 0.2.3 · Entwurf

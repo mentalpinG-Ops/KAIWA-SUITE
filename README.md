@@ -89,6 +89,10 @@ The instructions of the assistants load some Polish files by name, so these file
 
 Every agent has fallbacks in its instructions: first the Copilot agents, then any AI assistant with the package files, then Word and Excel without AI (`4-without-ai/README.md`).
 
+## Feedback
+
+Your feedback is welcome: which assistant you used, what worked and what did not. Write to **mentalpingoperator@gmail.com** with the subject “KAIWA feedback”.
+
 ## Licences
 
 The package's own content is dual-licensed: CC BY-NC-SA 4.0, and a commercial licence on request (mentalpingoperator@gmail.com), terms in [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md). `method/prompts/` and `method/protocols/` stay CC BY-SA 4.0, the font in `design/fonts/` is under the SIL Open Font License 1.1. Scope by folder and full text: `LICENSE`.

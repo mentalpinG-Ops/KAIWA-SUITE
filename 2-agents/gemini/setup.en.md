@@ -83,6 +83,6 @@ Before using recorded texts in coursework, check the rules of your university an
 
 ## Feedback
 
-Contact: Denis Pokropski, see the [package page](https://mentalping-ops.github.io/KAIWA-SUITE/).
+Your feedback is welcome: which assistant you used, what worked and what did not. Write to **mentalpingoperator@gmail.com** with the subject “KAIWA feedback”.
 
 KAIWA SUITE · 26.01 · version 0.2.3 · draft

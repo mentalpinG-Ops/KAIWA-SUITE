@@ -87,6 +87,6 @@ Zanim użyjesz zapisanych tekstów w pracy na zajęcia, sprawdź zasady uczelni 
 
 ## Uwagi
 
-Kontakt: Denis Pokropski, zob. [stronę pakietu](https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html).
+Uwagi są mile widziane: który asystent, co działało, a co nie. Napisz na adres **mentalpingoperator@gmail.com** z tematem „KAIWA feedback”.
 
 KAIWA SUITE · 26.01 · wersja 0.2.3 · wersja robocza

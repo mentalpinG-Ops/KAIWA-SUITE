@@ -100,4 +100,4 @@ Gelesen am 22.11.2026 in der Dokumentation Microsoft Learn von einem KI-Assisten
 
 ## Rückmeldung
 
-Kontakt für Rückmeldungen: Denis Pokropski, siehe die [Paketseite](https://mentalping-ops.github.io/KAIWA-SUITE/index.de.html).
+Rückmeldungen sind willkommen: welcher Assistent, was funktioniert hat und was nicht. Schreib an **mentalpingoperator@gmail.com** mit dem Betreff „KAIWA feedback“.

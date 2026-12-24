@@ -100,4 +100,4 @@ Read on 22 November 2026 in the Microsoft Learn documentation by an AI assistant
 
 ## Feedback
 
-Contact for feedback: Denis Pokropski, see the [package page](https://mentalping-ops.github.io/KAIWA-SUITE/).
+Your feedback is welcome: which assistant you used, what worked and what did not. Write to **mentalpingoperator@gmail.com** with the subject “KAIWA feedback”.

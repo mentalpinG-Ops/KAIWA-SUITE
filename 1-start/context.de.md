@@ -66,4 +66,4 @@ Der Autor führt eine solche Karte für seine eigenen Forschungsnotizen und nutz
 
 ## Stand
 
-Entwurf. Anmerkungen: Denis Pokropski, siehe die [Paketseite](https://mentalping-ops.github.io/KAIWA-SUITE/index.de.html).
+Entwurf. Rückmeldungen sind willkommen: welcher Assistent, was funktioniert hat und was nicht. Schreib an **mentalpingoperator@gmail.com** mit dem Betreff „KAIWA feedback“.

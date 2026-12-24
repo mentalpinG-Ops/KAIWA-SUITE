@@ -1599,13 +1599,16 @@ class PagesTest(unittest.TestCase):
             for v in ("copilot", "gemini", "chatgpt", "claude"):
                 self.assertIn(self.PAGES_URL + seite("get/" + v, sprache), t)
 
-    def test_contact_is_only_the_university_address(self):
+    def test_contact_is_only_the_feedback_address(self):
         for _, _, rel in self.alle():
             t = (ROOT / rel).read_text(encoding="utf-8").lower()
-            # Der Organisationsname steht in den Adressen. Nur Adressen sind ausgenommen, nie Text oder Kontakt (F-0091).
+            # Rueckmeldungen gehen an die mentalpinG-Adresse (X1 18.12.2026). Ausgenommen sind nur sie und die
+            # Adressen der Organisation, nie ein anderer Text oder Kontakt.
             t = t.replace("github.com/mentalping-ops/", "").replace("mentalping-ops.github.io", "")
+            t = t.replace("mentalpingoperator@gmail.com", "")
             self.assertNotIn("mentalping", t, rel)
             self.assertNotIn("gmail", t, rel)
+            self.assertNotIn("@student.uwr.edu.pl", t, rel)
 
 
 @unittest.skipIf(TEILPAKET, "ein Sprachpaket traegt nur seine Sprache")

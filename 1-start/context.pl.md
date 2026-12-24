@@ -66,4 +66,4 @@ Autor prowadzi taką mapę dla własnych notatek badawczych i używa jej jako ko
 
 ## Stan
 
-Wersja robocza. Uwagi: Denis Pokropski, zob. [stronę pakietu](https://mentalping-ops.github.io/KAIWA-SUITE/index.pl.html).
+Wersja robocza. Uwagi są mile widziane: który asystent, co działało, a co nie. Napisz na adres **mentalpingoperator@gmail.com** z tematem „KAIWA feedback”.

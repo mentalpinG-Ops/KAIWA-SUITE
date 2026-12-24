@@ -66,4 +66,4 @@ The author keeps such a map for his own research notes and uses it as context in
 
 ## Status
 
-Draft. Comments: Denis Pokropski, see the [package page](https://mentalping-ops.github.io/KAIWA-SUITE/).
+Draft. Your feedback is welcome: which assistant you used, what worked and what did not. Write to **mentalpingoperator@gmail.com** with the subject “KAIWA feedback”.

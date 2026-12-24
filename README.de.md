@@ -89,6 +89,10 @@ Die Anweisungen an die Assistenten laden einige polnische Dateien beim Namen, de
 
 Jeder Agent hat in seinen Anweisungen Ersatzwege: zuerst die Copilot-Agenten, dann ein beliebiger KI-Assistent mit den Paketdateien, dann Word und Excel ohne KI (`4-without-ai/README.de.md`).
 
+## Rückmeldung
+
+Rückmeldungen sind willkommen: welcher Assistent, was funktioniert hat und was nicht. Schreib an **mentalpingoperator@gmail.com** mit dem Betreff „KAIWA feedback“.
+
 ## Lizenzen
 
 Die eigenen Inhalte des Pakets sind doppelt lizenziert: CC BY-NC-SA 4.0 und eine kommerzielle Lizenz auf Anfrage (mentalpingoperator@gmail.com), Bedingungen in [`LICENSE-COMMERCIAL.de.md`](LICENSE-COMMERCIAL.de.md). `method/prompts/` und `method/protocols/` bleiben unter CC BY-SA 4.0, die Schrift in `design/fonts/` steht unter der SIL Open Font License 1.1. Geltungsbereich nach Ordnern und voller Text: `LICENSE`.
